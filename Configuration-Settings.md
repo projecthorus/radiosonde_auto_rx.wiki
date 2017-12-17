@@ -10,6 +10,8 @@ These settings should be adjusted prior to first-run:
 
 * `[rtlsdr] -> rtlsdr_ppm` - This sets the frequency error (in parts-per-million - ppm) of your RTLSDR. You can determine the ppm offset via a number of methods, such as [kalibrate-rtl](https://www.rtl-sdr.com/how-to-calibrate-rtl-sdr-using-kalibrate-rtl-on-linux/) (if you have GSM signals nearby) or using [LTE-Cell-Scanner](https://gist.github.com/darksidelemm/b517e6a9b821c50c170f1b9b7d65b824), if you only have LTE around (i.e. Australia).
 
+NOTE: Setting the PPM is fairly important for this application. Pretty much all radiosondes transmit on 10 kHz frequency steps, so the scanning code takes advantage of this and jumps to the nearest 10 kHz step. If the receiver is off-frequency (due to bad ppm), it can result in poor receive performance.
+
 ## RTLSDR Settings
 * `[rtlsdr] -> rtlsdr_bias` - This will enable the bias-tee found on the ['v3' RTLSDR Dongles](https://www.rtl-sdr.com/buy-rtl-sdr-dvb-t-dongles/), which can be used to power a preamplifier up the coax.
 * `[rtlsdr] -> rtlsdr_gain` - If using a preamplifier, it's recommended to dial back the gain on the RTLSDR unit itself to avoid overload. Use the `rtl_test` utility to find out what gain settings your RTLSDR supports and experiment.
