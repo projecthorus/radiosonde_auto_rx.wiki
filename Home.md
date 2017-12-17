@@ -112,19 +112,7 @@ $ killall rtl_fm
 
 ### 2.5. Automatic / Continuous Operation
 
-#### 2.5.1. Operation via Crontab
-As radiosonde launch times are quite predictable, auto_rx.py can be started around launch-time using a [crontab](https://help.ubuntu.com/community/CronHowto) entry.
-
-Note that when a process runs within cron, it doesn't have access to the user's $PATH environment variable, and hence utilities like rtl_power and rtl_fm will not be found. This can be fixed by declaring the PATH environment variable within the crontab.
-An example crontab is below:
-
-```
-PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/local/games:/usr/games`
-15 11 * * * /home/<your_username>/radiosonde_auto_rx/auto_rx/auto_rx.sh
-15 23 * * * /home/<your_username>/radiosonde_auto_rx/auto_rx/auto_rx.sh
-```
-
-#### 2.5.2. Operation as a systemd Service
+#### 2.5.1. Option #1 - Operation as a systemd Service (Preferred)
 auto_rx can be operated in a 'continuous' mode, running as a systemd service.
 
 To set this up, the auto_rx.service file (located in radiosonde_auto_rx/auto_rx) must be edited to include your username, and the path to this directory.
@@ -162,3 +150,17 @@ To stop the service, simply run:
 ```
 $ sudo systemctl stop auto_rx.service
 ```
+
+#### 2.5.2. Option #2 - Operation via Crontab (Alternate if no systemd)
+As radiosonde launch times are quite predictable, auto_rx.py can be started around launch-time using a [crontab](https://help.ubuntu.com/community/CronHowto) entry.
+
+Note that when a process runs within cron, it doesn't have access to the user's $PATH environment variable, and hence utilities like rtl_power and rtl_fm will not be found. This can be fixed by declaring the PATH environment variable within the crontab.
+An example crontab is below:
+
+```
+PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/local/games:/usr/games`
+15 11 * * * /home/<your_username>/radiosonde_auto_rx/auto_rx/auto_rx.sh
+15 23 * * * /home/<your_username>/radiosonde_auto_rx/auto_rx/auto_rx.sh
+```
+
+You will also need to edit line 11 of `auto_rx.sh` to have the script change into the correct directory.
