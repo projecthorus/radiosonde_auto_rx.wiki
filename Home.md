@@ -122,4 +122,40 @@ PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/local/gam
 ```
 
 #### 2.5.2. Operation as a systemd Service
-< TODO >
+auto_rx can be operated in a 'continuous' mode, running as a systemd service.
+
+To set this up, the auto_rx.service file (located in radiosonde_auto_rx/auto_rx) must be edited to include your username, and the path to this directory.
+
+Edit auto_rx.service with nano (i.e. `nano auto_rx.service`) and modify the `ExecStart`, `WorkingDirectory` and `User` fields:
+```
+[Unit]
+Description=auto_rx
+After=syslog.target
+
+[Service]
+ExecStart=/usr/bin/python /home/pi/radiosonde_auto_rx/auto_rx/auto_rx.py -t 0
+Restart=always
+RestartSec=3
+WorkingDirectory=/home/pi/radiosonde_auto_rx/auto_rx/
+User=pi
+
+[Install]
+WantedBy=multi-user.target
+```
+
+Once edited, install and start the service using:
+```
+$ sudo cp auto_rx.service /etc/systemd/system/
+$ sudo systemctl enable auto_rx.service
+$ sudo systemctl start auto_rx.service
+```
+
+The log output can be viewed buy running:
+```
+$ sudo journalctl -u auto_rx.service -f -n
+```
+
+To stop the service, simply run:
+```
+$ sudo systemctl stop auto_rx.service
+```
