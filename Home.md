@@ -30,6 +30,7 @@ Install the required dependencies using:
 ```
 $ sudo apt-get install python-numpy python-crcmod sox rtl-sdr git build-essential
 ```
+WARNING: If you already have a recent version of rtl-sdr and librtlsdr (i.e. one compiled from source) installed, don't install rtl-sdr via apt-get, as it will result in library mismatches and interesting errors.
 
 ### 2.2. RTL-DVB Kernel Module Blacklisting
 Because the kernel rtl_dvb driver (yes, these SDRs *can* be used to watch TV after all) will inhibit our intended use, we need to blacklist a few kernel modules.
