@@ -120,8 +120,8 @@ An example crontab is below:
 
 ```
 PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/local/games:/usr/games`
-15 11 * * * /home/<your_username>/RS/auto_rx/auto_rx.sh
-15 23 * * * /home/<your_username>/RS/auto_rx/auto_rx.sh
+15 11 * * * /home/<your_username>/radiosonde_auto_rx/auto_rx/auto_rx.sh
+15 23 * * * /home/<your_username>/radiosonde_auto_rx/auto_rx/auto_rx.sh
 ```
 
 #### 2.5.2. Operation as a systemd Service
