@@ -46,6 +46,8 @@ blacklist rtl2830
 ```
 Save the file (Ctrl+X, y), and reboot the Raspberry Pi.
 
+At this point it is worth checking that you can communicate with your RTLSDR, which can be achieved by running the `rtl_test` utility and checking for error messages in the output.
+
 ### 2.3. Cloning & Configuring the Radiosonde Auto RX Repository
 From your home directory, run:
 ```
