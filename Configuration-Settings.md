@@ -3,27 +3,82 @@ This page describes the configuration settings within [station.cfg.example](http
 ## Important Settings
 These settings should be adjusted prior to first-run:
 
-* [search_params] -> max_freq & min_freq - The upper and lower search bounds, in MHz. Set this to your local radiosonde band.
- * Australia: 400.4 - 404 MHz
- * Europe: 400.4 - 406 MHz
- * Elsewhere: ??? (e-mail us if you know!)
+* `[search_params] -> max_freq / min_freq` - The upper and lower search bounds, in MHz. Set these to your local radiosonde band.
+  * Australia: 400.4 - 404 MHz
+  * Europe: 400.4 - 406 MHz
+  * Elsewhere: ??? (e-mail us if you know!)
 
-* [rtlsdr] -> rtlsdr_ppm - This sets the frequency error (in parts-per-million - ppm) of your RTLSDR. You can determine the ppm offset via a number of methods, such as [kalibrate-rtl](https://www.rtl-sdr.com/how-to-calibrate-rtl-sdr-using-kalibrate-rtl-on-linux/) (if you have GSM signals nearby) or using [LTE-Cell-Scanner](https://gist.github.com/darksidelemm/b517e6a9b821c50c170f1b9b7d65b824), if you only have LTE around (i.e. Australia).
-* [rtlsdr] -> rtlsdr_bias - This will enable the bias-tee found on the ['v3' RTLSDR Dongles](https://www.rtl-sdr.com/buy-rtl-sdr-dvb-t-dongles/), which can be used to power a preamplifier up the coax.
-* [rtlsdr] -> rtlsdr_gain - If using a preamplifier, it's recommended to dial back the gain on the RTLSDR unit itself to avoid overload. Use the `rtl_test` utility to find out what gain settings your RTLSDR supports and experiment.
+* `[rtlsdr] -> rtlsdr_ppm` - This sets the frequency error (in parts-per-million - ppm) of your RTLSDR. You can determine the ppm offset via a number of methods, such as [kalibrate-rtl](https://www.rtl-sdr.com/how-to-calibrate-rtl-sdr-using-kalibrate-rtl-on-linux/) (if you have GSM signals nearby) or using [LTE-Cell-Scanner](https://gist.github.com/darksidelemm/b517e6a9b821c50c170f1b9b7d65b824), if you only have LTE around (i.e. Australia).
+
+## RTLSDR Settings
+* `[rtlsdr] -> rtlsdr_bias` - This will enable the bias-tee found on the ['v3' RTLSDR Dongles](https://www.rtl-sdr.com/buy-rtl-sdr-dvb-t-dongles/), which can be used to power a preamplifier up the coax.
+* `[rtlsdr] -> rtlsdr_gain` - If using a preamplifier, it's recommended to dial back the gain on the RTLSDR unit itself to avoid overload. Use the `rtl_test` utility to find out what gain settings your RTLSDR supports and experiment.
 
 ## Uploading to APRS-IS
 auto_rx can upload sonde positions into APRS-IS, which are then viewable on sites like [aprs.fi](https://aprs.fi/)
 To use APRS-IS you need an amateur radio licence.
 This is enabled through the following settings:
-* [upload] -> enable_aprs - Set this to `True`
-* [aprs] -> aprs_user - Your amateur radio callsign.
-* [aprs] -> aprs_pass - Your APRS-IS passcode (a 5-digit number, which you can [generate here](https://apps.magicbug.co.uk/passcode/))
-* [aprs] -> aprs_object_id - The 'object name' that the sonde will appears as on APRS-IS. For example, this could be `N0CALL-12` (please don't use this!!). Alternatively, you can use `<id>` which will be replaced by the radiosonde's 8-digit serial number (i.e. `M12345678`)
-* [aprs] -> aprs_beacon_comment - What goes in the comment field of the APRS beacon. The following data fields can be included, and will be auto-replaced with the actual data:
- * `<freq>` - The sonde's TX frequency, i.e. 400.500 MHz
- * `<type>` - The model of the radiosonde, i.e. RS92 or RS41
- * `<id>` - The serial number of the radiosonde.
- * `<vel_v>` - The current vertical velocity of the radiosonde (i.e. -5.1 m/s)
- * Example: `<type> Radiosonde <freq> <vel_v>`
+* `[upload] -> enable_aprs` - Set this to `True`
+* `[aprs] -> aprs_user` - Your amateur radio callsign.
+* `[aprs] -> aprs_pass` - Your APRS-IS passcode (a 5-digit number, which you can [generate here](https://apps.magicbug.co.uk/passcode/))
+* `[aprs] -> aprs_object_id` - The 'object name' that the sonde will appears as on APRS-IS. For example, this could be `N0CALL-12` (please don't use this callsign!!). Alternatively, you can use `<id>` which will be replaced by the radiosonde's 8-digit serial number (i.e. `M1234567`)
+* `[aprs] -> aprs_beacon_comment` - What goes in the comment field of the APRS beacon. The following data fields can be included, and will be auto-replaced with the actual data:
+  * `<freq>` - The sonde's TX frequency, i.e. 400.500 MHz
+  * `<type>` - The model of the radiosonde, i.e. RS92 or RS41
+  * `<id>` - The serial number of the radiosonde.
+  * `<vel_v>` - The current vertical velocity of the radiosonde (i.e. -5.1 m/s)
+  * Example: `<type> Radiosonde <freq> <vel_v>`
 
+## Uploading to the Habitat Tracker
+Uploading positions to the [Habitat High-Altitude Balloon tracker](http://tracker.habhub.org) gives the benefit of getting live predictions of the balloon's flight path, however setup is a bit more complicated than with APRS.
+
+First, the following parameters should be set:
+* `[habitat] -> payload_callsign` - The callsign your flight will appears as on Habitat. Since most radiosondes are launched near airport, I strongly suggest using the ICAO code of that airport, followed by `SONDE`. For example, in Adelaide (ICAO: YPAD), I use the callsign `YPADSONDE`.
+* `[habitat] -> uploader_callsign` -> Your callsign, which will show up in the 'received via' section on the tracker.
+
+If you want your receive station to show up on the map, set your station's latitude/longitude in the `[station]` block, and set `[habitat] -> upload_listener_position` to `True`.
+
+### Setting up a Payload Document in Habitat
+Habitat only accepts telemetry in a [specific comma-delimited format](https://ukhas.org.uk/communication:protocol). For a payload to appear on the Habitat tracker, it needs to have a 'payload document', which describes the fields included as part of this format. The payload document I've created for YPADSONDE can be used an template, using the following instructions:
+* Visit http://habitat.habhub.org/genpayload/ , and to the right of 'Payload Configuration Documents', click 'Start from Existing'
+* Type 'YPADSONDE' into the search box, and select the YPADSONDE entry, which starts editing a new payload document.
+* Change the Payload Name and Description to match your sonde launch.
+* Under Parser Configuration, click 'edit', and change the Callsign to match the payload_callsign value you set earlier.
+* At the bottom of the page, click 'Save', and do the same on the next page shown.
+
+Once you start uploading, your payload should show up on the tracker! Join #highaltitude on Freenode if you have issues.
+
+## Sending Payload data to OziPlotter
+Payload position information can be sent into Project Horus's offline balloon tracker ['OziPlotter'](https://github.com/projecthorus/oziplotter), by setting the following parameters:
+* `[oziplotter] -> ozi_enabled` - Set this to `True`
+* '[oziplotter] -> ozi_hostname` - Set this to the hostname or IP address of the machine running the OziPlotter software.
+* `[oziplotter] -> ozi_port` - Set this to 8942 if sending data directly into the OziPlotter application, or leave it at 55681 if sending data into OziMux. Refer to the [OziPlotter documentation](https://github.com/projecthorus/oziplotter) for more information on configuring OziPlotter.
+
+## Controlling an Azimuth/Elevation Rotator - rotctld
+auto_rx is able to send position update commands to an instance of [Hamlib's rotctld](http://manpages.ubuntu.com/manpages/zesty/man8/rotctld.8.html), which supports a very large number of commercial rotator protocols.
+### Running rotctld
+On a Debian/Raspbian system, Hamlib can be installed using the command:
+```
+$ sudo apt-get install libhamlib-utils
+``` 
+A rotctld daemon can then be started by using the command:
+```
+$ rotctld -m <model> -r /dev/ttyUSB0 -s 9600
+```
+Where `<model>` is the model ID for your rotator (run `rotctld -l` to see a list of rotators), and the serial port and baud rate are adjusted as appropriate. As an example, to communicate an Alfa-Spid Rot2Proc, I use the command:
+```
+$ rotctld -m 901 -r /dev/ttyUSB0 -s 600
+```
+You can make rotctld run in the background by appending a `&` to the end of the command.
+
+### Configuring auto_rx's rotator settings
+For the rotator control to work, the following settings need to be updated:
+* `[station] -> station_lat / station_lon / station_alt` - These need to be set as appropriate so auto_rx can calculate where to point.
+* `[rotator] -> enable_rotator` - Set to `True`
+* `[rotator] -> rotator_hostname` - Set to the hostname or IP address of the machine where rotctld is running.
+
+The rotator can be commanded to turn to a 'home' azimuth/elevation when scanning starts, by setting:
+* `[rotator] -> rotator_homing_enabled` - Set to `True`
+* `[rotator] -> rotator_home_azimuth / rotator_home_elevation` - Set to the 'home' azimuth, i.e. the direction of your local radiosonde launch site.
+
+The rotator position is updated every 30 seconds by default. This can be changed with the `[upload] -> upload_rate` setting.
