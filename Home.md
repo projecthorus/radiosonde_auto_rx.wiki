@@ -54,7 +54,7 @@ $ ./build.sh
 $ cp station.cfg.example station.cfg
 ```
 
-Edit station.cfg (i.e. `nano station.cfg`) and modify the settings as required. For further information on configuration, refer to the other pages in this wiki.
+Edit station.cfg (i.e. `nano station.cfg`) and modify the settings as required. For further information on configuration, refer to the [Configuration Settings](https://github.com/projecthorus/radiosonde_auto_rx/wiki/Configuration-Settings) page.
 
 ### 2.4. Initial Testing
 To check everything is operational, start up the automatic receiver script using:
