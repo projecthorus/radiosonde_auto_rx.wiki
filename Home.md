@@ -1,21 +1,125 @@
 # Automatic Radiosonde Receiver Utilities
 
-This fork of [rs1279's RS](https://github.com/rs1729/RS) codebase provides a set of utilities to allow automatic reception and uploading of radiosonde positions to multiple services, including:
+This fork of [rs1279's RS](https://github.com/rs1729/RS) codebase provides a set of utilities ('auto_rx') to allow automatic reception and uploading of radiosonde positions to multiple services, including:
 * The [Habitat High-Altitude Balloon Tracker](https://tracker.habhub.org)
 * APRS-IS (for display on sites such as [aprs.fi](https://aprs.fi)
 * [OziPlotter](https://github.com/projecthorus/oziplotter), for mobile radiosonde chasing.
 
+Currently we support the following radiosonde types:
+* Vaisala RS92SGP
+* Vaisala RS41SGP
+Support for other radiosondes may be added as required (send us sondes to test with!)
+
 The key changes from the RS master codebase are:
-* Addition of the auto_rx directory, containing the automatic reception software
+* Addition of the auto_rx directory, containing the auto_rx automatic reception software
 * Modifications to the rs92ecc and rs41ecc decoders, to provide telemetry output in JSON format.
 
-Improvements from the upstream RS codebase will be merged into this codebase where appropriate.
+Improvements from the upstream RS codebase will be merged into this codebase when/where appropriate.
 
-## Hardware Requirements
+## 1. Hardware Requirements
 * Ideally, a standalone single-board computer (i.e. Raspberry Pi 2/3) to run the software.
 * A RTLSDR receiver.
 * An antenna suitable for receiving on 400-406 MHz (a basic [1/4 wave monopole](https://m0ukd.com/calculators/quarter-wave-ground-plane-antenna-calculator/) is usually good enough)
 * For optimal receive performance, a preamplifier and a band-pass filter, like [this one](https://store.uputronics.com/index.php?route=product/product&path=59&product_id=54).
 
-## Setup & Configuration
+## 2. Setup & Configuration
+This section is intended to assist with setup under a fresh Raspbian installation. The instructions should be usable on other Debian-based systems. 
 
+### 2.1. Software Dependencies
+Install the required dependencies using:
+```
+$ sudo apt-get install python-numpy python-crcmod sox rtl-sdr git build-essential
+```
+
+### 2.2. RTL-DVB Kernel Module Blacklisting
+Because the kernel rtl_dvb driver (yes, these SDRs *can* be used to watch TV after all) will inhibit our intended use, we need to blacklist a few kernel modules.
+Create a new module blacklist file using:
+```
+$ sudo nano /etc/modprobe.d/rtlsdr-blacklist.conf
+```
+and add the lines:
+```
+blacklist dvb_usb_rtl28xxu
+blacklist rtl2832
+blacklist rtl2830
+```
+Save the file (Ctrl+X, y), and reboot the Raspberry Pi.
+
+### 2.3. Cloning & Configuring the Radiosonde Auto RX Repository
+From your home directory, run:
+```
+$ git clone https://github.com/projecthorus/radiosonde_auto_rx.git
+$ cd radiosonde_auto_rx/auto_rx
+$ ./build.sh
+$ cp station.cfg.example station.cfg
+```
+
+Edit station.cfg (i.e. `nano station.cfg`) and modify the settings as required. For further information on configuration, refer to the other pages in this wiki.
+
+### 2.4. Initial Testing
+To check everything is operational, start up the automatic receiver script using:
+```
+(from within radiosonde_auto_rx/auto_rx)
+$ python auto_rx.py
+```
+Depending on how you have configured the software, you should see output similar to the following:
+```
+2017-12-17 17:13:35,078 INFO:Habitat Listener: Listener information uploaded.
+2017-12-17 17:13:35,094 INFO:Running frequency scan.
+< Lots of rtl_power debug output here >
+2017-12-17 17:13:55,188 INFO:Peaks found at (MHz): [ 404.53  405.5   404.47]
+2017-12-17 17:13:55,188 INFO:Attempting sonde detection on 404.530 MHz
+sample: 384003
+8s = 384000 samples
+found: NO
+2017-12-17 17:14:05,202 INFO:Attempting sonde detection on 405.500 MHz
+sample: 384008
+8s = 384000 samples
+found: NO
+```
+This indicates that the software is successfully scanning for radiosondes. The rest of the functionality can only be tested with a signal from a radiosonde. These are launched at around 11:15Z and 23:15Z at most major airports around the world. 
+
+When a sonde is found, the following output will be seen:
+```
+2017-12-17 17:18:55,258 INFO:Attempting sonde detection on 405.500 MHz
+sample: 10755
+8s = 384000 samples
+found: RS41 (2017-11-17 06:48Z)
+2017-12-17 17:18:57,749 INFO:Detected a RS41!
+2017-12-17 17:18:57,749 INFO:Starting decoding of RS41 on 405.500 MHz
+2017-12-17 17:18:58,594 INFO:Habitat Listener: Listener information uploaded.
+2017-12-17 17:18:58,594 INFO:Started Internet Push thread.
+2017-12-17 17:18:58,594 INFO:Started OziPlotter Push thread.
+sample_rate: 48000
+bits       : 8
+channels   : 1
+samples/bit: 10.00
+2017-12-17 17:19:01,471 INFO:TELEMETRY: 00000000,10,1980-01-06T06:49:17.010Z,0.00000,0.00000,0.0,True
+2017-12-17 17:19:02,300 INFO:Data pushed to APRS-IS: ;VK5QI-12 *111111z0000.00S/00000.00EO000/000/A=000000 Radiosonde Auto-RX 405.500 MHz
+2017-12-17 17:19:03,120 INFO:Telemetry uploaded to Habitat: $$YPADSONDE,10,06:49:17,0.00000,0.00000,0,0.0,0.0,0.0*7308
+```
+(Note that the above sonde has no GPS lock, hence the all-zero position reports.)
+
+To shut-down the automatic reception script, run the following in another terminal:
+```
+$ killall python
+$ killall rtl_fm
+```
+(Yes, this is a bit extreme - we're still working on making shutdown a bit easier...)
+
+### 2.5. Automatic / Continuous Operation
+
+#### 2.5.1. Operation via Crontab
+As radiosonde launch times are quite predictable, auto_rx.py can be started around launch-time using a [crontab](https://help.ubuntu.com/community/CronHowto) entry.
+
+Note that when a process runs within cron, it doesn't have access to the user's $PATH environment variable, and hence utilities like rtl_power and rtl_fm will not be found. This can be fixed by declaring the PATH environment variable within the crontab.
+An example crontab is below:
+
+```
+PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/local/games:/usr/games`
+15 11 * * * /home/<your_username>/RS/auto_rx/auto_rx.sh
+15 23 * * * /home/<your_username>/RS/auto_rx/auto_rx.sh
+```
+
+#### 2.5.2. Operation as a systemd Service
+< TODO >
