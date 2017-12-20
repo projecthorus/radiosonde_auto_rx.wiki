@@ -62,6 +62,8 @@ Payload position information can be sent into Project Horus's offline balloon tr
 * '[oziplotter] -> ozi_hostname` - Set this to the hostname or IP address of the machine running the OziPlotter software.
 * `[oziplotter] -> ozi_port` - Set this to 8942 if sending data directly into the OziPlotter application, or leave it at 55681 if sending data into OziMux. Refer to the [OziPlotter documentation](https://github.com/projecthorus/oziplotter) for more information on configuring OziPlotter.
 
+Telemetry is sent to the supplied hostname and port (UDP), in the basic CSV format: `TELEMETRY,HH:MM:SS,latitude,longitude,altitude\n`, so it should be fairly easy to adapt other mapping applications to accept and plot this data.
+
 ## Controlling an Azimuth/Elevation Rotator - rotctld
 auto_rx is able to send position update commands to an instance of [Hamlib's rotctld](http://manpages.ubuntu.com/manpages/zesty/man8/rotctld.8.html), which supports a very large number of commercial rotator protocols.
 ### Running rotctld
