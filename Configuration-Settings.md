@@ -4,17 +4,23 @@ This page describes the configuration settings within [station.cfg.example](http
 These settings should be adjusted prior to first-run:
 
 * `[search_params] -> max_freq / min_freq` - The upper and lower search bounds, in MHz. Set these to your local radiosonde band.
-  * Australia: 400.4 - 404 MHz
-  * Europe: 400.4 - 406 MHz
+  * Australia: 400 - 403 MHz (Most sondes are on either 400.5, 401.5 or 402.5 MHz)
+  * Europe: 400 - 406 MHz
   * Elsewhere: ??? (e-mail us if you know!)
 
 * `[rtlsdr] -> rtlsdr_ppm` - This sets the frequency error (in parts-per-million - ppm) of your RTLSDR. You can determine the ppm offset via a number of methods, such as [kalibrate-rtl](https://www.rtl-sdr.com/how-to-calibrate-rtl-sdr-using-kalibrate-rtl-on-linux/) (if you have GSM signals nearby) or using [LTE-Cell-Scanner](https://gist.github.com/darksidelemm/b517e6a9b821c50c170f1b9b7d65b824), if you only have LTE around (i.e. Australia).
 
-NOTE: Setting the PPM is fairly important for this application. Pretty much all radiosondes transmit on 10 kHz frequency steps, so the scanning code takes advantage of this and jumps to the nearest 10 kHz step. If the receiver is off-frequency (due to bad ppm), it can result in poor receive performance.
+NOTE: Setting the PPM is fairly important for this application. Pretty much all radiosondes transmit on 10 kHz frequency steps, so the scanning code takes advantage of this and quantises detected peaks to the nearest 10 kHz step. If the receiver is off-frequency (due to bad ppm), it can result in poor receive performance, and potentially no decode. 
 
 ## RTLSDR Settings
 * `[rtlsdr] -> rtlsdr_bias` - This will enable the bias-tee found on the ['v3' RTLSDR Dongles](https://www.rtl-sdr.com/buy-rtl-sdr-dvb-t-dongles/), which can be used to power a preamplifier up the coax.
 * `[rtlsdr] -> rtlsdr_gain` - If using a preamplifier, it's recommended to dial back the gain on the RTLSDR unit itself to avoid overload. Use the `rtl_test` utility to find out what gain settings your RTLSDR supports and experiment.
+
+## White / Black / Grey-lists of Frequencies
+Frequencies can be added to one of three lists, with the following behaviour:
+* Whitelist (`[search_params] -> whitelist`) - Search for radiosondes on **only** these supplied frequencies. Used where you are sure what frequency the radiosonde will be on every launch, and don't want to have to scan.
+* Blacklist (`[search_params] -> blacklist`) - Remove any of the frequencies from the detected peak list. Useful for removing known spurs (i.e. 403.2 MHz on the R820T tuner) from the scan list.
+* Greylist (`[search_params] -> greylist`) - Add the supplied frequencies to the top of the detected peak list. Use this where you are *fairly* sure you know what frequency the radiosonde will be on, but still want to search on other frequencies anyway.
 
 ## Uploading to APRS-IS
 auto_rx can upload sonde positions into APRS-IS, which are then viewable on sites like [aprs.fi](https://aprs.fi/)
