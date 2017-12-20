@@ -1,6 +1,6 @@
 # Automatic Radiosonde Receiver Utilities
 
-This fork of [rs1279's RS](https://github.com/rs1729/RS) codebase provides a set of utilities ('auto_rx') to allow automatic reception and uploading of radiosonde positions to multiple services, including:
+This fork of [rs1279's RS](https://github.com/rs1729/RS) codebase provides a set of utilities ('auto_rx') to allow automatic reception and uploading of [Radiosonde](https://en.wikipedia.org/wiki/Radiosonde) positions to multiple services, including:
 * The [Habitat High-Altitude Balloon Tracker](https://tracker.habhub.org)
 * APRS-IS (for display on sites such as [aprs.fi](https://aprs.fi)
 * [OziPlotter](https://github.com/projecthorus/oziplotter), for mobile radiosonde chasing.
@@ -12,27 +12,36 @@ Support for other radiosondes may be added as required (send us sondes to test w
 
 The key changes from the RS master codebase are:
 * Addition of the auto_rx directory, containing the auto_rx automatic reception software
-* Modifications to the rs92ecc and rs41ecc decoders, to provide telemetry output in JSON format.
+* Modifications to the rs92 and rs41 decoders, to provide telemetry output in JSON format.
 
 Improvements from the upstream RS codebase will be merged into this codebase when/where appropriate.
 
-## 1. Hardware Requirements
-* Ideally, a standalone single-board computer (i.e. Raspberry Pi 2/3) to run the software.
+## 1. General Theory of Operation
+This software performs the following steps:
+1. Use rtl_power to scan across a user-defined frequency range, and detect peaks in the spectrum.
+2. For each detected peak frequency, run the rs_detect utility, which determines if a radiosonde signal is present, and what type it is.
+3. If a radiosonde signal is found, start demodulating it, and upload data to various internet services.
+4. If no peaks are found, or if no packets are heard from the radiosonde in a given amount of time (2 minutes by default), go back to step 1.
+
+By running auto_rx continuously, not just at known radiosonde launch times, you may see other radiosonde launches (military or otherwise) that would otherwise go un-noticed. Here in Australia, we discovered the Bureau of Meteorology's Ozone sounding schedule this way (which was later confirmed by the Bureau - thanks guys!).
+
+## 2. Hardware Requirements
+* Ideally, a standalone single-board computer (Raspberry Pi 2/3, ODroid, etc...) to run the software. Other Linux machines will also work.
 * A RTLSDR receiver.
 * An antenna suitable for receiving on 400-406 MHz (a basic [1/4 wave monopole](https://m0ukd.com/calculators/quarter-wave-ground-plane-antenna-calculator/) is usually good enough)
 * For optimal receive performance, a preamplifier and a band-pass filter, like [this one](https://store.uputronics.com/index.php?route=product/product&path=59&product_id=54).
 
-## 2. Setup & Configuration
+## 3. Setup & Configuration
 This section is intended to assist with setup under a fresh Raspbian installation. The instructions should be usable on other Debian-based systems. 
 
-### 2.1. Software Dependencies
+### 3.1. Software Dependencies
 Install the required dependencies using:
 ```
 $ sudo apt-get install python-numpy python-crcmod sox rtl-sdr git build-essential
 ```
-WARNING: If you already have a recent version of rtl-sdr and librtlsdr (i.e. one compiled from source) installed, don't install rtl-sdr via apt-get, as it will result in library mismatches and interesting errors.
+WARNING: If you already have a recent version of rtl-sdr and librtlsdr (i.e. one compiled from source) installed, don't install rtl-sdr via apt-get, as it will result in library mismatches and other interesting errors.
 
-### 2.2. RTL-DVB Kernel Module Blacklisting
+### 3.2. RTL-DVB Kernel Module Blacklisting
 Because the kernel rtl_dvb driver (yes, these SDRs *can* be used to watch TV after all) will inhibit our intended use, we need to blacklist a few kernel modules.
 Create a new module blacklist file using:
 ```
@@ -48,7 +57,7 @@ Save the file (Ctrl+X, y), and reboot the Raspberry Pi.
 
 At this point it is worth checking that you can communicate with your RTLSDR, which can be achieved by running the `rtl_test` utility and checking for error messages in the output.
 
-### 2.3. Cloning & Configuring the Radiosonde Auto RX Repository
+### 3.3. Cloning & Configuring the Radiosonde Auto RX Repository
 From your home directory, run:
 ```
 $ git clone https://github.com/projecthorus/radiosonde_auto_rx.git
@@ -59,7 +68,7 @@ $ cp station.cfg.example station.cfg
 
 Edit station.cfg (i.e. `nano station.cfg`) and modify the settings as required. For further information on configuration, refer to the [Configuration Settings](https://github.com/projecthorus/radiosonde_auto_rx/wiki/Configuration-Settings) page.
 
-### 2.4. Initial Testing
+### 3.4. Initial Testing
 To check everything is operational, start up the automatic receiver script using:
 ```
 (from within radiosonde_auto_rx/auto_rx)
@@ -103,16 +112,13 @@ samples/bit: 10.00
 ```
 (Note that the above sonde has no GPS lock, hence the all-zero position reports.)
 
-To shut-down the automatic reception script, run the following in another terminal:
-```
-$ killall python
-$ killall rtl_fm
-```
-(Yes, this is a bit extreme - we're still working on making shutdown a bit easier...)
+To shut-down the automatic reception script, hit Ctrl-C a few times, the various threads will eventually close. If you have troubles, run `killall python` and `killall rtl_fm`.
 
-### 2.5. Automatic / Continuous Operation
+When a Radiosonde is successfully detected, a log-file will be written to the auto_rx/log/ directory, containing the telemetry for that flight. 
 
-#### 2.5.1. Option #1 - Operation as a systemd Service (Preferred)
+### 3.5. Automatic / Continuous Operation
+
+#### 3.5.1. Option #1 - Operation as a systemd Service (Preferred)
 auto_rx can be operated in a 'continuous' mode, running as a systemd service.
 
 To set this up, the auto_rx.service file (located in radiosonde_auto_rx/auto_rx) must be edited to include your username, and the path to this directory.
@@ -151,7 +157,7 @@ To stop the service, simply run:
 $ sudo systemctl stop auto_rx.service
 ```
 
-#### 2.5.2. Option #2 - Operation via Crontab (Alternate if no systemd)
+#### 3.5.2. Option #2 - Operation via Crontab (Alternate if no systemd)
 As radiosonde launch times are quite predictable, auto_rx.py can be started around launch-time using a [crontab](https://help.ubuntu.com/community/CronHowto) entry.
 
 Note that when a process runs within cron, it doesn't have access to the user's $PATH environment variable, and hence utilities like rtl_power and rtl_fm will not be found. This can be fixed by declaring the PATH environment variable within the crontab.
