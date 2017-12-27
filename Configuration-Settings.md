@@ -50,8 +50,8 @@ If you want your receive station to show up on the map, set your station's latit
 Habitat only accepts telemetry in a [specific comma-delimited format](https://ukhas.org.uk/communication:protocol). For a payload to appear on the Habitat tracker, it needs to have a 'payload document', which describes the fields included as part of this format. The payload document I've created for YPADSONDE can be used an template, using the following instructions:
 * Visit http://habitat.habhub.org/genpayload/ , and to the right of 'Payload Configuration Documents', click 'Start from Existing'
 * Type 'YPADSONDE' into the search box, and select the newest YPADSONDE entry (look for the date on the right), which starts editing a new payload document.
-* Change the Payload Name and Description to match your sonde launch.
-* Under Parser Configuration, click 'edit', and change the Callsign to match the payload_callsign value you set earlier.
+* **Change the Payload Name and Description to reflect your sonde launch details.**
+* **Under Parser Configuration, click 'edit', and change the Callsign to match the payload_callsign value you set earlier.**
 * At the bottom of the page, click 'Save', and do the same on the next page shown.
 
 Once you start uploading, your payload should show up on the tracker! Join #highaltitude on Freenode if you have issues.
