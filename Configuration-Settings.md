@@ -35,6 +35,7 @@ This is enabled through the following settings:
   * `<type>` - The model of the radiosonde, i.e. RS92 or RS41
   * `<id>` - The serial number of the radiosonde.
   * `<vel_v>` - The current vertical velocity of the radiosonde (i.e. -5.1 m/s)
+  * `<temp>` - External temperature, reported by the radiosonde. Note that this only works on RS41s for now.
   * Example: `<type> Radiosonde <freq> <vel_v>`
 
 ## Uploading to the Habitat Tracker
