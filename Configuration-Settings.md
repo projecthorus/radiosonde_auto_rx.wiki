@@ -48,7 +48,17 @@ First, the following parameters should be set:
 If you want your receive station to show up on the map, set your station's latitude/longitude in the `[station]` block, and set `[habitat] -> upload_listener_position` to `True`.
 
 ### Setting up a Payload Document in Habitat
-Habitat only accepts telemetry in a [specific comma-delimited format](https://ukhas.org.uk/communication:protocol). For a payload to appear on the Habitat tracker, it needs to have a 'payload document', which describes the fields included as part of this format. The payload document I've created for YPADSONDE can be used an template, using the following instructions:
+Habitat only accepts telemetry in a [specific comma-delimited format](https://ukhas.org.uk/communication:protocol). For a payload to appear on the Habitat tracker, it needs to have a 'payload document', which describes the fields included as part of this format. 
+
+#### Option 1 - Auto Generate Payload Document
+radiosonde_auto_rx can automatically generate a payload document based on the sonde's serial number. If you wish to use this feature, set the payload_callsign field to `<id>` (the default). 
+
+The payload will appear on the Habitat tracker with the sonde's serial number as the callsign.
+
+#### Option 2 - Manual Generation of Payload Document
+If you don't want to use the auto-generated payload documents, you will need to create your own.
+
+The payload document I've created for YPADSONDE can be used an template, using the following instructions:
 * Visit http://habitat.habhub.org/genpayload/ , and to the right of 'Payload Configuration Documents', click 'Start from Existing'
 * Type 'YPADSONDE' into the search box, and select the newest YPADSONDE entry (look for the date on the right), which starts editing a new payload document.
 * **Change the Payload Name and Description to reflect your sonde launch details.**
