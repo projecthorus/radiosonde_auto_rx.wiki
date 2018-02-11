@@ -38,7 +38,7 @@ This section is intended to assist with setup under a fresh Raspbian installatio
 ### 3.1. Software Dependencies
 Install the required dependencies using:
 ```
-$ sudo apt-get install python-numpy python-crcmod sox rtl-sdr git build-essential
+$ sudo apt-get install python-numpy python-crcmod sox rtl-sdr git build-essential usbutils
 ```
 WARNING: If you already have a recent version of rtl-sdr and librtlsdr (i.e. one compiled from source) installed, don't install rtl-sdr via apt-get, as it will result in library mismatches and other interesting errors.
 
