@@ -1,6 +1,6 @@
 Development notes for getting a generic SDR input source working using [SoapySDR](https://github.com/pothosware/SoapySDR) and [rx_tools](https://github.com/rxseger/rx_tools)
 
-WARNING THIS IS NOT COMPLETE.
+WARNING THIS IS NOT COMPLETE, AND IS PROBABLY HORRIBLY BROKEN.
 
 Steps are basically:
  * Install [SoapySDR](https://github.com/pothosware/SoapySDR)
