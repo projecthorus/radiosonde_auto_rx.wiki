@@ -27,8 +27,9 @@ auto_rx can upload sonde positions into APRS-IS, which are then viewable on site
 To use APRS-IS you need an amateur radio licence.
 
 **WARNING WARNING WARNING**
+
 This code pushes the sonde position into APRS-IS as an object. If multiple receive sites push similar data into APRS-IS with slightly different time delays, the track may end up distorted, or other bad things may occur.
-It is **strongly recommended* that only a single launch site in an area is set up to push data into APRS-IS. Please coordinate with people in your area to avoid issues!
+It is **strongly recommended** that only a single launch site in an area is set up to push data into APRS-IS. Please coordinate with people in your area to avoid issues!
 The best way for multiple stations to contribute to tracking is via the Habitat tracker (see below).
 
 APRS-IS output is enabled through the following settings:
