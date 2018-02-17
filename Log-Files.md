@@ -26,6 +26,8 @@ optional arguments:
   --clamp               Clamp tracks to ground instead of showing absolute
                         altitudes.
   --noextrude           Disable Extrusions for absolute flight paths.
+  --lastonly            Only plot last-seen sonde positions, not the flight
+                        paths.
 ```
 For example, to process a single log file, you would call:
 ```
