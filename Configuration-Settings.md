@@ -77,7 +77,7 @@ Once you start uploading, your payload should show up on the tracker! Join #high
 ## Sending Payload data to OziPlotter / OziMux
 Payload position information can be sent into Project Horus's offline balloon tracker ['OziPlotter'](https://github.com/projecthorus/oziplotter), by setting the following parameters:
 * `[oziplotter] -> ozi_enabled` - Set this to `True`
-* `[oziplotter] -> ozi_port` - Set this to 8942 if sending data directly into the OziPlotter application, or leave it at 55681 if sending data into [OziMux](https://github.com/projecthorus/horus_utils). Refer to the [OziPlotter documentation](https://github.com/projecthorus/oziplotter) for more information on configuring OziPlotter, or to the [Horus Utils documentation](https://github.com/projecthorus/horus_utils/wiki) if running the full 'Horus Ground Station' software stack.
+* `[oziplotter] -> ozi_port` - Set this to 8942 if sending data directly into the OziPlotter application, or leave it at 55681 if sending data via [OziMux](https://github.com/projecthorus/horus_utils/wiki#data-selection---ozimux). Refer to the [OziPlotter documentation](https://github.com/projecthorus/oziplotter) for more information on configuring OziPlotter, and to the [Horus Utils documentation](https://github.com/projecthorus/horus_utils/wiki) if running the full 'Horus Ground Station' software stack.
 
 Telemetry is sent to the supplied hostname and port (UDP), in the basic CSV format: `TELEMETRY,HH:MM:SS,latitude,longitude,altitude\n`, so it should be fairly easy to adapt other mapping applications to accept and plot this data.
 
