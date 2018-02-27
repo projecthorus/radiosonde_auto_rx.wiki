@@ -122,12 +122,19 @@ When a Radiosonde is successfully detected, a log-file will be written to the au
 
 ### 3.5. Automatic / Continuous Operation
 
-#### 3.5.1. Option #1 - Operation as a systemd Service (Preferred)
+#### 3.5.1. Option #1 - Operation as a systemd Service (RECOMMENDED) 
 auto_rx can be operated in a 'continuous' mode, running as a systemd service.
 
 To set this up, the auto_rx.service file (located in radiosonde_auto_rx/auto_rx) must be edited to include your username, and the path to this directory.
 
-Edit auto_rx.service with nano (i.e. `nano auto_rx.service`) and modify the `ExecStart`, `WorkingDirectory` and `User` fields:
+```
+$ sudo cp auto_rx.service /etc/systemd/system/
+$ sudo nano /etc/systemd/system/auto_rx.service
+```
+
+If you are not running auto_rx as the 'pi' user, you will need to edit the auto_rx.service file and modify
+the `ExecStart`, `WorkingDirectory` and `User` fields. Otherwise, leave all settings at their defaults:
+
 ```
 [Unit]
 Description=auto_rx
@@ -144,9 +151,8 @@ User=pi
 WantedBy=multi-user.target
 ```
 
-Once edited, install and start the service using:
+Once/if edited, install and start the service using:
 ```
-$ sudo cp auto_rx.service /etc/systemd/system/
 $ sudo systemctl enable auto_rx.service
 $ sudo systemctl start auto_rx.service
 ```
@@ -161,7 +167,7 @@ To stop the service, simply run:
 $ sudo systemctl stop auto_rx.service
 ```
 
-#### 3.5.2. Option #2 - Operation via Crontab (Alternate if no systemd)
+#### 3.5.2. Option #2 - Operation via Crontab (Backup option if systemd not available)
 As radiosonde launch times are quite predictable, auto_rx.py can be started around launch-time using a [crontab](https://help.ubuntu.com/community/CronHowto) entry.
 
 Note that when a process runs within cron, it doesn't have access to the user's $PATH environment variable, and hence utilities like rtl_power and rtl_fm will not be found. This can be fixed by declaring the PATH environment variable within the crontab.
