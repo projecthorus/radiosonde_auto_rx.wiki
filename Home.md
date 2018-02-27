@@ -28,17 +28,19 @@ By running auto_rx continuously, not just at known radiosonde launch times, you 
 ## 2. Hardware Requirements
 * Ideally, a standalone single-board computer (Raspberry Pi 2/3, ODroid, etc...) to run the software. Other Linux machines will also work.
 * A RTLSDR receiver.
-  * A receiver with a TCXO is *mandatory*, and you must make sure the PPM offset value is set correctly ([see here](https://github.com/projecthorus/radiosonde_auto_rx/wiki/Configuration-Settings#important-settings)). The demodulators are quire sensitive to frequency offsets, and the warm-up drift of the non-TCXO RTLSDRs is enough to throw it off.
+  * A receiver with a TCXO is *mandatory*, and you must make sure the PPM offset value is set correctly ([see here](https://github.com/projecthorus/radiosonde_auto_rx/wiki/Configuration-Settings#important-settings)). The demodulators are quire sensitive to frequency offsets, and the warm-up drift of the non-TCXO RTLSDRs is enough to throw it off. I've had great success with the [RTL-SDR.com 'v3' dongles](https://www.rtl-sdr.com/buy-rtl-sdr-dvb-t-dongles/).
 * An antenna suitable for receiving on 400-406 MHz (a basic [1/4 wave monopole](https://m0ukd.com/calculators/quarter-wave-ground-plane-antenna-calculator/) is usually good enough). If you have an 70cm amateur-band antenna, that will probably work fine too.
-* For optimal receive performance, a preamplifier and a band-pass filter, like [this one](https://store.uputronics.com/index.php?route=product/product&path=59&product_id=54).
+* For optimal receive performance, a preamplifier and a band-pass filter, like [this one](https://store.uputronics.com/index.php?route=product/product&path=59&product_id=54). You can still achieve pretty good results without one.
 
 ## 3. Setup & Configuration
 This section is intended to assist with setup under a fresh Raspbian installation. The instructions should be usable on other Debian-based systems. 
 
+For a good guide on setting up a 'headless' (no display) Raspberry Pi 2/3/Zero/ZeroW, [look here](https://hobbytronics.com.pk/raspberry-pi-stretch-headless-setup/).
+
 ### 3.1. Software Dependencies
 Install the required dependencies using:
 ```
-$ sudo apt-get install python-numpy python-crcmod sox rtl-sdr git build-essential usbutils
+$ sudo apt-get install python-numpy python-crcmod sox git build-essential usbutils rtl-sdr
 ```
 WARNING: If you already have a recent version of rtl-sdr and librtlsdr (i.e. one compiled from source) installed, don't install rtl-sdr via apt-get, as it will result in library mismatches and other interesting errors.
 
@@ -54,7 +56,7 @@ blacklist dvb_usb_rtl28xxu
 blacklist rtl2832
 blacklist rtl2830
 ```
-Save the file (Ctrl+X, y), and reboot the Raspberry Pi.
+Save the file (Ctrl+x, y), and reboot the Raspberry Pi.
 
 At this point it is worth checking that you can communicate with your RTLSDR, which can be achieved by running the `rtl_test` utility and checking for error messages in the output.
 
@@ -67,7 +69,7 @@ $ ./build.sh
 $ cp station.cfg.example station.cfg
 ```
 
-Edit station.cfg (i.e. `nano station.cfg`) and modify the settings as required. For further information on configuration, refer to the [Configuration Settings](https://github.com/projecthorus/radiosonde_auto_rx/wiki/Configuration-Settings) page.
+Edit station.cfg (i.e. `nano station.cfg`) and modify the settings as required. For detailed information on configuration settings, please read through the [Configuration Settings](https://github.com/projecthorus/radiosonde_auto_rx/wiki/Configuration-Settings) page.
 
 ### 3.4. Initial Testing
 To check everything is operational, start up the automatic receiver script using:
