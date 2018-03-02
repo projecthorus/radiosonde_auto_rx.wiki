@@ -8,13 +8,13 @@ These settings should be adjusted prior to first-run:
   * Europe: 400 - 406 MHz
   * Elsewhere: ??? (e-mail us if you know!)
 
-* `[rtlsdr] -> rtlsdr_ppm` - This sets the frequency error (in parts-per-million - ppm) of your RTLSDR. You can determine the ppm offset via a number of methods, such as [kalibrate-rtl](https://www.rtl-sdr.com/how-to-calibrate-rtl-sdr-using-kalibrate-rtl-on-linux/) (if you have GSM signals nearby) or using [LTE-Cell-Scanner](https://gist.github.com/darksidelemm/b517e6a9b821c50c170f1b9b7d65b824), if you only have LTE around (i.e. Australia).
+* `[sdr] -> sdr_ppm` - This sets the frequency error (in parts-per-million - ppm) of your RTLSDR. You can determine the ppm offset via a number of methods, such as [kalibrate-rtl](https://www.rtl-sdr.com/how-to-calibrate-rtl-sdr-using-kalibrate-rtl-on-linux/) (if you have GSM signals nearby) or using [LTE-Cell-Scanner](https://gist.github.com/darksidelemm/b517e6a9b821c50c170f1b9b7d65b824), if you only have LTE around (i.e. Australia).
 
 NOTE: Setting the PPM is fairly important for this application. Pretty much all radiosondes transmit on 10 kHz frequency steps, so the scanning code takes advantage of this and quantises detected peaks to the nearest 10 kHz step. If the receiver is off-frequency (due to bad ppm), it can result in poor receive performance, and potentially no decode. 
 
 ## RTLSDR Settings
-* `[rtlsdr] -> rtlsdr_bias` - This will enable the bias-tee found on the ['v3' RTLSDR Dongles](https://www.rtl-sdr.com/buy-rtl-sdr-dvb-t-dongles/), which can be used to power a preamplifier up the coax.
-* `[rtlsdr] -> rtlsdr_gain` - If using a preamplifier, it's recommended to dial back the gain on the RTLSDR unit itself to avoid overload. Use the `rtl_test` utility to find out what gain settings your RTLSDR supports and experiment.
+* `[sdr] -> sdr_bias` - This will enable the bias-tee found on the ['v3' RTLSDR Dongles](https://www.rtl-sdr.com/buy-rtl-sdr-dvb-t-dongles/), which can be used to power a preamplifier up the coax.
+* `[sdr] -> sdr_gain` - If using a preamplifier, it's recommended to dial back the gain on the RTLSDR unit itself to avoid overload. Use the `rtl_test` utility to find out what gain settings your RTLSDR supports and experiment.
 
 ## White / Black / Grey-lists of Frequencies
 Frequencies can be added to one of three lists, with the following behaviour:
@@ -57,7 +57,7 @@ If you want your receive station to show up on the map, set your station's latit
 ### Setting up a Payload Document in Habitat
 Habitat only accepts telemetry in a [specific comma-delimited format](https://ukhas.org.uk/communication:protocol). For a payload to appear on the Habitat tracker, it needs to have a 'payload document', which describes the fields included as part of this format. 
 
-#### Option 1 - Auto Generate Payload Document
+#### Option 1 - Auto Generate Payload Document (Recommended)
 radiosonde_auto_rx can automatically generate a payload document based on the sonde's serial number. If you wish to use this feature, set the payload_callsign field to `<id>` (the default). 
 
 The payload will appear on the Habitat tracker with the sonde's serial number as the callsign.
