@@ -11,6 +11,8 @@ Currently we support the following radiosonde types:
 
 Support for other radiosondes may be added as required (send us sondes to test with!)
 
+**This software is under regular development. Please [update regularly](https://github.com/projecthorus/radiosonde_auto_rx/wiki/Performing-Updates) to get bug-fixes and improvements!**
+
 The key changes from the RS master codebase are:
 * Addition of the auto_rx directory, containing the auto_rx automatic reception software
 * Modifications to the rs92 and rs41 decoders, to provide telemetry output in JSON format.
