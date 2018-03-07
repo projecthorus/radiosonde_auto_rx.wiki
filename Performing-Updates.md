@@ -19,6 +19,5 @@ and edit station.cfg as per the main installation instructions.
 
 Once all the updates have been performed, restart the auto_rx service using:
 ```
-$ sudo systemctl stop auto_rx.service
-$ sudo systemctl start auto_rx.service
+$ sudo systemctl restart auto_rx.service
 ```
