@@ -17,6 +17,9 @@ The key changes from the RS master codebase are:
 
 Improvements from the upstream RS codebase will be merged into this codebase when/where appropriate.
 
+## Latest Updates
+* 2018-03-07 - Radiosonde callsigns uploaded to Habitat are now pre-pended with 'RS_' to make filtering out radiosonde on tracker.habhub.org easier.
+
 ## 1. General Theory of Operation
 This software performs the following steps:
 1. Use rtl_power to scan across a user-defined frequency range, and detect peaks in the spectrum.
