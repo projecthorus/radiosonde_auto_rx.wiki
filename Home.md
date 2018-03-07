@@ -17,6 +17,9 @@ The key changes from the RS master codebase are:
 
 Improvements from the upstream RS codebase will be merged into this codebase when/where appropriate.
 
+Please consider joining the Google Group to receive updates on new software features:
+https://groups.google.com/forum/#!forum/radiosonde_auto_rx
+
 ## Latest Updates
 * 2018-03-07 - Radiosonde callsigns uploaded to Habitat are now pre-pended with 'RS_' to make filtering out radiosonde on tracker.habhub.org easier.
 
