@@ -49,7 +49,7 @@ APRS-IS output is enabled through the following settings:
 Uploading positions to the [Habitat High-Altitude Balloon tracker](http://tracker.habhub.org) gives the benefit of getting live predictions of the balloon's flight path, however setup is a bit more complicated than with APRS.
 
 First, the following parameters should be set:
-* `[habitat] -> payload_callsign` - The callsign your flight will appears as on Habitat. Since most radiosondes are launched near airport, I strongly suggest using the ICAO code of that airport, followed by `SONDE`. For example, in Adelaide (ICAO: YPAD), I use the callsign `YPADSONDE`.
+* `[habitat] -> payload_callsign` - The callsign your flight will appears as on Habitat. Leave this at '<id>' to have this automatically generated based on the sonde's serial number.
 * `[habitat] -> uploader_callsign` -> Your callsign, which will show up in the 'received via' section on the tracker.
 
 If you want your receive station to show up on the map, set your station's latitude/longitude in the `[station]` block, and set `[habitat] -> upload_listener_position` to `True`.
