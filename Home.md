@@ -24,6 +24,7 @@ https://groups.google.com/forum/#!forum/radiosonde_auto_rx
 
 ## Latest Updates
 * 2018-03-07 - Radiosonde callsigns uploaded to Habitat are now pre-pended with 'RS_' to make filtering out radiosonde on tracker.habhub.org easier.
+* 2018-03-08 - The HabHub listener information 'Radio' field now contains information on the release date of this software. This should make it easier to identify who is running older versions :-)
 
 ## 1. General Theory of Operation
 This software performs the following steps:
