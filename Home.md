@@ -2,6 +2,7 @@
 
 This fork of [rs1279's RS](https://github.com/rs1729/RS) codebase provides a set of utilities ('auto_rx') to allow automatic reception and uploading of [Radiosonde](https://en.wikipedia.org/wiki/Radiosonde) positions to multiple services, including:
 * The [Habitat High-Altitude Balloon Tracker](https://tracker.habhub.org)
+  * **Please note the HabHub Tracker now filters out radiosondes by default.** To view the radiosondes again, clear the search field at the top-left of the tracker of all text, and press enter. On mobile browsers, you will need to remove the `&q=!RS_*;` argument from the end of the URL.
 * APRS-IS (for display on sites such as [aprs.fi](https://aprs.fi)
 * [OziPlotter](https://github.com/projecthorus/oziplotter), for mobile radiosonde chasing.
 
@@ -25,7 +26,7 @@ https://groups.google.com/forum/#!forum/radiosonde_auto_rx
 ## Latest Updates
 * 2018-03-07 - Radiosonde callsigns uploaded to Habitat are now pre-pended with 'RS_' to make filtering out radiosonde on tracker.habhub.org easier.
 * 2018-03-08 - The HabHub listener information 'Radio' field now contains information on the release date of this software. This should make it easier to identify who is running older versions :-)
-* 2018-03-11 - **Please note the HabHub Tracker now filters out radiosondes by default.** To view the radiosondes again, clear the search field at the top-left of the tracker of all text, and press enter.
+* 2018-03-11 - **Please note the HabHub Tracker now filters out radiosondes by default.** To view the radiosondes again, clear the search field at the top-left of the tracker of all text, and press enter. On mobile browsers, you will need to remove the `&q=!RS_*;` argument from the end of the URL.
 
 ## 1. General Theory of Operation
 This software performs the following steps:
