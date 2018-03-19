@@ -83,6 +83,9 @@ Telemetry is sent to the supplied hostname and port (UDP), in the basic CSV form
 
 ### 'Payload Summary' Output
 Within the [horus_utils](https://github.com/projecthorus/horus_utils) telemetry routing system, 'Payload Summary' messages are used to broadcast a summary of payload telemetry data (time, lat, lon, alt) into the local network via UDP broadcast. These are then used by other applications for things like heads-up-displays.
+
+Information on the format of these packets is [available here](https://github.com/projecthorus/horus_utils/wiki/5.-UDP-Broadcast-Messages#payload-summary-payload_summary).
+
 Normally OziMux is responsible for producing these packets, but if you don't wish to run OziMux, you can have radiosonde_auto_rx produce them by setting:
 * `[oziplotter] -> payload_summary_enabled = True`
 
