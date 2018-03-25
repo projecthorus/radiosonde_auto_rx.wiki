@@ -28,6 +28,7 @@ https://groups.google.com/forum/#!forum/radiosonde_auto_rx
 * 2018-03-08 - The HabHub listener information 'Radio' field now contains information on the release date of this software. This should make it easier to identify who is running older versions :-)
 * 2018-03-11 - **Please note the HabHub Tracker now filters out radiosondes by default.** To view the radiosondes again, clear the search field at the top-left of the tracker of all text, and press enter. On mobile browsers, you will need to remove the `&q=!RS_*;` argument from the end of the URL.
 * 2018-03-18 - Added filtering of Payload IDs which do not match the expected Vaisala Serial Number format (http://vaisala.com/sites/default/files/documents/Vaisala Radiosonde RS41 Serial Number.pdf).
+* 2018-03-25 - A few additional fields added to the [payload summary](https://github.com/projecthorus/horus_utils/wiki/5.-UDP-Broadcast-Messages#payload-summary-payload_summary) UDP broadcast messages. No need to update unless you use this feature.
 
 ## 1. General Theory of Operation
 This software performs the following steps:
