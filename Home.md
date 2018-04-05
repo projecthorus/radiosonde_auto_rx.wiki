@@ -82,6 +82,7 @@ $ cd radiosonde_auto_rx/auto_rx
 $ ./build.sh
 $ cp station.cfg.example station.cfg
 ```
+It is normal for a few warnings to appear when running build.sh.
 
 Edit station.cfg (i.e. `nano station.cfg`) and modify the settings as required. For detailed information on configuration settings, please read through the [Configuration Settings](https://github.com/projecthorus/radiosonde_auto_rx/wiki/Configuration-Settings) page.
 
