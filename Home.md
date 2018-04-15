@@ -24,11 +24,9 @@ Please consider joining the Google Group to receive updates on new software feat
 https://groups.google.com/forum/#!forum/radiosonde_auto_rx
 
 ## Latest Updates
-* 2018-03-07 - Radiosonde callsigns uploaded to Habitat are now pre-pended with 'RS_' to make filtering out radiosonde on tracker.habhub.org easier.
-* 2018-03-08 - The HabHub listener information 'Radio' field now contains information on the release date of this software. This should make it easier to identify who is running older versions :-)
-* 2018-03-11 - **Please note the HabHub Tracker now filters out radiosondes by default.** To view the radiosondes again, clear the search field at the top-left of the tracker of all text, and press enter. On mobile browsers, you will need to remove the `&q=!RS_*;` argument from the end of the URL.
+* 2018-03-07 - Radiosonde callsigns uploaded to Habitat are now pre-pended with 'RS_' to make filtering out radiosonde on tracker.habhub.org easier. **Please note the HabHub Tracker now filters out radiosondes by default.** To view the radiosondes again, clear the search field at the top-left of the tracker of all text, and press enter. On mobile browsers, you will need to remove the `&q=!RS_*;` argument from the end of the URL.
 * 2018-03-18 - Added filtering of Payload IDs which do not match the expected Vaisala Serial Number format (http://vaisala.com/sites/default/files/documents/Vaisala Radiosonde RS41 Serial Number.pdf).
-* 2018-03-25 - A few additional fields added to the [payload summary](https://github.com/projecthorus/horus_utils/wiki/5.-UDP-Broadcast-Messages#payload-summary-payload_summary) UDP broadcast messages. No need to update unless you use this feature.
+* 2018-04-15 - Changed all HTTP GET/POST code over to use the [requests](http://docs.python-requests.org/en/master/) library. **Note that you will need to install this library using `sudo apt-get install python-requests` before restarting auto_rx.**
 
 ## 1. General Theory of Operation
 This software performs the following steps:
@@ -54,7 +52,7 @@ For a good guide on setting up a 'headless' (no display) Raspberry Pi 2/3/Zero/Z
 ### 3.1. Software Dependencies
 Install the required dependencies using:
 ```
-$ sudo apt-get install python-numpy python-crcmod sox git build-essential usbutils rtl-sdr
+$ sudo apt-get install python-numpy python-crcmod python-requests sox git build-essential usbutils rtl-sdr
 ```
 WARNING: If you already have a recent version of rtl-sdr and librtlsdr (i.e. one compiled from source) installed, don't install rtl-sdr via apt-get, as it will result in library mismatches and other interesting errors.
 
