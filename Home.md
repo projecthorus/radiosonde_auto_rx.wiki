@@ -26,7 +26,7 @@ https://groups.google.com/forum/#!forum/radiosonde_auto_rx
 ## Latest Updates
 * 2018-03-07 - Radiosonde callsigns uploaded to Habitat are now pre-pended with 'RS_' to make filtering out radiosonde on tracker.habhub.org easier. **Please note the HabHub Tracker now filters out radiosondes by default.** To view the radiosondes again, clear the search field at the top-left of the tracker of all text, and press enter. On mobile browsers, you will need to remove the `&q=!RS_*;` argument from the end of the URL.
 * 2018-03-18 - Added filtering of Payload IDs which do not match the expected Vaisala Serial Number format (http://vaisala.com/sites/default/files/documents/Vaisala Radiosonde RS41 Serial Number.pdf).
-* 2018-04-15 - Changed all HTTP GET/POST code over to use the [requests](http://docs.python-requests.org/en/master/) library. **Note that you will need to install this library using `sudo apt-get install python-requests` before restarting auto_rx.**
+* **2018-04-17** - Changed all HTTP GET/POST code over to use the [requests](http://docs.python-requests.org/en/master/) library. **Note that you will need to install this library using `sudo apt-get install python-requests` before restarting auto_rx.** (Re-pushed this on 2018-14-17 to fix a few silly bugs)
 
 ## 1. General Theory of Operation
 This software performs the following steps:
