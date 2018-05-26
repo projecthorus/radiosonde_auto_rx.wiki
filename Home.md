@@ -52,7 +52,7 @@ For a good guide on setting up a 'headless' (no display) Raspberry Pi 2/3/Zero/Z
 ### 3.1. Software Dependencies
 Install the required dependencies using:
 ```
-$ sudo apt-get install python-numpy python-crcmod python-requests sox git build-essential usbutils rtl-sdr
+$ sudo apt-get install python-numpy python-crcmod python-requests python-dateutil sox git build-essential usbutils rtl-sdr
 ```
 WARNING: If you already have a recent version of rtl-sdr and librtlsdr (i.e. one compiled from source) installed, don't install rtl-sdr via apt-get, as it will result in library mismatches and other interesting errors.
 
