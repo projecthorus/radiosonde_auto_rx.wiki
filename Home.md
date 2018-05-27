@@ -52,13 +52,28 @@ For a good guide on setting up a 'headless' (no display) Raspberry Pi 2/3/Zero/Z
 ### 3.1. Software Dependencies
 Install the required dependencies using:
 ```
-$ sudo apt-get install python-numpy python-crcmod python-requests python-dateutil sox git build-essential usbutils rtl-sdr
+$ sudo apt-get install python-numpy python-crcmod python-requests python-dateutil sox git build-essential cmake usbutils libusb-1.0-0-dev
 ```
-WARNING: If you already have a recent version of rtl-sdr and librtlsdr (i.e. one compiled from source) installed, don't install rtl-sdr via apt-get, as it will result in library mismatches and other interesting errors.
 
-### 3.2. RTL-DVB Kernel Module Blacklisting
+### 3.2. RTL-SDR from source
+As we may we wish to use the bias-tee option in the newer v3 RTLSDRs, we need a fairly recent version of the rtl-sdr software. Recent ubuntu distributions provide this support in the rtl-sdr package (package version 0.5.3-12 or newer), however at the time of writing (2018-05-29), Raspbian *does not*.
+
+If your package manager's version of rtl-sdr *does not* provide bias-tee support (no -T option), then you will need to compile from source:
+```
+$ git clone https://github.com/osmocom/rtl-sdr.git
+$ cd rtl-sdr
+$ mkdir build
+$ cd build
+$ cmake -DINSTALL_UDEV_RULES=ON -DDETACH_KERNEL_DRIVER=ON ../
+$ sudo make install
+$ sudo ldconfig
+```
+IMPORTANT NOTE: Make sure to remove any installations of rtl-sdr already on your system before compiling/installing from source. (i.e. `sudo apt-get remove rtl-sdr librtlsdr0 librtlsdr-dev`
+
+### 3.2.1 RTL-DVB Kernel Module Blacklisting
 Because the kernel rtl_dvb driver (yes, these SDRs *can* be used to watch TV after all) will inhibit our intended use, we need to blacklist a few kernel modules.
-Create a new module blacklist file using:
+
+If you installed rtl-sdr from source as above, then a blacklist file should have already been installed, otherwise create a new module blacklist file using:
 ```
 $ sudo nano /etc/modprobe.d/rtlsdr-blacklist.conf
 ```
