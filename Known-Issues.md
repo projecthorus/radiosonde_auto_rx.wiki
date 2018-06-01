@@ -1,5 +1,5 @@
 ## Many Spurs Detected, resulting in slow scan times
-With high gain settings, or just with strong signals in general, many peaks get detected. This results in auto_rx trying to detect a radiosonde on every one of those peaks, which can take quite some time.
+With high gain settings, or just with strong signals in general, many peaks get detected. This results in auto_rx trying to detect a radiosonde on every one of those peaks, which can take quite some time. The `[advanced]->max_peaks` configuration file option allows limiting of the number of scanned peaks.
 
 There are a few features added to the software to try and mitigate this:
 * As the peaks are quantised to 10kHz boundaries, you often end up with a lot of duplicates - these are now removed, reducing the number of frequencies to search.
