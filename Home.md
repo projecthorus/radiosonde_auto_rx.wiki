@@ -2,21 +2,22 @@
 
 This fork of [rs1279's RS](https://github.com/rs1729/RS) codebase provides a set of utilities ('auto_rx') to allow automatic reception and uploading of [Radiosonde](https://en.wikipedia.org/wiki/Radiosonde) positions to multiple services, including:
 * The [Habitat High-Altitude Balloon Tracker](https://tracker.habhub.org)
-  * **Please note the HabHub Tracker now filters out radiosondes by default.** To view the radiosondes again, clear the search field at the top-left of the tracker of all text, and press enter. On mobile browsers, you will need to remove the `&q=!RS_*;` argument from the end of the URL.
+  * **Please note the HabHub Tracker now filters out radiosondes by default.** To view the radiosondes again, clear the search field at the top-left of the tracker of all text, and press enter. Alternatively, use our front-end to HabHub at: [https://sondehub.org/](https://sondehub.org/)
 * APRS-IS (for display on sites such as [aprs.fi](https://aprs.fi)
 * [OziPlotter](https://github.com/projecthorus/oziplotter), for mobile radiosonde chasing.
 
 Currently we support the following radiosonde types:
 * Vaisala RS92SGP
 * Vaisala RS41SGP
+* Graw DFM06/DFM09
 
-Support for other radiosondes may be added as required (send us sondes to test with!)
+Support for other radiosondes may be added as required (please send us sondes to test with!)
 
 **This software is under regular development. Please [update regularly](https://github.com/projecthorus/radiosonde_auto_rx/wiki/Performing-Updates) to get bug-fixes and improvements!**
 
 The key changes from the RS master codebase are:
 * Addition of the auto_rx directory, containing the auto_rx automatic reception software
-* Modifications to the rs92 and rs41 decoders, to provide telemetry output in JSON format.
+* Modifications to the rs92/rs41/dfm decoders, to provide telemetry output in JSON format.
 
 Improvements from the upstream RS codebase will be merged into this codebase when/where appropriate.
 
@@ -24,16 +25,16 @@ Please consider joining the Google Group to receive updates on new software feat
 https://groups.google.com/forum/#!forum/radiosonde_auto_rx
 
 ## Latest Updates
-* 2018-03-07 - Radiosonde callsigns uploaded to Habitat are now pre-pended with 'RS_' to make filtering out radiosonde on tracker.habhub.org easier. **Please note the HabHub Tracker now filters out radiosondes by default.** To view the radiosondes again, clear the search field at the top-left of the tracker of all text, and press enter. On mobile browsers, you will need to remove the `&q=!RS_*;` argument from the end of the URL.
-* 2018-03-18 - Added filtering of Payload IDs which do not match the expected Vaisala Serial Number format (http://vaisala.com/sites/default/files/documents/Vaisala Radiosonde RS41 Serial Number.pdf).
-* **2018-04-17** - Changed all HTTP GET/POST code over to use the [requests](http://docs.python-requests.org/en/master/) library. **Note that you will need to install this library using `sudo apt-get install python-requests` before restarting auto_rx.** (Re-pushed this on 2018-14-17 to fix a few silly bugs)
+* 2018-06-01 - Major restructure of auto_rx code. This involves changes to just about all parts of the codebase, including the configuration file, and adds a few additional dependencies. It is *strongly* suggested that you delete your current radiosonde_auto_rx directory (backing up log-files if necessary) and re-download/configure. Make sure to re-run the dependency installation steps below to ensure you have all the necessary dependencies.
 
 ## 1. General Theory of Operation
 This software performs the following steps:
 1. Use rtl_power to scan across a user-defined frequency range, and detect peaks in the spectrum.
 2. For each detected peak frequency, run the rs_detect utility, which determines if a radiosonde signal is present, and what type it is. This detection is performed using correlation, and will detect a sonde many dB below the threshold where a decode is possible.
 3. If a radiosonde signal is found, start demodulating it, and upload data to various internet services.
-4. If no peaks are found, or if no packets are heard from the radiosonde in a given amount of time (2 minutes by default), go back to step 1.
+4. If no peaks are found, or if no packets are heard from the radiosonde in a given amount of time (3 minutes by default), go back to step 1.
+
+The latest versions can make use of multiple RTLSDRs to allow for tracking of many radiosondes simultaneously. The number of simultaneous radiosondes you can track is limited only by the number of RTLSDRs you have setup! 
 
 By running auto_rx continuously, not just at known radiosonde launch times, you may see other radiosonde launches (military or otherwise) that would otherwise go un-noticed. Here in Australia, we discovered the Bureau of Meteorology's Ozone sounding schedule this way (which was later confirmed by the Bureau - thanks guys!).
 
@@ -107,45 +108,37 @@ $ python auto_rx.py
 ```
 Depending on how you have configured the software, you should see output similar to the following:
 ```
-2017-12-17 17:13:35,078 INFO:Habitat Listener: Listener information uploaded.
-2017-12-17 17:13:35,094 INFO:Running frequency scan.
-< Lots of rtl_power debug output here >
-2017-12-17 17:13:55,188 INFO:Peaks found at (MHz): [ 404.53  405.5   404.47]
-2017-12-17 17:13:55,188 INFO:Attempting sonde detection on 404.530 MHz
-sample: 384003
-8s = 384000 samples
-found: NO
-2017-12-17 17:14:05,202 INFO:Attempting sonde detection on 405.500 MHz
-sample: 384008
-8s = 384000 samples
-found: NO
+2018-06-01 21:54:18,753 INFO:Reading configuration file...
+2018-06-01 21:54:20,611 INFO:Config - Tested SDR #0 OK
+2018-06-01 21:54:20,612 INFO:Telemetry Logger - Started Telemetry Logger Thread.
+2018-06-01 21:54:20,621 INFO:APRS-IS - APRS Uploader Started.
+2018-06-01 21:54:20,622 INFO:OziMux - Started OziMux / Payload Summary Exporter
+2018-06-01 21:54:20,622 INFO:SDR #0 has been allocated to Scanner.
+2018-06-01 21:54:22,480 INFO:Scanner #0 - Starting Scanner Thread
+2018-06-01 21:54:22,486 INFO:Scanner #0 - Running frequency scan.
+2018-06-01 21:54:24,883 INFO:Habitat - Listener information uploaded.
 ```
 This indicates that the software is successfully scanning for radiosondes. The rest of the functionality can only be tested with a signal from a radiosonde. These are launched at around 11:15Z and 23:15Z at most major airports around the world. 
 
 When a sonde is found, the following output will be seen:
 ```
-2017-12-17 17:18:55,258 INFO:Attempting sonde detection on 405.500 MHz
-sample: 10755
-8s = 384000 samples
-found: RS41 (2017-11-17 06:48Z)
-2017-12-17 17:18:57,749 INFO:Detected a RS41!
-2017-12-17 17:18:57,749 INFO:Starting decoding of RS41 on 405.500 MHz
-2017-12-17 17:18:58,594 INFO:Habitat Listener: Listener information uploaded.
-2017-12-17 17:18:58,594 INFO:Started Internet Push thread.
-2017-12-17 17:18:58,594 INFO:Started OziPlotter Push thread.
-sample_rate: 48000
-bits       : 8
-channels   : 1
-samples/bit: 10.00
-2017-12-17 17:19:01,471 INFO:TELEMETRY: 00000000,10,1980-01-06T06:49:17.010Z,0.00000,0.00000,0.0,True
-2017-12-17 17:19:02,300 INFO:Data pushed to APRS-IS: ;VK5QI-12 *111111z0000.00S/00000.00EO000/000/A=000000 Radiosonde Auto-RX 405.500 MHz
-2017-12-17 17:19:03,120 INFO:Telemetry uploaded to Habitat: $$YPADSONDE,10,06:49:17,0.00000,0.00000,0,0.0,0.0,0.0*7308
+2018-06-01 21:56:12,077 INFO:Scanner #0 - Detected peaks on 1 frequencies (MHz): [402.5]
+2018-06-01 21:56:17,521 INFO:Detected new RS41 sonde on 402.500 MHz!
+2018-06-01 21:56:17,521 INFO:Halting Scanner to decode detected radiosonde.
+2018-06-01 21:56:17,521 INFO:Scanner #0 - Waiting for current scan to finish...
+2018-06-01 21:56:25,686 INFO:Scanner #0 - Scanner Thread Closed.
+2018-06-01 21:56:25,687 INFO:SDR #0 has been allocated to Decoder (RS41, 402.500 MHz).
+2018-06-01 21:56:27,556 INFO:Decoder #0 RS41 402.500 - Starting decoder subprocess.
+2018-06-01 21:56:30,868 INFO:Telemetry Logger - Opening new log file: ./log/20180601-113422_N3740572_RS41_402500_sonde.log
+2018-06-01 21:56:37,172 INFO:Habitat - Listener information uploaded.
+2018-06-01 21:56:41,747 INFO:APRS-IS - Uploaded to APRS-IS: ;N3740572 *111111z3509.05S/13854.80EO116/046/A=053079 RS41 Radiosonde 402.500 MHz 5.2m/s http://bit.ly/2Bj4Sfk
+...
 ```
-(Note that the above sonde has no GPS lock, hence the all-zero position reports.)
+Depending on what exporter options have been enabled (Habitat, APRS, OziPlotter), you will see indications when telemetry has been uploaded. If no exporters are enabled, you will only see telemetry information with the 'verbose' logging option enabled (`-v`).
 
-To shut-down the automatic reception script, hit Ctrl-C a few times, the various threads will eventually close. If you have troubles, run `killall python` and `killall rtl_fm`.
+To shut-down the automatic reception script hit Ctrl-C, and the threads will eventually close.
 
-When a Radiosonde is successfully detected, a log-file will be written to the auto_rx/log/ directory, containing the telemetry for that flight. 
+When a Radiosonde is successfully detected, a log-file will be written to the auto_rx/log/ directory, containing the telemetry for that flight. Radiosonde telemetry will not be written to the 
 
 ### 3.5. Automatic / Continuous Operation
 
