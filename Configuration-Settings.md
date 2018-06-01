@@ -8,13 +8,22 @@ These settings should be adjusted prior to first-run:
   * Europe: 400 - 406 MHz
   * Elsewhere: ??? (e-mail us if you know!)
 
-* `[sdr] -> sdr_ppm` - This sets the frequency error (in parts-per-million - ppm) of your RTLSDR. You can determine the ppm offset via a number of methods, such as [kalibrate-rtl](https://www.rtl-sdr.com/how-to-calibrate-rtl-sdr-using-kalibrate-rtl-on-linux/) (if you have GSM signals nearby) or using [LTE-Cell-Scanner](https://gist.github.com/darksidelemm/b517e6a9b821c50c170f1b9b7d65b824), if you only have LTE around (i.e. Australia).
+* `[sdr_1] -> ppm` - This sets the frequency error (in parts-per-million - ppm) of your RTLSDR. You can determine the ppm offset via a number of methods, such as [kalibrate-rtl](https://www.rtl-sdr.com/how-to-calibrate-rtl-sdr-using-kalibrate-rtl-on-linux/) (if you have GSM signals nearby) or using [LTE-Cell-Scanner](https://gist.github.com/darksidelemm/b517e6a9b821c50c170f1b9b7d65b824), if you only have LTE around (i.e. Australia).
 
 NOTE: Setting the PPM is fairly important for this application. Pretty much all radiosondes transmit on 10 kHz frequency steps, so the scanning code takes advantage of this and quantises detected peaks to the nearest 10 kHz step. If the receiver is off-frequency (due to bad ppm), it can result in poor receive performance, and potentially no decode. 
 
 ## RTLSDR Settings
-* `[sdr] -> sdr_bias` - This will enable the bias-tee found on the ['v3' RTLSDR Dongles](https://www.rtl-sdr.com/buy-rtl-sdr-dvb-t-dongles/), which can be used to power a preamplifier up the coax.
-* `[sdr] -> sdr_gain` - If using a preamplifier, it's recommended to dial back the gain on the RTLSDR unit itself to avoid overload. Use the `rtl_test` utility to find out what gain settings your RTLSDR supports and experiment.
+* `[sdr_1] -> bias` - Setting this to True will enable the bias-tee found on the ['v3' RTLSDR Dongles](https://www.rtl-sdr.com/buy-rtl-sdr-dvb-t-dongles/), which can be used to power a preamplifier up the coax.
+* `[sdr_1] -> gain` - If using a preamplifier, it's recommended to dial back the gain on the RTLSDR unit itself to avoid overload. Use the `rtl_test` utility to find out what gain settings your RTLSDR supports and experiment.
+* `[sdr_1] -> device_idx` - If you want to use a particular RTLSDR, you can enter the device ID or serial number in here. Otherwise, leave this at 0.
+
+### Use of multiple RTLSDRs
+To use multiple RTLSDRs to enable tracking of multiple sondes, we need a way of distinguishing individual RTLSDRs. To do this, we use the `rtl_eeprom` utility to set the serial numbers of the RTLSDRs to unique values. 
+For example, to set the serial number of a connected RTLSDR (with only one RTLSDR connected!!) to 00000002, you would run:
+```
+$ rtl_eeprom -s 00000002
+```
+Once you have set the serial numbers on your RTLSDRs, set the `[sdr]->sdr_quantity` field as appropriate, and set the `[sdr_1]/[sdr_2]/etc->device_idx` fields to the serial numbers. The ppm, gain and bias settings are set individually for each configured RTLSDR.
 
 ## White / Black / Grey-lists of Frequencies
 Frequencies can be added to one of three lists, with the following behaviour:
@@ -33,11 +42,12 @@ It is **strongly recommended** that only a single launch site in an area is set 
 The best way for multiple stations to contribute to tracking is via the Habitat tracker (see below).
 
 APRS-IS output is enabled through the following settings:
-* `[upload] -> enable_aprs` - Set this to `True`
+* `[aprs] -> aprs_enabled` - Set this to `True`
+* `[aprs] -> upload_rate` - How often to upload positions to APRS (in seconds). Uploading more often than every 30 seconds is discouraged.
 * `[aprs] -> aprs_user` - Your amateur radio callsign.
 * `[aprs] -> aprs_pass` - Your APRS-IS passcode (a 5-digit number, which you can [generate here](https://apps.magicbug.co.uk/passcode/))
-* `[aprs] -> aprs_object_id` - The 'object name' that the sonde will appears as on APRS-IS. For example, this could be `N0CALL-12` (please don't use this callsign!!). Alternatively, you can use `<id>` which will be replaced by the radiosonde's 8-digit serial number (i.e. `M1234567`)
-* `[aprs] -> aprs_beacon_comment` - What goes in the comment field of the APRS beacon. The following data fields can be included, and will be auto-replaced with the actual data:
+* `[aprs] -> aprs_object_id` - The 'object name' that the sonde will appears as on APRS-IS. By default, this is set to `<id>`, which is replaced with the sonde serial number. You can also set this to a callsign (i.e. 'N0CALL-12'), though this should not be used if multiple sondes are tracked simultaneously.
+* `[aprs] -> aprs_custom_comment` - What goes in the comment field of the APRS beacon. The following data fields can be included, and will be auto-replaced with the actual data:
   * `<freq>` - The sonde's TX frequency, i.e. 400.500 MHz
   * `<type>` - The model of the radiosonde, i.e. RS92 or RS41
   * `<id>` - The serial number of the radiosonde.
@@ -49,8 +59,10 @@ APRS-IS output is enabled through the following settings:
 Uploading positions to the [Habitat High-Altitude Balloon tracker](http://tracker.habhub.org) gives the benefit of getting live predictions of the balloon's flight path, however setup is a bit more complicated than with APRS.
 
 First, the following parameters should be set:
+* `[habitat] -> habitat_enabled` - Set this to `True`
 * `[habitat] -> payload_callsign` - The callsign your flight will appears as on Habitat. Leave this at '<id>' to have this automatically generated based on the sonde's serial number.
-* `[habitat] -> uploader_callsign` -> Your callsign, which will show up in the 'received via' section on the tracker.
+* `[habitat] -> uploader_callsign` - Your callsign, which will show up in the 'received via' section on the tracker.
+* `[habitat] -> upload_rate` - How often to upload positions to Habitat. Default is every 30 seconds.
 
 If you want your receive station to show up on the map, set your station's latitude/longitude in the `[station]` block, and set `[habitat] -> upload_listener_position` to `True`.
 
@@ -60,7 +72,7 @@ Habitat only accepts telemetry in a [specific comma-delimited format](https://uk
 #### Option 1 - Auto Generate Payload Document (Recommended)
 radiosonde_auto_rx can automatically generate a payload document based on the sonde's serial number. If you wish to use this feature, set the payload_callsign field to `<id>` (the default). 
 
-The payload will appear on the Habitat tracker with the sonde's serial number as the callsign.
+The payload will appear on the Habitat tracker with the sonde's serial number as the callsign, prefixed by 'RS_', to allow easy filtering out of radiosonde tracks, which tend to clutter up the map!
 
 #### Option 2 - Manual Generation of Payload Document
 If you don't want to use the auto-generated payload documents, you will need to create your own.
@@ -92,6 +104,7 @@ Normally OziMux is responsible for producing these packets, but if you don't wis
 You can then use utilities like [SummaryGUI](https://github.com/projecthorus/horus_utils/wiki#summarygui) or even the [KML Server](https://github.com/projecthorus/horus_utils/tree/master/apps/kml_chase) from the [horus_utils](https://github.com/projecthorus/horus_utils/) repository.
 
 ## Controlling an Azimuth/Elevation Rotator - rotctld
+**NOTE: This is not yet implemented in the latest version of auto_rx, but should be added within a few months.**
 auto_rx is able to send position update commands to an instance of [Hamlib's rotctld](http://manpages.ubuntu.com/manpages/zesty/man8/rotctld.8.html), which supports a very large number of commercial rotator protocols.
 ### Running rotctld
 On a Debian/Raspbian system, Hamlib can be installed using the command:
