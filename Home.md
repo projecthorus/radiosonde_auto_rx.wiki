@@ -51,8 +51,10 @@ This section is intended to assist with setup under a fresh Raspbian installatio
 For a good guide on setting up a 'headless' (no display) Raspberry Pi 2/3/Zero/ZeroW, [look here](https://hobbytronics.com.pk/raspberry-pi-stretch-headless-setup/).
 
 ### 3.1. Software Dependencies
-Install the required dependencies using:
+Update your system, then install the required dependencies using:
 ```
+$ sudo apt-get update
+$ sudo apt-get upgrade
 $ sudo apt-get install python-numpy python-crcmod python-requests python-dateutil sox git build-essential cmake usbutils libusb-1.0-0-dev
 ```
 
