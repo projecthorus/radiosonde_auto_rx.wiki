@@ -25,6 +25,8 @@ $ rtl_eeprom -s 00000002
 ```
 Once you have set the serial numbers on your RTLSDRs, set the `[sdr]->sdr_quantity` field as appropriate, and set the `[sdr_1]/[sdr_2]/etc->device_idx` fields to the serial numbers. The ppm, gain and bias settings are set individually for each configured RTLSDR.
 
+WARNING: Running multiple RTLSDRs directly off a Raspberry Pi's USB ports can lead to serious instability of the Pi's USB bus due to brownouts. Use an external powered USB hub if you're going to run multiple RTLSDRs.
+
 ## White / Black / Grey-lists of Frequencies
 Frequencies can be added to one of three lists, with the following behaviour:
 * Whitelist (`[search_params] -> whitelist`) - Search for radiosondes on **only** these supplied frequencies. Used where you are sure what frequency the radiosonde will be on every launch, and don't want to have to scan.
