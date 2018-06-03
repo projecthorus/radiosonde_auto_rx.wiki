@@ -88,7 +88,27 @@ blacklist rtl2830
 ```
 Save the file (Ctrl+x, y), and reboot the Raspberry Pi.
 
-At this point it is worth checking that you can communicate with your RTLSDR, which can be achieved by running the `rtl_test` utility and checking for error messages in the output.
+### 3.2.2 - Check your RTLSDRs are working!
+
+At this point it is worth checking that you can communicate with your RTLSDR, which can be achieved by running:
+```
+$ rtl_test
+
+Found 1 device(s):
+  0:  Realtek, RTL2838UHIDIR, SN: 00000002
+
+Using device 0: Generic RTL2832U OEM
+Found Rafael Micro R820T tuner
+Supported gain values (29): 0.0 0.9 1.4 2.7 3.7 7.7 8.7 12.5 14.4 15.7 16.6 19.7 20.7 22.9 25.4 28.0 29.7 32.8 33.8 36.4 37.2 38.6 40.2 42.1 43.4 43.9 44.5 48.0 49.6
+[R82XX] PLL not locked!
+Sampling at 2048000 S/s.
+
+Info: This tool will continuously read from the device, and report if
+samples get lost. If you observe no further output, everything is fine.
+
+Reading samples in async mode...
+```
+Hit Ctrl+C to kill rtl_test. If you see warnings such as `lost at least <X> bytes`, this indicates USB bandwidth issues, or some other issue with the RTLSDR. 
 
 ### 3.3. Cloning & Configuring the Radiosonde Auto RX Repository
 From your home directory, run:
