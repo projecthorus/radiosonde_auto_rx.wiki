@@ -26,6 +26,7 @@ https://groups.google.com/forum/#!forum/radiosonde_auto_rx
 
 ## Latest Updates
 * 2018-06-01 - Major restructure of auto_rx code. This involves changes to just about all parts of the codebase, including the configuration file, and adds a few additional dependencies. It is *strongly* suggested that you delete your current radiosonde_auto_rx directory (backing up log-files if necessary) and re-download/configure. Make sure to re-run the dependency installation steps below to ensure you have all the necessary dependencies.
+* 2018-06-09 - Fix to support detection of RTL2832 devices (not just RTL2838...)
 
 ## 1. General Theory of Operation
 This software performs the following steps:
