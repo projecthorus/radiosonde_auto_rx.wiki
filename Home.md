@@ -56,7 +56,12 @@ Update your system, then install the required dependencies using:
 ```
 $ sudo apt-get update
 $ sudo apt-get upgrade
-$ sudo apt-get install python-numpy python-crcmod python-requests python-dateutil sox git build-essential cmake usbutils libusb-1.0-0-dev
+$ sudo apt-get install python-numpy python-crcmod python-requests python-dateutil python-pip sox git build-essential cmake usbutils libusb-1.0-0-dev
+```
+
+We then need to grab a few packages using Pip:
+```
+$ sudo pip install flask flask-socketio
 ```
 
 ### 3.2. RTL-SDR from source
