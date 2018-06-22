@@ -63,6 +63,7 @@ We then need to grab a few packages using Pip:
 ```
 $ sudo pip install flask flask-socketio
 ```
+A few errors may be shown while pip does it's thing. The packages we need should still be installed however.
 
 ### 3.2. RTL-SDR from source
 As we may we wish to use the bias-tee option in the newer v3 RTLSDRs, we need a fairly recent version of the rtl-sdr software. Recent ubuntu distributions provide this support in the rtl-sdr package (package version 0.5.3-12 or newer), however at the time of writing (2018-05-29), Raspbian *does not*.
