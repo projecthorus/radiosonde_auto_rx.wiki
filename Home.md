@@ -29,7 +29,7 @@ https://groups.google.com/forum/#!forum/radiosonde_auto_rx
 * 2018-06-28 - Add basic web interface using Flask and Flask-SocketIO. This requires the installation of some additional dependencies, which can be performed by running:
   * `$ sudo apt-get install python-pip`
   * `$ sudo pip install flask flask-socketio`
-* 2018-07-01 - Some more additions and tweaks to the web interface.
+* 2018-07-02 - Some more additions and tweaks to the web interface.
 
 ## 1. General Theory of Operation
 This software performs the following steps:
