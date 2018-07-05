@@ -30,6 +30,7 @@ https://groups.google.com/forum/#!forum/radiosonde_auto_rx
   * `$ sudo apt-get install python-pip`
   * `$ sudo pip install flask flask-socketio`
 * 2018-07-02 - Some more additions and tweaks to the web interface.
+* 2018-07-05 - Added [e-mail notification option](https://github.com/projecthorus/radiosonde_auto_rx/wiki/Configuration-Settings#e-mail-notifications) (thanks fsphil!)
 
 ## 1. General Theory of Operation
 This software performs the following steps:
