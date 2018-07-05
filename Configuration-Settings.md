@@ -90,6 +90,12 @@ The payload document I've created for YPADSONDE can be used an template, using t
 
 Once you start uploading, your payload should show up on the tracker! Join #highaltitude on Freenode if you have issues.
 
+## E-Mail Notifications
+An e-mail notification can be sent when a new sonde is detected. A SMTP server must be configured and from/to addresses must be set.
+* `[email] -> email_enabled` - Set this to `True`
+* `[email] -> smtp_server` - SMTP server to send e-mail through. SMTP authentication is currently not supported (though will be added).
+* `[email] -> from/to` - From / To e-mail addresses.
+
 ## Sending Payload data to OziPlotter / OziMux
 Payload position information can be sent into Project Horus's offline balloon tracker ['OziPlotter'](https://github.com/projecthorus/oziplotter), by setting the following parameters:
 * `[oziplotter] -> ozi_enabled` - Set this to `True`
