@@ -96,10 +96,12 @@ An e-mail notification can be sent when a new sonde is detected. A SMTP server m
 * `[email] -> smtp_server` - SMTP server to send e-mail through. SMTP authentication is currently not supported (though will be added).
 * `[email] -> from/to` - From / To e-mail addresses.
 
-## Sending Payload data to OziPlotter / OziMux
+## Sending Payload data to ChaseMapper / OziPlotter / OziMux
 Payload position information can be sent into Project Horus's offline balloon tracker ['OziPlotter'](https://github.com/projecthorus/oziplotter), by setting the following parameters:
 * `[oziplotter] -> ozi_enabled` - Set this to `True`
 * `[oziplotter] -> ozi_port` - Set this to 8942 if sending data directly into the OziPlotter application, or leave it at 55681 if sending data via [OziMux](https://github.com/projecthorus/horus_utils/wiki#data-selection---ozimux). Refer to the [OziPlotter documentation](https://github.com/projecthorus/oziplotter) for more information on configuring OziPlotter, and to the [Horus Utils documentation](https://github.com/projecthorus/horus_utils/wiki) if running the full 'Horus Ground Station' software stack.
+
+The above settings also work with the new browser-based [ChaseMapper](https://github.com/projecthorus/chasemapper) mapping application. You will need to set the [configuration file](https://github.com/projecthorus/chasemapper/blob/master/horusmapper.cfg.example#L18) to use the same port as is set above.
 
 Telemetry is sent to the supplied hostname and port (UDP), in the basic CSV format: `TELEMETRY,HH:MM:SS,latitude,longitude,altitude\n`, so it should be fairly easy to adapt other mapping applications to accept and plot this data.
 
@@ -110,8 +112,9 @@ Information on the format of these packets is [available here](https://github.co
 
 Normally OziMux is responsible for producing these packets, but if you don't wish to run OziMux, you can have radiosonde_auto_rx produce them by setting:
 * `[oziplotter] -> payload_summary_enabled = True`
+By default these are output to UDP port 55672, though this can be changed if desired.
 
-You can then use utilities like [SummaryGUI](https://github.com/projecthorus/horus_utils/wiki#summarygui) or even the [KML Server](https://github.com/projecthorus/horus_utils/tree/master/apps/kml_chase) from the [horus_utils](https://github.com/projecthorus/horus_utils/) repository.
+You can then use utilities like [SummaryGUI](https://github.com/projecthorus/horus_utils/wiki#summarygui) or even the [ChaseMapper](https://github.com/projecthorus/chasemapper) if configured appropriately.
 
 ## Controlling an Azimuth/Elevation Rotator - rotctld
 **NOTE: This is not yet implemented in the latest version of auto_rx, but should be added within a few months.**
