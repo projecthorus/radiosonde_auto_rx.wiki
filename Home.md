@@ -98,6 +98,9 @@ and add the lines:
 blacklist dvb_usb_rtl28xxu
 blacklist rtl2832
 blacklist rtl2830
+blacklist dvb_usb_rtl2832u
+blacklist dvb_usb_v2
+blacklist dvb_core
 ```
 Save the file (Ctrl+x, y), and reboot the Raspberry Pi.
 
