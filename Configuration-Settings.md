@@ -116,8 +116,7 @@ By default these are output to UDP port 55672, though this can be changed if des
 
 You can then use utilities like [SummaryGUI](https://github.com/projecthorus/horus_utils/wiki#summarygui) or even the [ChaseMapper](https://github.com/projecthorus/chasemapper) if configured appropriately.
 
-## Controlling an Azimuth/Elevation Rotator - rotctld
-**NOTE: This is not yet implemented in the latest version of auto_rx, but should be added within a few months.**
+## Controlling an Azimuth/Elevation Rotator via rotctld
 auto_rx is able to send position update commands to an instance of [Hamlib's rotctld](http://manpages.ubuntu.com/manpages/zesty/man8/rotctld.8.html), which supports a very large number of commercial rotator protocols.
 ### Running rotctld
 On a Debian/Raspbian system, Hamlib can be installed using the command:
@@ -128,7 +127,7 @@ A rotctld daemon can then be started by using the command:
 ```
 $ rotctld -m <model> -r /dev/ttyUSB0 -s 9600
 ```
-Where `<model>` is the model ID for your rotator (run `rotctld -l` to see a list of rotators), and the serial port and baud rate are adjusted as appropriate. As an example, to communicate an Alfa-Spid Rot2Proc, I use the command:
+Where `<model>` is the model ID for your rotator (run `rotctld -l` to see a list of rotators), and the serial port and baud rate are adjusted as appropriate. As an example, to communicate an Alfa-Spid Rot2Prog, I use the command:
 ```
 $ rotctld -m 901 -r /dev/ttyUSB0 -s 600
 ```
@@ -136,9 +135,11 @@ You can make rotctld run in the background by appending a `&` to the end of the 
 
 ### Configuring auto_rx's rotator settings
 For the rotator control to work, the following settings need to be updated:
-* `[station] -> station_lat / station_lon / station_alt` - These need to be set as appropriate so auto_rx can calculate where to point.
+* `[location] -> station_lat / station_lon / station_alt` - These need to be set as appropriate so auto_rx can calculate where to point.
 * `[rotator] -> enable_rotator` - Set to `True`
 * `[rotator] -> rotator_hostname` - Set to the hostname or IP address of the machine where rotctld is running.
+* `[rotator] -> rotator_port` - Set to the TCP port of the machine where rotctld is running. The default for rotctld is 4533.
+* `[rotator] -> rotation_threshold` - Set a movement threshold in degrees. The rotator will only be moved when the new target position differs from the current position by this threshold.
 
 The rotator can be commanded to turn to a 'home' azimuth/elevation when scanning starts, by setting:
 * `[rotator] -> rotator_homing_enabled` - Set to `True`
