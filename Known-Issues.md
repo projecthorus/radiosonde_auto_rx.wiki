@@ -6,7 +6,7 @@ There is a good description of what this means in [this Hackaday article](https:
 ```
 $ sudo apt-get install rng-tools
 ```
-If running a Raspberry Pi 2, you may need to edit `/etc/default/rng-tools' and uncomment the `HRNGDEVICE=/dev/hwrng` line.
+If running a Raspberry Pi 2, you may need to edit `/etc/default/rng-tools` and uncomment the `HRNGDEVICE=/dev/hwrng` line.
 
 ## Many Spurs Detected, resulting in slow scan times
 With high gain settings, or just with strong signals in general, many peaks get detected. This results in auto_rx trying to detect a radiosonde on every one of those peaks, which can take quite some time. The `[advanced]->max_peaks` configuration file option allows limiting of the number of scanned peaks.
