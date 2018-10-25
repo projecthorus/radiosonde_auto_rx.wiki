@@ -1,3 +1,13 @@
+## 'getrandom() initialization failed' errors
+These errors (which may occur when trying to upload telemetry or station position information to Habitat) are usually due to the Raspberry Pi running out of entropy for its random number generator, resulting in SSL connection failures.
+
+There is a good description of what this means in [this Hackaday article](https://hackaday.com/2017/11/02/what-is-entropy-and-how-do-i-get-more-of-it/). The solution appears to be install the 'rng-tools' package, which allows seeding of the system random number generator from the RPi's Broadcom chipset hardware random number generator.
+
+```
+$ sudo apt-get install rng-tools
+```
+If running a Raspberry Pi 2, you may need to edit `/etc/default/rng-tools' and uncomment the `HRNGDEVICE=/dev/hwrng` line.
+
 ## Many Spurs Detected, resulting in slow scan times
 With high gain settings, or just with strong signals in general, many peaks get detected. This results in auto_rx trying to detect a radiosonde on every one of those peaks, which can take quite some time. The `[advanced]->max_peaks` configuration file option allows limiting of the number of scanned peaks.
 
