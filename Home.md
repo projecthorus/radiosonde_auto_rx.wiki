@@ -46,7 +46,7 @@ By running auto_rx continuously, not just at known radiosonde launch times, you 
 ## 2. Hardware Requirements
 * Ideally, a standalone single-board computer (Raspberry Pi 2/3, ODroid, etc...) to run the software. Other Linux machines will also work.
 * A RTLSDR receiver.
-  * A receiver with a TCXO is *mandatory*, and you must make sure the PPM offset value is set correctly ([see here](https://github.com/projecthorus/radiosonde_auto_rx/wiki/Configuration-Settings#important-settings)). The demodulators are quire sensitive to frequency offsets, and the warm-up drift of the non-TCXO RTLSDRs is enough to throw it off. I've had great success with the [RTL-SDR.com 'v3' dongles](https://www.rtl-sdr.com/buy-rtl-sdr-dvb-t-dongles/).
+  * A receiver with a TCXO is *mandatory*, and you must make sure the PPM offset value is set correctly ([see here](https://github.com/projecthorus/radiosonde_auto_rx/wiki/Configuration-Settings#important-settings)). The demodulators are quite sensitive to frequency offsets, and the warm-up drift of the non-TCXO RTLSDRs is enough to throw it off. I've had great success with the [RTL-SDR.com 'v3' dongles](https://www.rtl-sdr.com/buy-rtl-sdr-dvb-t-dongles/).
 * An antenna suitable for receiving on 400-406 MHz (a basic [1/4 wave monopole](https://m0ukd.com/calculators/quarter-wave-ground-plane-antenna-calculator/) is usually good enough). If you have an 70cm amateur-band antenna, that will probably work fine too.
 * For optimal receive performance, a preamplifier and a band-pass filter, like [this one](https://store.uputronics.com/index.php?route=product/product&path=59&product_id=54). You can still achieve pretty good results without one.
 
@@ -174,9 +174,11 @@ When a sonde is found, the following output will be seen:
 ```
 Depending on what exporter options have been enabled (Habitat, APRS, OziPlotter), you will see indications when telemetry has been uploaded. If no exporters are enabled, you will only see telemetry information with the 'verbose' logging option enabled (`-v`).
 
+A web interface which displays the log information as above, along with a sonde position map and frequency scan output, is available on port 5000, i.e. http://127.0.0.1:5000/ 
+
 To shut-down the automatic reception script hit Ctrl-C, and the threads will eventually close.
 
-When a Radiosonde is successfully detected, a log-file will be written to the auto_rx/log/ directory, containing the telemetry for that flight. Radiosonde telemetry will not be written to the 
+When a Radiosonde is successfully detected, a log-file will be created in the auto_rx/log/ directory, containing the telemetry for that flight.
 
 ### 3.5. Automatic / Continuous Operation
 
