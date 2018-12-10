@@ -56,7 +56,7 @@ APRS-IS output is enabled through the following settings:
   * `<id>` - The serial number of the radiosonde.
   * `<vel_v>` - The current vertical velocity of the radiosonde (i.e. -5.1 m/s)
   * `<temp>` - External temperature, reported by the radiosonde. Note that this only works on RS41s for now.
-  * The default (compatible with what [radiosondy.info](https://radiosondy.info) expects, is: `Clb=<vel_v> t=<temp> <freq> Type=<type> Radiosonde http://bit.ly/2Bj4Sfk`
+  * The default (compatible with what [radiosondy.info](https://radiosondy.info) expects), is: `Clb=<vel_v> t=<temp> <freq> Type=<type> Radiosonde http://bit.ly/2Bj4Sfk`
 
 If you wish to upload your station location, you can do so by setting `station_beacon_enabled` to True (you will also need to set your station lat/lon as mentioned above).
 
