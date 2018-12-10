@@ -4,7 +4,7 @@ This fork of [rs1279's RS](https://github.com/rs1729/RS) codebase provides a set
 * The [Habitat High-Altitude Balloon Tracker](https://tracker.habhub.org)
   * **Please note the HabHub Tracker now filters out radiosondes by default.** To view the radiosondes again, clear the search field at the top-left of the tracker of all text, and press enter. Alternatively, use our front-end to HabHub at: [https://sondehub.org/](https://sondehub.org/)
 * APRS-IS (for display on sites such as [aprs.fi](https://aprs.fi)
-* [OziPlotter](https://github.com/projecthorus/oziplotter), for mobile radiosonde chasing.
+* [ChaseMapper](https://github.com/projecthorus/chasemapper) and [OziPlotter](https://github.com/projecthorus/oziplotter), for mobile radiosonde chasing.
 
 Currently we support the following radiosonde types:
 * Vaisala RS92SGP
@@ -25,12 +25,12 @@ Please consider joining the Google Group to receive updates on new software feat
 https://groups.google.com/forum/#!forum/radiosonde_auto_rx
 
 ## Latest Updates
-* 2018-06-01 - Major restructure of auto_rx code. This involves changes to just about all parts of the codebase, including the configuration file, and adds a few additional dependencies. It is *strongly* suggested that you delete your current radiosonde_auto_rx directory (backing up log-files if necessary) and re-download/configure. Make sure to re-run the dependency installation steps below to ensure you have all the necessary dependencies.
 * 2018-06-28 - Add basic web interface using Flask and Flask-SocketIO. This requires the installation of some additional dependencies, which can be performed by running:
   * `$ sudo apt-get install python-pip`
   * `$ sudo pip install flask flask-socketio`
 * 2018-07-05 - Added [e-mail notification option](https://github.com/projecthorus/radiosonde_auto_rx/wiki/Configuration-Settings#e-mail-notifications) (thanks fsphil!)
 * 2018-10-09 - Re-added Rotator controller support (via hamlib). Some modifications to Habitat uploading.
+* 2018-12-10 - Updates to the APRS uploader code to make it more compliant, and add station beaconing. It also now uses the [radiosondy.info](https://radiosondy.info/) APRS-IS server by default.
 
 ## 1. General Theory of Operation
 This software performs the following steps:
