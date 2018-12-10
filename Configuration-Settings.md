@@ -35,29 +35,30 @@ Frequencies can be added to one of three lists, with the following behaviour:
 * Blacklist (`[search_params] -> blacklist`) - Remove any of the frequencies from the detected peak list. Useful for removing known spurs (i.e. 403.2 MHz on the R820T tuner) from the scan list.
 * Greylist (`[search_params] -> greylist`) - Add the supplied frequencies to the top of the detected peak list. Use this where you are *fairly* sure you know what frequency the radiosonde will be on, but still want to search on other frequencies anyway.
 
+## Station Location
+The `[station]` block defines the lat/lon/alt of your station. This is used to centre the map on the web interface, help filter out corrupt positions from RS92s and DFMs (which are known to jump all over the map), and also defines your station location for the Habitat and APRS-IS uploaders (more on those below).
+
+Both the `station_lat` and `station_lon` fields are in *decimal degrees*.
+
 ## Uploading to APRS-IS
 auto_rx can upload sonde positions into APRS-IS, which are then viewable on sites like [aprs.fi](https://aprs.fi/)
 To use APRS-IS you need an amateur radio licence.
 
-**WARNING WARNING WARNING**
-
-This code pushes the sonde position into APRS-IS as an object. If multiple receive sites push similar data into APRS-IS with slightly different time delays, the track may end up distorted, or other bad things may occur.
-It is **strongly recommended** that only a single launch site in an area is set up to push data into APRS-IS. Please coordinate with people in your area to avoid issues!
-The best way for multiple stations to contribute to tracking is via the Habitat tracker (see below).
-
 APRS-IS output is enabled through the following settings:
 * `[aprs] -> aprs_enabled` - Set this to `True`
 * `[aprs] -> upload_rate` - How often to upload positions to APRS (in seconds). Uploading more often than every 30 seconds is discouraged.
-* `[aprs] -> aprs_user` - Your amateur radio callsign.
+* `[aprs] -> aprs_user` - Your amateur radio callsign. You can add an optional ['SSID'](http://www.aprs.org/aprs11/SSIDs.txt) on the end, i.e. N0CALL-4
 * `[aprs] -> aprs_pass` - Your APRS-IS passcode (a 5-digit number, which you can [generate here](https://apps.magicbug.co.uk/passcode/))
-* `[aprs] -> aprs_object_id` - The 'object name' that the sonde will appears as on APRS-IS. By default, this is set to `<id>`, which is replaced with the sonde serial number. You can also set this to a callsign (i.e. 'N0CALL-12'), though this should not be used if multiple sondes are tracked simultaneously.
+* `[aprs] -> aprs_object_id` - The 'object name' that the sonde will appears as on APRS-IS. By default, this is set to `<id>`, which is replaced with the sonde serial number. You can also set this to a callsign (i.e. 'N0CALL-12'), though this *should not* be used if multiple sondes are tracked simultaneously.
 * `[aprs] -> aprs_custom_comment` - What goes in the comment field of the APRS beacon. The following data fields can be included, and will be auto-replaced with the actual data:
   * `<freq>` - The sonde's TX frequency, i.e. 400.500 MHz
   * `<type>` - The model of the radiosonde, i.e. RS92 or RS41
   * `<id>` - The serial number of the radiosonde.
   * `<vel_v>` - The current vertical velocity of the radiosonde (i.e. -5.1 m/s)
   * `<temp>` - External temperature, reported by the radiosonde. Note that this only works on RS41s for now.
-  * Example: `<type> Radiosonde <freq> <vel_v>`
+  * The default (compatible with what [radiosondy.info](https://radiosondy.info) expects, is: `Clb=<vel_v> t=<temp> <freq> Type=<type> Radiosonde http://bit.ly/2Bj4Sfk`
+
+If you wish to upload your station location, you can do so by setting `station_beacon_enabled` to True (you will also need to set your station lat/lon as mentioned above).
 
 ## Uploading to the Habitat Tracker
 Uploading positions to the [Habitat High-Altitude Balloon tracker](http://tracker.habhub.org) gives the benefit of getting live predictions of the balloon's flight path, however setup is a bit more complicated than with APRS.
