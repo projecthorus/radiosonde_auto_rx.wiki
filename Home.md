@@ -31,6 +31,7 @@ https://groups.google.com/forum/#!forum/radiosonde_auto_rx
 * 2018-07-05 - Added [e-mail notification option](https://github.com/projecthorus/radiosonde_auto_rx/wiki/Configuration-Settings#e-mail-notifications) (thanks fsphil!)
 * 2018-10-09 - Re-added Rotator controller support (via hamlib). Some modifications to Habitat uploading.
 * 2018-12-15 - Updates to the APRS uploader code to make it more compliant, and add station beaconing. It also now uses the [radiosondy.info](https://radiosondy.info/) APRS-IS server by default. After updating you will need to re-create your station.cfg file from the example.
+* 2018-12-27 - Small fixes to the webserver, to lock it to using werkzeug. This update only requires a `git pull` and a restart.
 
 ## 1. General Theory of Operation
 This software performs the following steps:
