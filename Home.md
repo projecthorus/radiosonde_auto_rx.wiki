@@ -14,6 +14,8 @@ Currently we support the following radiosonde types:
 
 Support for other radiosondes may be added as required (please send us sondes to test with!)
 
+A presentation on this software was given at Linux.conf.au 2019 by Mark and Michael, and is available on Youtube here: https://www.youtube.com/watch?v=YBy-bXEWZeM
+
 **This software is under regular development. Please [update regularly](https://github.com/projecthorus/radiosonde_auto_rx/wiki/Performing-Updates) to get bug-fixes and improvements!**
 
 The key changes from the RS master codebase are:
