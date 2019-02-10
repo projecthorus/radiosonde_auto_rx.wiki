@@ -7,10 +7,10 @@ This fork of [rs1279's RS](https://github.com/rs1729/RS) codebase provides a set
 * [ChaseMapper](https://github.com/projecthorus/chasemapper) and [OziPlotter](https://github.com/projecthorus/oziplotter), for mobile radiosonde chasing.
 
 Currently we support the following radiosonde types:
-* Vaisala RS92SGP
-* Vaisala RS41SGP
+* Vaisala RS92
+* Vaisala RS41
 * Graw DFM06/DFM09
-* Meteomodem M10 (real soon now!)
+* Meteomodem M10 (Thanks Viproz!)
 
 Support for other radiosondes may be added as required (please send us sondes to test with!)
 
@@ -31,11 +31,9 @@ https://groups.google.com/forum/#!forum/radiosonde_auto_rx
 * 2018-06-28 - Add basic web interface using Flask and Flask-SocketIO. This requires the installation of some additional dependencies, which can be performed by running:
   * `$ sudo apt-get install python-pip`
   * `$ sudo pip install flask flask-socketio`
-* 2018-07-05 - Added [e-mail notification option](https://github.com/projecthorus/radiosonde_auto_rx/wiki/Configuration-Settings#e-mail-notifications) (thanks fsphil!)
-* 2018-10-09 - Re-added Rotator controller support (via hamlib). Some modifications to Habitat uploading.
-* 2018-12-15 - Updates to the APRS uploader code to make it more compliant, and add station beaconing. It also now uses the [radiosondy.info](https://radiosondy.info/) APRS-IS server by default. After updating you will need to re-create your station.cfg file from the example.
-* 2018-12-27 - Small fixes to the webserver, to lock it to using werkzeug. This update only requires a `git pull` and a restart.
-* 2019-01-31 - Some small changes to enable automatic deployment using balena.io. Meteomodem M10 support is now available in the 'testing' branch (thanks Viproz!)
+* <Many smaller updates>
+* 2019-01-31 - Some small changes to enable automatic deployment using balena.io.
+* 2019-02-10 - Added Meteomodem M10 support! This update will require a re-run of build.sh to build the updated decoder binaries.
 
 ## 1. General Theory of Operation
 This software performs the following steps:
