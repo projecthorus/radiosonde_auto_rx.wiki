@@ -1,7 +1,6 @@
 This page contains various notes on experimental modifications / additions to radiosonde_auto_rx.
 
 
-
 ## Compiling CSDR on OSX
 (I do most of my development on OSX...)
 
