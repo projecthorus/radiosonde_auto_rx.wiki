@@ -9,7 +9,7 @@ This fork of [rs1279's RS](https://github.com/rs1729/RS) codebase provides a set
 Currently we support the following radiosonde types:
 * Vaisala RS92
 * Vaisala RS41
-* Graw DFM06/DFM09
+* Graw DFM06/DFM09/DFM17/PS-15
 * Meteomodem M10 (Thanks Viproz!)
 
 Support for other radiosondes may be added as required (please send us sondes to test with!)
@@ -34,6 +34,7 @@ https://groups.google.com/forum/#!forum/radiosonde_auto_rx
 * <Many smaller updates>
 * 2019-01-31 - Some small changes to enable automatic deployment using balena.io.
 * 2019-02-10 - Added Meteomodem M10 support! This update will require a re-run of build.sh to build the updated decoder binaries.
+* 2019-02-27 - Fixed support for Graw DFM-17 and PS-15 sondes, updated APRS Type= field for DFM sondes.
 
 ## 1. General Theory of Operation
 This software performs the following steps:
