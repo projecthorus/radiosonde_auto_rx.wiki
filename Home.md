@@ -34,6 +34,7 @@ https://groups.google.com/forum/#!forum/radiosonde_auto_rx
 * <Many smaller updates>
 * 2019-02-27 - Fixed support for Graw DFM-17 and PS-15 sondes, updated APRS Type= field for DFM sondes.
 * 2019-03-13 - Major update improving detection performance by ~5dB for RS41/RS92 and DFM sondes, and fixing a lot of bugs. Please update!
+* 2019-03-16 - Add RS41 Burst Timer support, and fix some whitelist scan issues.
 
 **Also, all users please note that in a few weeks time we will be progressively blocking telemetry uploads to sondehub.org from older versions of auto_rx (older than 2019-02-27). We are planning on making changes to the telemetry formats uploaded to sondehub, and need to ensure all users are on a common version before this occurs to avoid issues.**
 
