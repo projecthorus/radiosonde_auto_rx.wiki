@@ -11,6 +11,7 @@ Currently we support the following radiosonde types:
 * Vaisala RS41
 * Graw DFM06/DFM09/DFM17/PS-15
 * Meteomodem M10 (Thanks Viproz!)
+* Intermet iMet-4 (and 'narrowband' iMet-1 sondes) - Experimental.
 
 Support for other radiosondes may be added as required (please send us sondes to test with!)
 
@@ -28,15 +29,9 @@ Please consider joining the Google Group to receive updates on new software feat
 https://groups.google.com/forum/#!forum/radiosonde_auto_rx
 
 ## Latest Updates
-* 2018-06-28 - Add basic web interface using Flask and Flask-SocketIO. This requires the installation of some additional dependencies, which can be performed by running:
-  * `$ sudo apt-get install python-pip`
-  * `$ sudo pip install flask flask-socketio`
-* <Many smaller updates>
-* 2019-02-27 - Fixed support for Graw DFM-17 and PS-15 sondes, updated APRS Type= field for DFM sondes.
-* 2019-03-13 - Major update improving detection performance by ~5dB for RS41/RS92 and DFM sondes, and fixing a lot of bugs. Please update!
-* 2019-03-16 - Add RS41 Burst Timer support, and fix some whitelist scan issues.
+Refer to the [Releases](https://github.com/projecthorus/radiosonde_auto_rx/releases) for information on the latest updates.
 
-**Also, all users please note that in a few weeks time we will be progressively blocking telemetry uploads to sondehub.org from older versions of auto_rx (older than 2019-02-27). We are planning on making changes to the telemetry formats uploaded to sondehub, and need to ensure all users are on a common version before this occurs to avoid issues.**
+**All users please note that in a few weeks time we will be progressively blocking telemetry uploads to sondehub.org from older versions of auto_rx (older than 2019-02-27). We are planning on making changes to the telemetry formats uploaded to sondehub, and need to ensure all users are on a common version before this occurs to avoid issues.**
 
 ## 1. General Theory of Operation
 This software performs the following steps:
