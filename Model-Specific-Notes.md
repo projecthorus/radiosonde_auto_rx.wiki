@@ -1,7 +1,7 @@
 This page provides information for specific radiosonde models. 
 
 ## Intermet iMet-1 / iMet-4
-iMet sondes do not transmit their serial number within their telemetry packets. This makes life somewhat difficult, as we need a unique identifier for the various mapping systems (sondehub.org / APRS / Chasemapper) to be able to distinguish between different radiosondes.
+iMet sondes do not transmit their serial number within their telemetry packets. This makes life somewhat difficult, as we need a unique identifier for the various mapping systems (sondehub.org / APRS / Chasemapper) to be able to distinguish between different radiosondes, and for multiple stations to contribute positions for the same radiosonde.
 
 As a way around this issue, auto_rx generates a unique ID for each received iMet sonde by using: 
 - The reported time and telemetry sequence number to calculate the power-on time of the sonde;
