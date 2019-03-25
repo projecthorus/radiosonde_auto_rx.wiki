@@ -204,12 +204,19 @@ After=syslog.target
 [Service]
 ExecStart=/usr/bin/python /home/pi/radiosonde_auto_rx/auto_rx/auto_rx.py -t 0
 Restart=always
-RestartSec=3
+RestartSec=120
 WorkingDirectory=/home/pi/radiosonde_auto_rx/auto_rx/
 User=pi
+SyslogIdentifier=auto_rx
 
 [Install]
 WantedBy=multi-user.target
+```
+
+If you are behind a proxy server, then you can add the following lines into the [Service] section to use it:
+```
+Environment=HTTP_PROXY=http://your.proxy.here:8080
+Environment=HTTPS_PROXY=http://your.proxy.here:8080
 ```
 
 Once/if edited, install and start the service using:
