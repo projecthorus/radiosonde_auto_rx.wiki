@@ -1,6 +1,6 @@
 This page provides information for specific radiosonde models. 
 
-## DFM-06 / DFM-09
+## Graw DFM-06 / DFM-09
 These sondes are known to drift in frequency throughout their flight. This may cause auto_rx to lose lock on the signal, or sometimes detect a single radiosonde on adjacent 10 kHz channels.
 
 The use of the newer experimental decoders (which have better drift handling ability) may assist with decoding of these sondes.
