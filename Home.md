@@ -23,7 +23,7 @@ The key changes from the RS master codebase are:
 * Addition of the auto_rx directory, containing the auto_rx automatic reception software
 * Modifications to the rs92/rs41/dfm decoders, to provide telemetry output in JSON format.
 
-Improvements from the upstream RS codebase will be merged into this codebase when/where appropriate.
+Improvements from the upstream RS codebase will be merged into this codebase when/where appropriate. A big thanks to rs1729 for continuing to develop and improve these decoders!
 
 Please consider joining the Google Group to receive updates on new software features:
 https://groups.google.com/forum/#!forum/radiosonde_auto_rx
@@ -45,7 +45,7 @@ The latest versions can make use of multiple RTLSDRs to allow for tracking of ma
 By running auto_rx continuously, not just at known radiosonde launch times, you may see other radiosonde launches (military or otherwise) that would otherwise go un-noticed. Here in Australia, we discovered the Bureau of Meteorology's Ozone sounding schedule this way (which was later confirmed by the Bureau - thanks guys!).
 
 ## 2. Hardware Requirements
-* Ideally, a standalone single-board computer (Raspberry Pi 2/3, ODroid, etc...) to run the software. Other Linux machines will also work.
+* Ideally, a standalone single-board computer (Raspberry Pi 3, ODroid, etc...) to run the software. Other Linux machines will also work.
 * A RTLSDR receiver.
   * A receiver with a TCXO is *mandatory*, and you must make sure the PPM offset value is set correctly ([see here](https://github.com/projecthorus/radiosonde_auto_rx/wiki/Configuration-Settings#important-settings)). The demodulators are quite sensitive to frequency offsets, and the warm-up drift of the non-TCXO RTLSDRs is enough to throw it off. I've had great success with the [RTL-SDR.com 'v3' dongles](https://www.rtl-sdr.com/buy-rtl-sdr-dvb-t-dongles/). The [NooElec SMArt](https://www.nooelec.com/store/sdr/nesdr-smart-xtr-sdr.html) dongles (with the TCXO option) are also good.
 * An antenna suitable for receiving on 400-406 MHz (a basic [1/4 wave monopole](https://m0ukd.com/calculators/quarter-wave-ground-plane-antenna-calculator/) is usually good enough). If you have an 70cm amateur-band antenna, that will probably work fine too.
@@ -70,10 +70,8 @@ $ sudo pip install flask flask-socketio
 ```
 A few errors may be shown while pip does it's thing. The packages we need should still be installed however.
 
-Note: If you have either gevent or eventlet installed, these will need to be uninstalled so that the Flask-SocketIO does not try to use it. If you didn't understand that sentence then you're probably OK. If you did understand it, then you'll need to uninstall gevent and/or eventlet until we figure out a workaround. Sorry :-(
-
 ### 3.2. RTL-SDR from source
-As we may we wish to use the bias-tee option in the newer v3 RTLSDRs, we need a fairly recent version of the rtl-sdr software. Recent ubuntu distributions provide this support in the rtl-sdr package (package version 0.5.3-12 or newer), however at the time of writing (2018-05-29), Raspbian *does not*.
+As we may we wish to use the bias-tee option in the newer v3 RTLSDRs, we need a fairly recent version of the rtl-sdr software. Recent ubuntu distributions provide this support in the rtl-sdr package (package version 0.5.3-12 or newer), however at the time of writing (2019-05-17), Raspbian *still does not* (come on guys...).
 
 If your package manager's version of rtl-sdr *does not* provide bias-tee support (no -T option), then you will need to compile from source:
 ```
@@ -85,7 +83,7 @@ $ cmake -DINSTALL_UDEV_RULES=ON -DDETACH_KERNEL_DRIVER=ON ../
 $ sudo make install
 $ sudo ldconfig
 ```
-IMPORTANT NOTE: Make sure to remove any installations of rtl-sdr already on your system before compiling/installing from source. (i.e. `sudo apt-get remove rtl-sdr librtlsdr0 librtlsdr-dev`
+**IMPORTANT NOTE: Make sure to remove any installations of rtl-sdr already on your system before compiling/installing from source.** (i.e. `sudo apt-get remove rtl-sdr librtlsdr0 librtlsdr-dev`
 
 ### 3.2.1 RTL-DVB Kernel Module Blacklisting
 Because the kernel rtl_dvb driver (yes, these SDRs *can* be used to watch TV after all) will inhibit our intended use, we need to blacklist a few kernel modules.
@@ -125,7 +123,7 @@ samples get lost. If you observe no further output, everything is fine.
 
 Reading samples in async mode...
 ```
-Hit Ctrl+C to kill rtl_test. If you see warnings such as `lost at least <X> bytes`, this indicates USB bandwidth issues, or some other issue with the RTLSDR. 
+Hit Ctrl+C to kill rtl_test. If you see lots of warnings such as `lost at least <X> bytes`, this indicates USB bandwidth issues, or some other issue with the RTLSDR. One or two lines are usually OK...
 
 ### 3.3. Cloning & Configuring the Radiosonde Auto RX Repository
 From your home directory, run:
@@ -135,9 +133,10 @@ $ cd radiosonde_auto_rx/auto_rx
 $ ./build.sh
 $ cp station.cfg.example station.cfg
 ```
-It is normal for a few warnings to appear when running build.sh.
 
 Edit station.cfg (i.e. `nano station.cfg`) and modify the settings as required. For detailed information on configuration settings, please read through the [Configuration Settings](https://github.com/projecthorus/radiosonde_auto_rx/wiki/Configuration-Settings) page.
+
+Note that after major updates, you will usually need to re-copy the station.cfg.example file, as new options will have been added.
 
 ### 3.4. Initial Testing
 To check everything is operational, start up the automatic receiver script using:
@@ -157,7 +156,7 @@ Depending on how you have configured the software, you should see output similar
 2018-06-01 21:54:22,486 INFO:Scanner #0 - Running frequency scan.
 2018-06-01 21:54:24,883 INFO:Habitat - Listener information uploaded.
 ```
-This indicates that the software is successfully scanning for radiosondes. The rest of the functionality can only be tested with a signal from a radiosonde. These are launched at around 11:15Z and 23:15Z at most major airports around the world. 
+This indicates that the software is successfully scanning for radiosondes. The rest of the functionality can only easily be tested with a signal from a radiosonde. These are launched at around 11:15Z and 23:15Z at most major airports around the world. 
 
 When a sonde is found, the following output will be seen:
 ```
@@ -235,7 +234,7 @@ To stop the service, simply run:
 $ sudo systemctl stop auto_rx.service
 ```
 
-#### 3.5.2. Option #2 - Operation via Crontab (Backup option if systemd not available)
+#### 3.5.2. Option #2 - Operation via Crontab (Backup option if systemd not available - not recommended)
 As radiosonde launch times are quite predictable, auto_rx.py can be started around launch-time using a [crontab](https://help.ubuntu.com/community/CronHowto) entry.
 
 Note that when a process runs within cron, it doesn't have access to the user's $PATH environment variable, and hence utilities like rtl_power and rtl_fm will not be found. This can be fixed by declaring the PATH environment variable within the crontab.
@@ -248,3 +247,8 @@ PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/local/gam
 ```
 
 You will also need to edit line 11 of `auto_rx.sh` to have the script change into the correct directory.
+
+## 4 - Updates
+Check the [releases page](https://github.com/projecthorus/radiosonde_auto_rx/releases) occasionally for information on new updates to the software. Refer to [this page](https://github.com/projecthorus/radiosonde_auto_rx/wiki/Performing-Updates) for information on how to perform updates to auto_rx.
+
+Sometimes we will block telemetry uploads to HabHub from older versions, to avoid causing issues when we change things like uploaded telemetry formats. 
