@@ -40,6 +40,15 @@ The `[station]` block defines the lat/lon/alt of your station. This is used to c
 
 Both the `station_lat` and `station_lon` fields are in *decimal degrees*.
 
+## Advanced Decoding Options
+There are now a set of 'experimental' demodulation chains available, which make use of David Rowe's FSK demodulator for better frequency drift tracking. Refer to [this technical note](https://github.com/projecthorus/radiosonde_auto_rx/blob/master/auto_rx/test/notes/2019-04-26_fsk_demod.md) for more information on these demodulators.
+
+These demodulators use somewhat more CPU usage, but may improve performance in the following situations:
+* Decoding of drifting Graw DFM06/09 radiosondes.
+* Decoding of 1680 MHz RS92-NGP radiosondes (un-tested with sondes 'in the wild' - please e-mail us with reports!)
+
+The experimental demodulator chains can be enabled [near the bottom of the configuration file](https://github.com/projecthorus/radiosonde_auto_rx/blob/master/auto_rx/station.cfg.example#L375).
+
 ## Uploading to APRS-IS
 auto_rx can upload sonde positions into APRS-IS, which are then viewable on sites like [aprs.fi](https://aprs.fi/)
 To use APRS-IS you need an amateur radio licence.
@@ -56,18 +65,19 @@ APRS-IS output is enabled through the following settings:
   * `<id>` - The serial number of the radiosonde.
   * `<vel_v>` - The current vertical velocity of the radiosonde (i.e. -5.1 m/s)
   * `<temp>` - External temperature, reported by the radiosonde. Note that this only works on RS41s for now.
-  * The default (compatible with what [radiosondy.info](https://radiosondy.info) expects), is: `Clb=<vel_v> t=<temp> <freq> Type=<type> Radiosonde http://bit.ly/2Bj4Sfk`
+
+The default (compatible with what [radiosondy.info](https://radiosondy.info) expects), is: `Clb=<vel_v> t=<temp> <freq> Type=<type> Radiosonde http://bit.ly/2Bj4Sfk`
 
 If you wish to upload your station location, you can do so by setting `station_beacon_enabled` to True (you will also need to set your station lat/lon as mentioned above).
 
 ## Uploading to the Habitat Tracker
-Uploading positions to the [Habitat High-Altitude Balloon tracker](http://tracker.habhub.org) gives the benefit of getting live predictions of the balloon's flight path, however setup is a bit more complicated than with APRS.
+Uploading positions to the [Habitat High-Altitude Balloon tracker](http://tracker.habhub.org) gives the benefit of getting live predictions of the balloon's flight path, and is highly recommended!
 
 First, the following parameters should be set:
 * `[habitat] -> habitat_enabled` - Set this to `True`
-* `[habitat] -> payload_callsign` - The callsign your flight will appears as on Habitat. Leave this at '<id>' to have this automatically generated based on the sonde's serial number.
+* `[habitat] -> payload_callsign` - The callsign your flight will appears as on Habitat. Leave this at '<id>' to have this automatically generated based on the sonde's serial number. Only change this to something custom if you have a very good reason.
 * `[habitat] -> uploader_callsign` - Your callsign, which will show up in the 'received via' section on the tracker.
-* `[habitat] -> upload_rate` - How often to upload positions to Habitat. Default is every 30 seconds.
+* `[habitat] -> upload_rate` - How often to upload positions to Habitat. Default is every 30 seconds, and shouldn't be set any faster than this, to avoid overloading the Habitat backend servers. 
 
 If you want your receive station to show up on the map, set your station's latitude/longitude in the `[station]` block, and set `[habitat] -> upload_listener_position` to `True`.
 
@@ -80,7 +90,7 @@ radiosonde_auto_rx can automatically generate a payload document based on the so
 The payload will appear on the Habitat tracker with the sonde's serial number as the callsign, prefixed by 'RS_', to allow easy filtering out of radiosonde tracks, which tend to clutter up the map!
 
 #### Option 2 - Manual Generation of Payload Document
-If you don't want to use the auto-generated payload documents, you will need to create your own.
+If you don't want to use the auto-generated payload documents, you will need to create your own. Only do this if you have a very good reason not to use the auto-generated callsign & payload document.
 
 The payload document I've created for YPADSONDE can be used an template, using the following instructions:
 * Visit http://habitat.habhub.org/genpayload/ , and to the right of 'Payload Configuration Documents', click 'Start from Existing'
@@ -97,7 +107,7 @@ An e-mail notification can be sent when a new sonde is detected. A SMTP server m
 * `[email] -> smtp_server` - SMTP server to send e-mail through. SMTP authentication is currently not supported (though will be added).
 * `[email] -> from/to` - From / To e-mail addresses.
 
-## Sending Payload data to ChaseMapper / OziPlotter / OziMux
+## Sending Payload data to ChaseMapper / OziPlotter
 Payload position information can be sent into Project Horus's offline balloon tracker ['OziPlotter'](https://github.com/projecthorus/oziplotter), by setting the following parameters:
 * `[oziplotter] -> ozi_enabled` - Set this to `True`
 * `[oziplotter] -> ozi_port` - Set this to 8942 if sending data directly into the OziPlotter application, or leave it at 55681 if sending data via [OziMux](https://github.com/projecthorus/horus_utils/wiki#data-selection---ozimux). Refer to the [OziPlotter documentation](https://github.com/projecthorus/oziplotter) for more information on configuring OziPlotter, and to the [Horus Utils documentation](https://github.com/projecthorus/horus_utils/wiki) if running the full 'Horus Ground Station' software stack.
@@ -105,6 +115,8 @@ Payload position information can be sent into Project Horus's offline balloon tr
 The above settings also work with the new browser-based [ChaseMapper](https://github.com/projecthorus/chasemapper) mapping application. You will need to set one of the profiles in the [configuration file](https://github.com/projecthorus/chasemapper/blob/master/horusmapper.cfg.example#L18) to use the same port as is set above.
 
 Telemetry is sent to the supplied hostname and port (UDP), in the basic CSV format: `TELEMETRY,HH:MM:SS,latitude,longitude,altitude\n`, so it should be fairly easy to adapt other mapping applications to accept and plot this data.
+
+Note that this format does not send callsign information, and so should not be used if multiple sondes will be received simultaneously (i.e. in a multi-SDR setup). In that situation, use the more descriptive 'Payload Summary' output below:
 
 ### 'Payload Summary' Output
 Within the [horus_utils](https://github.com/projecthorus/horus_utils) telemetry routing system, 'Payload Summary' messages are used to broadcast a summary of payload telemetry data (time, lat, lon, alt) into the local network via UDP broadcast. These are then used by other applications for things like heads-up-displays.
