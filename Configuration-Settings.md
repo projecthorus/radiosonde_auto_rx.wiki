@@ -121,7 +121,7 @@ Note that this format does not send callsign information, and so should not be u
 ### 'Payload Summary' Output
 Within the [horus_utils](https://github.com/projecthorus/horus_utils) telemetry routing system, 'Payload Summary' messages are used to broadcast a summary of payload telemetry data (time, lat, lon, alt) into the local network via UDP broadcast. These are then used by other applications for things like heads-up-displays.
 
-Information on the format of these packets is [available here](https://github.com/projecthorus/horus_utils/wiki/5.-UDP-Broadcast-Messages#payload-summary-payload_summary).
+Information on the format of these packets is [available here](https://github.com/projecthorus/horus_utils/wiki/5.-UDP-Broadcast-Messages#payload-summary-payload_summary). There is a 'worked example' of a Python receiver for these packets [available here](https://github.com/projecthorus/radiosonde_auto_rx/blob/master/auto_rx/utils/horus_udp_receiver_example.py).
 
 Normally OziMux is responsible for producing these packets, but if you don't wish to run OziMux, you can have radiosonde_auto_rx produce them by setting:
 * `[oziplotter] -> payload_summary_enabled = True`
