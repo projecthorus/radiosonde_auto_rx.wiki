@@ -2,7 +2,7 @@ Two types of log files are created in `auto_rx/log`:
  * 'System' Log files, which log things like scan results and errors. By default these are not written, but can be enabled using the --systemlog command-line argument. If enabled, these are written to `log/<timestamp>_system.log`, where the timestamp is set based on when auto_rx.py was started.
  * 'Sonde' Log files, which log radiosonde telemetry on a per-sonde basis. These are written to `<timestamp>_<serial>_<sondetype>_<frequency>_sonde.log`, where timestamp is the first time the sonde with a given serial number was heard. These are in a simple CSV format, with fields: `<datetime>,<serial>,<frame_no>,<lat>,<lon>,<alt>,<temp>,<sonde_type>,<freq>`
 
-If running auto_rx via systemd, then all log messages are also written to /var/log/syslog, which is automatically rotated to save disk space. The auto_rx specific message can be extracted from this log file using:
+If running auto_rx via systemd, then all log messages are also written to /var/log/syslog, which is automatically rotated to save disk space. The auto_rx specific messages can be extracted from this log file using:
 ```
 $ cat /var/log/syslog | grep auto_rx
 ```
@@ -43,3 +43,5 @@ You can use wildcards in the input file argument, (i.e. `../log/*_sondes.log`), 
 $ python log_to_kml.py -i "../log/*_sonde.log" -o output.kml
 ```
 
+## Producing Soundings ('SkewT' Plots)
+A Python script is available in the auto_rx/utils directory to produce SkewT plots from auto_rx sonde log files. Refer to the script header for more information: https://github.com/projecthorus/radiosonde_auto_rx/blob/master/auto_rx/utils/plot_sonde_log.py
