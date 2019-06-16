@@ -12,6 +12,7 @@ Currently we support the following radiosonde types:
 * Graw DFM06/DFM09/DFM17/PS-15
 * Meteomodem M10 (Thanks Viproz!)
 * Intermet iMet-4 (and 'narrowband' iMet-1 sondes) - Experimental.
+* Lockheed Martin LMS6, 400 MHz and 1680 MHz variants - Experimental (currently in the testing branch)
 
 Support for other radiosondes may be added as required (please send us sondes to test with!)
 
@@ -30,8 +31,6 @@ https://groups.google.com/forum/#!forum/radiosonde_auto_rx
 
 ## Latest Updates
 Refer to the [Releases](https://github.com/projecthorus/radiosonde_auto_rx/releases) for information on the latest updates.
-
-**All users please note that in a few weeks time we will be progressively blocking telemetry uploads to sondehub.org from older versions of auto_rx (older than 2019-02-27). We are planning on making changes to the telemetry formats uploaded to sondehub, and need to ensure all users are on a common version before this occurs to avoid issues.**
 
 ## 1. General Theory of Operation
 This software performs the following steps:
