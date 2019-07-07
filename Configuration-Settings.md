@@ -6,7 +6,7 @@ These settings should be adjusted prior to first-run:
 * `[search_params] -> max_freq / min_freq` - The upper and lower search bounds, in MHz. Set these to your local radiosonde band.
   * Australia: 400 - 403 MHz (Most sondes are on either 400.5, 401.5 or 402.5 MHz)
   * Europe: 400 - 406 MHz
-  * Elsewhere: ??? (e-mail us if you know!)
+  * US: Some areas use the 400.05 - 406 MHz band, others are still using the 1680 MHz band (which uses channels of 1676, 1678, 1680 and 1682 MHz). You can find what sondes are in use using [this map](https://github.com/projecthorus/radiosonde_auto_rx/issues/147#issuecomment-508823386).
 
 * `[sdr_1] -> ppm` - This sets the frequency error (in parts-per-million - ppm) of your RTLSDR. You can determine the ppm offset via a number of methods, such as [kalibrate-rtl](https://www.rtl-sdr.com/how-to-calibrate-rtl-sdr-using-kalibrate-rtl-on-linux/) (if you have GSM signals nearby) or using [LTE-Cell-Scanner](https://gist.github.com/darksidelemm/b517e6a9b821c50c170f1b9b7d65b824), if you only have LTE around (i.e. Australia).
 
@@ -40,11 +40,14 @@ The `[station]` block defines the lat/lon/alt of your station. This is used to c
 
 Both the `station_lat` and `station_lon` fields are in *decimal degrees*.
 
+You can also set your station location via a [GPSD server](https://gpsd.gitlab.io/gpsd/gpsd.html).
+
 ## Advanced Decoding Options
 There are now a set of 'experimental' demodulation chains available, which make use of David Rowe's FSK demodulator for better frequency drift tracking. Refer to [this technical note](https://github.com/projecthorus/radiosonde_auto_rx/blob/master/auto_rx/test/notes/2019-04-26_fsk_demod.md) for more information on these demodulators.
 
 These demodulators use somewhat more CPU usage, but may improve performance in the following situations:
 * Decoding of drifting Graw DFM06/09 radiosondes.
+* Decoding of drifting Lockheed Martin LMS6 radiosondes (the 400 MHz variant)
 * Decoding of 1680 MHz RS92-NGP radiosondes (un-tested with sondes 'in the wild' - please e-mail us with reports!)
 
 The experimental demodulator chains can be enabled [near the bottom of the configuration file](https://github.com/projecthorus/radiosonde_auto_rx/blob/master/auto_rx/station.cfg.example#L375).
@@ -77,7 +80,7 @@ First, the following parameters should be set:
 * `[habitat] -> habitat_enabled` - Set this to `True`
 * `[habitat] -> payload_callsign` - The callsign your flight will appears as on Habitat. Leave this at '<id>' to have this automatically generated based on the sonde's serial number. Only change this to something custom if you have a very good reason.
 * `[habitat] -> uploader_callsign` - Your callsign, which will show up in the 'received via' section on the tracker.
-* `[habitat] -> upload_rate` - How often to upload positions to Habitat. Default is every 30 seconds, and shouldn't be set any faster than this, to avoid overloading the Habitat backend servers. 
+* `[habitat] -> upload_rate` - How often to upload positions to Habitat. Default is every 30 seconds, and shouldn't be set any faster than this, to avoid overloading the Habitat backend servers. Note that in times of peak load on Habitat, we rate limit radiosonde telemetry.
 
 If you want your receive station to show up on the map, set your station's latitude/longitude in the `[station]` block, and set `[habitat] -> upload_listener_position` to `True`.
 
@@ -90,7 +93,7 @@ radiosonde_auto_rx can automatically generate a payload document based on the so
 The payload will appear on the Habitat tracker with the sonde's serial number as the callsign, prefixed by 'RS_', to allow easy filtering out of radiosonde tracks, which tend to clutter up the map!
 
 #### Option 2 - Manual Generation of Payload Document
-If you don't want to use the auto-generated payload documents, you will need to create your own. Only do this if you have a very good reason not to use the auto-generated callsign & payload document.
+If you don't want to use the auto-generated payload documents, you will need to create your own. **Only do this if you have a very good reason not to use the auto-generated callsign & payload document.**
 
 The payload document I've created for YPADSONDE can be used an template, using the following instructions:
 * Visit http://habitat.habhub.org/genpayload/ , and to the right of 'Payload Configuration Documents', click 'Start from Existing'
@@ -102,32 +105,33 @@ The payload document I've created for YPADSONDE can be used an template, using t
 Once you start uploading, your payload should show up on the tracker! Join #highaltitude on Freenode if you have issues.
 
 ## E-Mail Notifications
-An e-mail notification can be sent when a new sonde is detected. A SMTP server must be configured and from/to addresses must be set.
-* `[email] -> email_enabled` - Set this to `True`
-* `[email] -> smtp_server` - SMTP server to send e-mail through. SMTP authentication is currently not supported (though will be added).
-* `[email] -> from/to` - From / To e-mail addresses.
+An e-mail notification can be sent when a new sonde is detected. A SMTP server must be configured and from/to addresses must be set. Refer to the documentation within the configuration file. Note that your email provider may only accept SSL or TLS connections on a specific port. 
 
 ## Sending Payload data to ChaseMapper / OziPlotter
+Payload position information can be emitted into the local network in two formats:
+* 'Horus UDP' messages, which are essentially JSON blobs emitted via UDP broadcast, and
+* 'OziMux' messages, which are essentially lines of CSV containing TELEMETRY,time,lat,lon,alt - also send via UDP broadcast.
+
+These messages provide an easy way for other applications to capture 'live' radiosonde telemetry data. Examples include:
+* [ChaseMapper](https://github.com/projecthorus/chasemapper) - Project Horus's browser-based offline mapping system. 
+* [OziPlotter](https://github.com/projecthorus/oziplotter) - Project Horus's legacy Windows-based offline mapping system.
+
+### Horus UDP 'Payload Summary' Output
+auto_rx will emit 'Payload Summary' messages on UDP port 55673 by default. Information on the format of these packets is [available here](https://github.com/projecthorus/horus_utils/wiki/5.-UDP-Broadcast-Messages#payload-summary-payload_summary).
+
+[ChaseMapper](https://github.com/projecthorus/chasemapper) is configured to listen for these packets by default, so auto_rx and ChaseMapper should 'just work'.
+
+There is also a 'worked example' of a Python receiver for these packets [available here](https://github.com/projecthorus/radiosonde_auto_rx/blob/master/auto_rx/utils/horus_udp_receiver_example.py).
+
+### OziMux Packets
+
 Payload position information can be sent into Project Horus's offline balloon tracker ['OziPlotter'](https://github.com/projecthorus/oziplotter), by setting the following parameters:
 * `[oziplotter] -> ozi_enabled` - Set this to `True`
 * `[oziplotter] -> ozi_port` - Set this to 8942 if sending data directly into the OziPlotter application, or leave it at 55681 if sending data via [OziMux](https://github.com/projecthorus/horus_utils/wiki#data-selection---ozimux). Refer to the [OziPlotter documentation](https://github.com/projecthorus/oziplotter) for more information on configuring OziPlotter, and to the [Horus Utils documentation](https://github.com/projecthorus/horus_utils/wiki) if running the full 'Horus Ground Station' software stack.
 
-The above settings also work with the new browser-based [ChaseMapper](https://github.com/projecthorus/chasemapper) mapping application. You will need to set one of the profiles in the [configuration file](https://github.com/projecthorus/chasemapper/blob/master/horusmapper.cfg.example#L18) to use the same port as is set above.
-
 Telemetry is sent to the supplied hostname and port (UDP), in the basic CSV format: `TELEMETRY,HH:MM:SS,latitude,longitude,altitude\n`, so it should be fairly easy to adapt other mapping applications to accept and plot this data.
 
-Note that this format does not send callsign information, and so should not be used if multiple sondes will be received simultaneously (i.e. in a multi-SDR setup). In that situation, use the more descriptive 'Payload Summary' output below:
-
-### 'Payload Summary' Output
-Within the [horus_utils](https://github.com/projecthorus/horus_utils) telemetry routing system, 'Payload Summary' messages are used to broadcast a summary of payload telemetry data (time, lat, lon, alt) into the local network via UDP broadcast. These are then used by other applications for things like heads-up-displays.
-
-Information on the format of these packets is [available here](https://github.com/projecthorus/horus_utils/wiki/5.-UDP-Broadcast-Messages#payload-summary-payload_summary). There is a 'worked example' of a Python receiver for these packets [available here](https://github.com/projecthorus/radiosonde_auto_rx/blob/master/auto_rx/utils/horus_udp_receiver_example.py).
-
-Normally OziMux is responsible for producing these packets, but if you don't wish to run OziMux, you can have radiosonde_auto_rx produce them by setting:
-* `[oziplotter] -> payload_summary_enabled = True`
-By default these are output to UDP port 55672, though this can be changed if desired.
-
-You can then use utilities like [SummaryGUI](https://github.com/projecthorus/horus_utils/wiki#summarygui) or even the [ChaseMapper](https://github.com/projecthorus/chasemapper) if configured appropriately.
+Note that this format does not send callsign information, and so should not be used if multiple sondes will be received simultaneously (i.e. in a multi-SDR setup).
 
 ## Controlling an Azimuth/Elevation Rotator via rotctld
 auto_rx is able to send position update commands to an instance of [Hamlib's rotctld](http://manpages.ubuntu.com/manpages/zesty/man8/rotctld.8.html), which supports a very large number of commercial rotator protocols.
