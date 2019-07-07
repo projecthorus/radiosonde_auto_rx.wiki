@@ -1,0 +1,30 @@
+This page attempts to keep a log of additions / changes to the [station.cfg](https://github.com/projecthorus/radiosonde_auto_rx/blob/master/auto_rx/station.cfg.example) file, so that users can add/modify the relevant settings instead of having to re-do their configuration from scratch.
+
+## Version 1.1.3
+
+### [station]
+* Added GPSD Options
+```
+# Station Position from GPSD
+# If your station is likely to move, then you may wish to have your station position updated from GPSD.
+# NOTE: This feature is intended to make life slightly easier when using an auto_rx station in a portable
+# capacity, in particular when using a rotator. For the web interface to start up correctly, a lat/lon still
+# needs to be entered above.
+# For balloon chasing, chasemapper is much better suited: https://github.com/projecthorus/chasemapper
+gpsd_enabled = False
+gpsd_hostname = localhost
+gpsd_port = 2947
+```
+
+### [email]
+* Numerous changes to add support for SSL/TLS. Highly recommend copying out the new email settings block from the latest station.cfg.example and configuring as appropriate.
+
+### [web]
+* Renamed `web_debug` option to `web_control`. This option enables a few 'hidden' endpoints on the web interface, which will eventually be used to allow manual control over the scan / decode loops. Do not enable this on a web-facing instance of auto_rx!!!
+
+### [advanced]
+* Added `lms6-400_experimental` option into the list of experimental decoders. This is enabled by default as the 400 MHz LMS6 radiosondes are known to drift quite badly, and I've had more success decoding them using the fsk_demod decoder than with a FM Demod.
+
+* Added `ngp_tweak` option, which sets a narrower FM demodulator bandwidth when scanning for sondes on the 1680 MHz band. Set this to True if you are only expecting RS92-NGP radiosondes in your area. If you are expecting 1680 MHz LMS6 radiosondes (which use a much wider transmit bandwidth) then set this to False. Note that detection of RS92-NGP sondes may be significantly degraded when this option is set to False.
+ 
+
