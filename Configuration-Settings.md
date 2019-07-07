@@ -105,7 +105,7 @@ The payload document I've created for YPADSONDE can be used an template, using t
 Once you start uploading, your payload should show up on the tracker! Join #highaltitude on Freenode if you have issues.
 
 ## E-Mail Notifications
-An e-mail notification can be sent when a new sonde is detected. A SMTP server must be configured and from/to addresses must be set. Refer to the documentation within the configuration file. Note that your email provider may only accept SSL or TLS connections on a specific port. 
+An e-mail notification can be sent when a new sonde is detected. A SMTP server must be configured and from/to addresses must be set. Refer to the [documentation](https://github.com/projecthorus/radiosonde_auto_rx/blob/master/auto_rx/station.cfg.example#L247) within the configuration file. Note that your email provider may only accept SSL or TLS connections on a specific port. 
 
 ## Sending Payload data to ChaseMapper / OziPlotter
 Payload position information can be emitted into the local network in two formats:
