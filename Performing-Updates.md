@@ -15,7 +15,7 @@ New features will likely involve changes or additions to the configuration file,
 ```
 $ cp station.cfg.example station.cfg
 ```
-and edit station.cfg as per the main installation instructions.
+and edit station.cfg as per the main installation instructions. The [Configuration File Changelog](https://github.com/projecthorus/radiosonde_auto_rx/wiki/Configuration-File-Changelog) also provides information on what settings have been added/changed for each release.
 
 Once all the updates have been performed, restart the auto_rx service using:
 ```
