@@ -11,10 +11,10 @@ Currently we support the following radiosonde types:
 * Vaisala RS41
 * Graw DFM06/DFM09/DFM17/PS-15
 * Meteomodem M10 (Thanks Viproz!)
-* Intermet iMet-4 (and 'narrowband' iMet-1 sondes) - Experimental.
-* Lockheed Martin LMS6, 400 MHz and 1680 MHz variants - Experimental (currently in the testing branch)
+* Intermet iMet-4 (and 'narrowband' iMet-1 sondes)
+* Lockheed Martin LMS6, 400 MHz and 1680 MHz variants.
 
-Support for other radiosondes may be added as required (please send us sondes to test with!)
+Support for other radiosondes may be added as required - please send us sondes to test with!
 
 A presentation on this software was given at Linux.conf.au 2019 by Mark and Michael, and is available on Youtube here: https://www.youtube.com/watch?v=YBy-bXEWZeM
 
@@ -31,6 +31,8 @@ https://groups.google.com/forum/#!forum/radiosonde_auto_rx
 
 ## Latest Updates
 Refer to the [Releases](https://github.com/projecthorus/radiosonde_auto_rx/releases) for information on the latest updates.
+
+** Please note that packets from versions older than v1.1.0 are now being blocked from entering HabHub, due to changes to the uploaded packet contents. Please update! **
 
 ## 1. General Theory of Operation
 This software performs the following steps:
