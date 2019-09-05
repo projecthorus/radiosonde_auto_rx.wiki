@@ -1,4 +1,4 @@
-![auto_rx logo](autorx.png)
+![auto_rx logo](https://github.com/projecthorus/radiosonde_auto_rx/raw/master/autorx.png)
 
 # Automatic Radiosonde Receiver Utilities
 
