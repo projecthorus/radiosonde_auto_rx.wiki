@@ -15,21 +15,20 @@ Currently we support the following radiosonde types:
 * Meteomodem M10 (Thanks Viproz!)
 * Intermet iMet-4 (and 'narrowband' iMet-1 sondes)
 * Lockheed Martin LMS6, 400 MHz and 1680 MHz variants.
+* Meisei iMS-100 (under test...)
 
 Support for other radiosondes may be added as required - please send us sondes to test with!
 
-A presentation on this software was given at Linux.conf.au 2019 by Mark and Michael, and is available on Youtube here: https://www.youtube.com/watch?v=YBy-bXEWZeM
-
 **This software is under regular development. Please [update regularly](https://github.com/projecthorus/radiosonde_auto_rx/wiki/Performing-Updates) to get bug-fixes and improvements!**
 
-The key changes from the RS master codebase are:
-* Addition of the auto_rx directory, containing the auto_rx automatic reception software
-* Modifications to the rs92/rs41/dfm decoders, to provide telemetry output in JSON format.
-
-Improvements from the upstream RS codebase will be merged into this codebase when/where appropriate. A big thanks to rs1729 for continuing to develop and improve these decoders!
+Improvements from the upstream RS codebase will be merged into this codebase when/where appropriate. A big thanks to rs1729 for continuing to develop and improve these decoders, and working with us to make auto_rx decode *all* the radiosondes!
 
 Please consider joining the Google Group to receive updates on new software features:
 https://groups.google.com/forum/#!forum/radiosonde_auto_rx
+
+## Presentations
+* Linux.conf.au 2019 - https://www.youtube.com/watch?v=YBy-bXEWZeM
+* UKHAS Conference 2019 - [Presented via Skype](https://youtu.be/azDJmMywBgw?t=643) which had some audio issues at the start. Slides [here](https://rfhead.net/sondes/auto_rx_presentation_UKHAS2019.pdf).
 
 ## Latest Updates
 Refer to the [Releases](https://github.com/projecthorus/radiosonde_auto_rx/releases) for information on the latest updates.
