@@ -22,9 +22,57 @@ A collection of notes on performance changes is being maintained in the auto_rx/
 ## Production of Samples for Unit Testing
 auto_rx uses a combination of IQ and FM-demodulated input, depending on what task it is performing. To produce files for unit testing, we need to convert our set of [radiosonde signal samples](https://rfhead.net/sondes/sonde_samples.tar.gz) into the appropriate format to emulate the output from rtl_fm (which is operated in either IQ output, or FM output mode). The radiosonde signal samples are (mostly) 96 kHz floating-point (c8) IQ, centred over the sonde signal. The exception is the LMS6-1680 sample, which is at a 500 kHz sample rate.
 
-### Detection Stage
+### Detection Stage - FM Version
 Currently auto_rx will perform detection using FM demodulated audio, at a 22 kHz FM filter bandwidth / sample rate. 
-To convert one of the 96 kHz IQ samples, we need to use Viproz's [fork of rtl_sdr](https://github.com/Viproz/rtl-sdr/), which can take samples from stdin and process them as if they were from a RTLSDR. rtl_fm uses a 8x oversample rate when performing FM demodulation, so our input sample rate must be 8x the output sample rate, in this case 22 kHz. So, we need a 176 kHz input sample rate. We do this conversion using the tsrc utility, located in the utils directory. We then convert the samples into unsigned 8-bit format to feed into rtl_fm_stdin.
+To convert one of the 96 kHz IQ samples, we need to use Viproz's [fork of rtl_sdr](https://github.com/Viproz/rtl-sdr/), which can take samples from stdin and process them as if they were from a RTLSDR. rtl_fm uses a 8x oversample rate when performing FM demodulation, so our input sample rate must be 8x the output sample rate, in this case 22 kHz. So, we need a 176 kHz input sample rate. We do this conversion using the tsrc utility, located in the utils directory. We also need to shift the signal to -0.25fs, where rtl_fm expects it to be. We then convert the samples into unsigned 8-bit format to feed into rtl_fm_stdin.
 ```
 $ cat rs41_96k_float.bin | csdr convert_f_s16 | ./tsrc - - 1.8333 | csdr convert_s16_f | csdr shift_addition_cc -0.25000 2>/dev/null | csdr convert_f_u8 | ./rtl_fm_stdin -M fm -f 401000000 -F9 -s 22000  2>/dev/null > output.bin
 ```
+
+Within auto_rx, the raw output from rtl_fm is converted into wav format using sox, and then fed into dft_detect:
+```
+<demodulation stuff here> | sox -t raw -r 22000 -e s -b 16 -c 1 - -r 48000 -b 8 -t wav - highpass 20 2>/dev/null |../dft_detect -t 5
+```
+
+### Detection Stage - IQ Version
+We will soon be moving to IQ input for dft_detect for narrowband sondes (will probably still use FM Demodulation for the LMS6-1680 MHz, which has a huge bandwidth). For this input, we need to supply 48 kHz sample rate, 16-bit signed IQ, with the sonde signal centred at 0 Hz.
+```
+$ cat rs41_96k_float.bin | csdr convert_f_s16 | ./tsrc - - 0.5000 > output.bin
+```
+
+This can then be fed directly into dft_detect, supplying the sample rate and number of bits-per-sample as follows:
+```
+<demodulation here> | ../dft_detect --iq --dc - 48000 16
+```
+NOTE: This is not used yet. Will switch to this soon.
+
+### Demodulation Stage - FM Demodulators ('normal' decode chains)
+Each sonde decode chain uses a slightly different FM Demodulation bandwidth, for optimal performance.
+* RS41: 15kHz
+* RS92 (400 MHz): 12 kHz
+* RS92 (1680 MHz): 28 kHz
+* DFM: 15 kHz
+* M10: 22 kHz
+* iMet: 15 kHz
+* LMS6 (400 MHz): 15 kHz (Note that we use the experimental decoder for LMS6-400 sondes by default)
+* LMS6 (1680 MHz): 200 kHz (Note: Not sure the test samples can be demodulated in this way)
+* Meisei iMS100: 15 kHz
+
+Creation of test files is just like with the dft_detect step, though noting the different output (and hence different oversampled input) sample rates:
+```
+$ cat rs41_96k_float.bin | csdr convert_f_s16 | ./tsrc - - 1.2500 | csdr convert_s16_f | csdr shift_addition_cc -0.25000 2>/dev/null | csdr convert_f_u8 | ./rtl_fm_stdin -M fm -f 401000000 -F9 -s 15000  2>/dev/null > output.bin
+```
+
+### Demodulation Stage - Experimental Decoders
+The experimental decode chains use fsk_demod, which accepts signed-16-bit IQ input, with the signal located at +0.25fs. We can prepare a suitable input file from the 96 kHz float samples using:
+```
+$ cat rs41_96k_float.bin | csdr shift_addition_cc 0.125 2>/dev/null | csdr convert_f_s16 | ./tsrc - - 0.500 > output.bin
+```
+Note that we shift the signal to +0.125fs (= 12.5 kHz), as we then downsample next.
+
+Most of the experimental decoders take 48 kHz sample rate input, with the following exceptions:
+* RS92 (1680 MHz): 96 kHz used for better drift tracking
+* DFM: 50 kHz
+* M10: 48.080 kHz, due to weird baud rate
+
+The shift and resample steps above will need to be adjusted to suit. 
