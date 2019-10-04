@@ -76,3 +76,24 @@ Most of the experimental decoders take 48 kHz sample rate input, with the follow
 * M10: 48.080 kHz, due to weird baud rate
 
 The shift and resample steps above will need to be adjusted to suit. 
+
+## Current Performance Stats
+
+### Detection Performance
+Detection performance is given as the Eb/N0 value where a sonde type is reliably detected.
+
+Sonde Type | 0 Hz Offset | 5 kHz Offset
+-----------|-------------|-------------
+DFM | 10 | 11.5
+iMet | 17 | 17
+LMS6-400 | 9.5 | 10.5
+M10 | ~8 | 10.5
+RS41 | 9 | 10.5
+RS92 | 12 | 14
+
+### Demodulator Performance
+Demodulator Performance is given as the Eb/N0 point where the PER crosses over 50%.
+
+Sonde Type | 50% PER
+-----------|--------
+DFM | 9
