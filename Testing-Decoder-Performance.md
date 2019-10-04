@@ -99,7 +99,7 @@ iMet | 17 | 17
 ### Demodulator Performance (using 'experimental' fsk_demod-based decode chains where possible)
 Demodulator Performance is given as the Eb/N0 point where the calculated Packet Error Rate (PER) crosses over 50%.
 
-Sonde Type | Decoder Type | Eb/N0 for 50% PER
+Sonde Type | Demod Type | Eb/N0 for 50% PER
 -----------|--------------|------------------
 DFM | fsk_demod | 9
 RS41 | fsk_demod | 9.5
