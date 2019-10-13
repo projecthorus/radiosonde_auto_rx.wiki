@@ -77,7 +77,7 @@ Most of the experimental decoders take 48 kHz sample rate input, with the follow
 
 The shift and resample steps above will need to be adjusted to suit. 
 
-## Current Performance Stats (1.2.0-beta5)
+## Current Performance Stats (1.2.0-beta7)
 
 Note: Only sondes which I have decent high-SNR samples for (and can generate low-SNR samples from) have statistics in this section.
 
