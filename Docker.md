@@ -5,6 +5,7 @@ This is not available through Docker Hub at this time, and must instead be built
 ### Build the container image
 
 ```
+cd ~
 git clone -b testing https://github.com/projecthorus/radiosonde_auto_rx.git
 cd radiosonde_auto_rx
 docker build --rm -t radiosonde_auto_rx .
@@ -32,10 +33,10 @@ docker run -d --name radiosonde_auto_rx --restart="unless-stopped" --device=/dev
 Alternatively, to launch the container directly in to an interactive shell rather than a daemonised `auto_rx.py`:
 
 ```
-docker run --rm -it --name radiosonde_auto_rx --device=/dev/bus/usb -v ~/radiosonde_auto_rx/station.cfg:/opt/auto_rx/station.cfg:ro -v ~/radiosonde_auto_rx/log:/opt/auto_rx/log -p 5000:5000 radiosonde_auto_rx /bin/sh
+docker run --rm -it --name radiosonde_auto_rx --device=/dev/bus/usb -v ~/radiosonde_auto_rx/auto_rx/station.cfg:/opt/auto_rx/station.cfg:ro -v ~/radiosonde_auto_rx/auto_rx/log:/opt/auto_rx/log -p 5000:5000 radiosonde_auto_rx /bin/sh
 ```
 
-Substitute `~/radiosonde_auto_rx/station.cfg` and `~/radiosonde_auto_rx/log` in the above commands with the relevant local paths.
+Substitute `~/radiosonde_auto_rx/auto_rx/station.cfg` and `~/radiosonde_auto_rx/auto_rx/log` in the above commands with the relevant local paths, ensuring that `station.cfg` has been created as appropriate.
 
 `--restart="unless-stopped"` will result in the container automatically restarting after a failure or host system reboot.
 
