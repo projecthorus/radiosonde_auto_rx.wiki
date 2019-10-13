@@ -7,7 +7,7 @@ This is not available through Docker Hub at this time, and must instead be built
 ```
 git clone -b testing https://github.com/projecthorus/radiosonde_auto_rx.git
 cd radiosonde_auto_rx
-docker build -t radiosonde_auto_rx .
+docker build --rm -t radiosonde_auto_rx .
 ```
 
 ### Update the container image
