@@ -2,6 +2,8 @@ Initial support for running `radiosonde_auto_rx` inside a Docker container is no
 
 This is not available through Docker Hub at this time, and must instead be built locally.
 
+The RTL DVB kernel modules [must be blacklisted](https://github.com/projecthorus/radiosonde_auto_rx/wiki#321-rtl-dvb-kernel-module-blacklisting) on the Docker host. RTL-SDR itself is not required on the Docker host.
+
 When using a Raspberry Pi 1, Zero, or Zero W, a workaround is required to ensure the `arm32v6` version of the `alpine` image is used:
 
 ```
