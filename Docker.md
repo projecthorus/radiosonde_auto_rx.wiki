@@ -2,6 +2,12 @@ Initial support for running `radiosonde_auto_rx` inside a Docker container is no
 
 This is not available through Docker Hub at this time, and must instead be built locally.
 
+When using a Raspberry Pi 1, Zero, or Zero W, a workaround is required to ensure the `arm32v6` version of the `alpine` image is used:
+
+```
+[ "$(uname -m)" = "armv6l" ] && docker pull arm32v6/alpine:latest && docker tag arm32v6/alpine:latest alpine:latest
+```
+
 ### Build the container image
 
 ```
