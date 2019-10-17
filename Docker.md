@@ -35,7 +35,7 @@ docker run -d --name radiosonde_auto_rx --restart="unless-stopped" --device=/dev
 Alternatively, to launch the container directly in to an interactive shell rather than a daemonised `auto_rx.py`:
 
 ```
-docker run --rm -it --name radiosonde_auto_rx --device=/dev/bus/usb -v ~/radiosonde_auto_rx/auto_rx/station.cfg:/opt/auto_rx/station.cfg:ro -v ~/radiosonde_auto_rx/auto_rx/log:/opt/auto_rx/log -p 5000:5000 radiosonde_auto_rx /bin/sh
+docker run --rm -it --name radiosonde_auto_rx --device=/dev/bus/usb -v ~/radiosonde_auto_rx/auto_rx/station.cfg:/opt/auto_rx/station.cfg:ro -v ~/radiosonde_auto_rx/auto_rx/log:/opt/auto_rx/log -p 5000:5000 radiosonde_auto_rx /bin/bash
 ```
 
 Substitute `~/radiosonde_auto_rx/auto_rx/station.cfg` and `~/radiosonde_auto_rx/auto_rx/log` in the above commands with the relevant local paths, ensuring that `station.cfg` has been created as appropriate.
@@ -66,13 +66,19 @@ docker rm radiosonde_auto_rx
 
 ### View the containers logs
 
+#### All logs
+
 ```
 docker logs radiosonde_auto_rx
 ```
 
+#### Last 50 lines
+
 ```
 docker logs --tail 50 radiosonde_auto_rx
 ```
+
+#### Follow the logs in real-time
 
 ```
 docker logs --follow radiosonde_auto_rx
@@ -81,5 +87,5 @@ docker logs --follow radiosonde_auto_rx
 ### Open a shell within an existing running container
 
 ```
-docker exec -it radiosonde_auto_rx /bin/sh
+docker exec -it radiosonde_auto_rx /bin/bash
 ```
