@@ -10,6 +10,7 @@ The RTL DVB kernel modules [must be blacklisted](https://github.com/projecthorus
 cd ~
 git clone -b testing https://github.com/projecthorus/radiosonde_auto_rx.git
 cd radiosonde_auto_rx
+docker pull debian:buster-slim
 docker build --rm -t radiosonde_auto_rx .
 ```
 
