@@ -19,6 +19,7 @@ docker build --rm -t radiosonde_auto_rx .
 cd ~/radiosonde_auto_rx/
 git checkout testing
 git pull
+docker pull debian:buster-slim
 docker build --rm --no-cache -t radiosonde_auto_rx .
 ```
 
