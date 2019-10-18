@@ -40,7 +40,7 @@ The `[station]` block defines the lat/lon/alt of your station. This is used to c
 
 Both the `station_lat` and `station_lon` fields are in *decimal degrees*.
 
-You can also set your station location via a [GPSD server](https://gpsd.gitlab.io/gpsd/gpsd.html).
+You can also set your station location via a [GPSD server](https://gpsd.gitlab.io/gpsd/gpsd.html), by setting `gpsd_enabled` to `True`, and defining `gpsd_host` and `gpsd_port`.
 
 ## Advanced Decoding Options
 There are now a set of 'experimental' demodulation chains available, which make use of David Rowe's FSK demodulator for better frequency drift tracking. Refer to [this technical note](https://github.com/projecthorus/radiosonde_auto_rx/blob/master/auto_rx/test/notes/2019-04-26_fsk_demod.md) for more information on these demodulators.
