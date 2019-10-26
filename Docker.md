@@ -11,6 +11,8 @@ docker pull debian:buster-slim
 docker build --rm -t radiosonde_auto_rx .
 ```
 
+Substitute `/tmp/radiosonde_auto_rx` with the desired local path to the `radiosonde_auto_rx` Git repository.
+
 ### Update the container image
 
 ```
