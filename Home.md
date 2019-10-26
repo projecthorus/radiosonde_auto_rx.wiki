@@ -12,10 +12,10 @@ Currently we support the following radiosonde types:
 * Vaisala RS92 (experimental support for the RS92-NGP)
 * Vaisala RS41
 * Graw DFM06/DFM09/DFM17/PS-15
-* Meteomodem M10 (Thanks Viproz!)
+* Meteomodem M10
 * Intermet iMet-4 (and 'narrowband' iMet-1 sondes)
-* Lockheed Martin LMS6, 400 MHz and 1680 MHz variants.
-* Meisei iMS-100 (under test...)
+* Lockheed Martin LMS6, 400 MHz and 1680 MHz variants (including the new 'LMS-X' type)
+* Meisei iMS-100
 
 Support for other radiosondes may be added as required - please send us sondes to test with!
 
