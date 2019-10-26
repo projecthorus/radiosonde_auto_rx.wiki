@@ -2,18 +2,12 @@ Note: `radiosonde_auto_rx` is not available through Docker Hub at this time, and
 
 The RTL DVB kernel modules [must be blacklisted](https://github.com/projecthorus/radiosonde_auto_rx/wiki#321-rtl-dvb-kernel-module-blacklisting) on the Docker host. RTL-SDR itself is not required on the Docker host.
 
-When using a Raspberry Pi 1, Zero, or Zero W, a workaround is required to ensure the `arm32v5` (`arm32v6` isn't available) version of the Debian container image is used:
-
-```
-[ "$(uname -m)" = "armv6l" ] && docker pull arm32v5/debian:buster-slim && docker tag arm32v5/debian:buster-slim debian:buster-slim
-```
-
 ### Build the container image
 
 ```
 git clone https://github.com/projecthorus/radiosonde_auto_rx.git /tmp/radiosonde_auto_rx
 cd /tmp/radiosonde_auto_rx
-[ ! "$(uname -m)" = "armv6l" ] && docker pull debian:buster-slim
+docker pull debian:buster-slim
 docker build --rm -t radiosonde_auto_rx .
 ```
 
@@ -25,7 +19,7 @@ Substitute `/tmp/radiosonde_auto_rx` with the desired local path to the `radioso
 cd /tmp/radiosonde_auto_rx
 git checkout master
 git pull
-[ ! "$(uname -m)" = "armv6l" ] && docker pull debian:buster-slim
+docker pull debian:buster-slim
 docker build --rm --no-cache -t radiosonde_auto_rx .
 ```
 
