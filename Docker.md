@@ -1,6 +1,4 @@
-Initial support for running `radiosonde_auto_rx` inside a Docker container is now available in the `testing` branch.
-
-This is not available through Docker Hub at this time, and must instead be built locally.
+Note: `radiosonde_auto_rx` is not available through Docker Hub at this time, and must instead be built locally.
 
 The RTL DVB kernel modules [must be blacklisted](https://github.com/projecthorus/radiosonde_auto_rx/wiki#321-rtl-dvb-kernel-module-blacklisting) on the Docker host. RTL-SDR itself is not required on the Docker host.
 
@@ -8,7 +6,7 @@ The RTL DVB kernel modules [must be blacklisted](https://github.com/projecthorus
 
 ```
 cd ~
-git clone -b testing https://github.com/projecthorus/radiosonde_auto_rx.git
+git clone https://github.com/projecthorus/radiosonde_auto_rx.git
 cd radiosonde_auto_rx
 docker pull debian:buster-slim
 docker build --rm -t radiosonde_auto_rx .
@@ -18,7 +16,7 @@ docker build --rm -t radiosonde_auto_rx .
 
 ```
 cd ~/radiosonde_auto_rx/
-git checkout testing
+git checkout master
 git pull
 docker pull debian:buster-slim
 docker build --rm --no-cache -t radiosonde_auto_rx .
