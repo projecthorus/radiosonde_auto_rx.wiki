@@ -5,25 +5,16 @@ The RTL DVB kernel modules [must be blacklisted](https://github.com/projecthorus
 ### Build the container image
 
 ```
-git clone https://github.com/projecthorus/radiosonde_auto_rx.git /tmp/radiosonde_auto_rx
-cd /tmp/radiosonde_auto_rx
 docker pull debian:buster-slim
-docker build --rm -t radiosonde_auto_rx .
+docker build --rm -t radiosonde_auto_rx https://github.com/projecthorus/radiosonde_auto_rx.git
 ```
-
-Substitute `/tmp/radiosonde_auto_rx` with the desired local path to the `radiosonde_auto_rx` Git repository.
 
 ### Update the container image
 
 ```
-cd /tmp/radiosonde_auto_rx
-git checkout master
-git pull
 docker pull debian:buster-slim
-docker build --rm --no-cache -t radiosonde_auto_rx .
+docker build --rm --no-cache -t radiosonde_auto_rx https://github.com/projecthorus/radiosonde_auto_rx.git
 ```
-
-Substitute `/tmp/radiosonde_auto_rx` with the local path to the `radiosonde_auto_rx` Git repository.
 
 After updating the container image, to use the new image, the existing container needs to be stopped and removed, and a new container run.
 
@@ -39,9 +30,7 @@ Alternatively, to launch the container directly in to an interactive shell rathe
 docker run --rm -it --name radiosonde_auto_rx --device=/dev/bus/usb -v ~/radiosonde_auto_rx/station.cfg:/opt/auto_rx/station.cfg:ro -v ~/radiosonde_auto_rx/log:/opt/auto_rx/log -p 5000:5000 radiosonde_auto_rx /bin/bash
 ```
 
-Substitute `~/radiosonde_auto_rx/station.cfg` and `~/radiosonde_auto_rx/log` in the above commands with the relevant local paths, ensuring that `station.cfg` has been created as appropriate.
-
-Avoid placing `station.cfg` and `log` in the local copy of the Git repository, as this can result in these being unnecessarily copied in to the Docker container.
+Substitute `~/radiosonde_auto_rx/station.cfg` and `~/radiosonde_auto_rx/log` in the above commands with the relevant local paths, ensuring that `station.cfg` has been created as per [Configuration-Settings](Configuration-Settings)
 
 `--restart="unless-stopped"` will result in the container automatically restarting after a failure or host system reboot.
 
