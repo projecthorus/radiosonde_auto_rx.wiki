@@ -33,7 +33,7 @@ https://groups.google.com/forum/#!forum/radiosonde_auto_rx
 ## Latest Updates
 Refer to the [Releases](https://github.com/projecthorus/radiosonde_auto_rx/releases) for information on the latest updates.
 
-**Please note that packets from versions older than v1.1.0 are now being blocked from entering HabHub, due to changes to the uploaded packet contents. Please update!**
+**Please note that packets from versions older than v1.3.0 are now being blocked from entering HabHub, due to changes to the uploaded packet contents. Please update!**
 
 ## 1. General Theory of Operation
 This software performs the following steps:
