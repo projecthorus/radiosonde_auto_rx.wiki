@@ -75,6 +75,12 @@ A few errors may be shown while pip does it's thing. The packages we need should
 ### 3.2. RTL-SDR from source
 As we may we wish to use the bias-tee option in the newer v3 RTLSDRs, we need a fairly recent version of the rtl-sdr software. Recent ubuntu distributions provide this support in the rtl-sdr package (package version 0.5.3-12 or newer), and as of 2020, Raspbian supports it too!
 
+If you install via the system package manager, then most likely the required udev rules (which enable the pi user to access the RTLSDR) will not NOT have been installed (... sigh). To install these, run:
+```
+$ sudo wget -O /etc/udev/rules.d/20-rtlsdr.rules https://raw.githubusercontent.com/osmocom/rtl-sdr/master/rtl-sdr.rules
+```
+Then, reboot the RPi.
+
 If your package manager's version of rtl-sdr *does not* provide bias-tee support (no -T option), then you will need to compile from source:
 ```
 $ git clone https://github.com/osmocom/rtl-sdr.git
