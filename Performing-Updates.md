@@ -5,6 +5,11 @@ In many cases, you will be able to update by simply performing (in the radiosond
 $ git pull
 ```
 
+Before continuing, stop the auto_rx service by running:
+```
+$ sudo systemctl stop auto_rx
+```
+
 Then you should re-build the decoder binaries by running:
 ```
 $ cd auto_rx
@@ -19,5 +24,5 @@ and edit station.cfg as per the main installation instructions. The [Configurati
 
 Once all the updates have been performed, restart the auto_rx service using:
 ```
-$ sudo systemctl restart auto_rx.service
+$ sudo systemctl restart auto_rx
 ```
