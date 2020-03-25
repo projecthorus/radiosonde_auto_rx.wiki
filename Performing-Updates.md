@@ -1,13 +1,13 @@
 This repository is under constant development, and as such there will be regular feature additions and bug-fixes.
 
+Before updating, stop the auto_rx service by running:
+```
+$ sudo systemctl stop auto_rx
+```
+
 In many cases, you will be able to update by simply performing (in the radiosonde_auto_rx directory):
 ```
 $ git pull
-```
-
-Before continuing, stop the auto_rx service by running:
-```
-$ sudo systemctl stop auto_rx
 ```
 
 Then you should re-build the decoder binaries by running:
