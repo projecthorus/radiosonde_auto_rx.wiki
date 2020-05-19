@@ -2,21 +2,14 @@ Note: `radiosonde_auto_rx` is not available through Docker Hub at this time, and
 
 The RTL DVB kernel modules [must be blacklisted](https://github.com/projecthorus/radiosonde_auto_rx/wiki#321-rtl-dvb-kernel-module-blacklisting) on the Docker host. RTL-SDR itself is not required on the Docker host.
 
-### Build the container image
-
-```
-docker pull debian:buster-slim
-docker build --rm -t radiosonde_auto_rx https://github.com/projecthorus/radiosonde_auto_rx.git
-```
-
-### Update the container image
+### Building and updating the container image
 
 ```
 docker pull debian:buster-slim
 docker build --rm --no-cache -t radiosonde_auto_rx https://github.com/projecthorus/radiosonde_auto_rx.git
 ```
 
-After updating the container image, to use the new image, the existing container needs to be stopped and removed, and a new container run.
+After updating the container image, to use the new image, any existing `radiosonde_auto_rx` containers need to be stopped and removed, and a new container run.
 
 ### Run the container
 
