@@ -1,1 +1,0 @@
-Whoops, typo in an e-mail. The update page info page is here: https://github.com/projecthorus/radiosonde_auto_rx/wiki/Performing-Updates
