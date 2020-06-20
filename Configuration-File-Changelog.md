@@ -1,7 +1,7 @@
 This page attempts to keep a log of additions / changes to the [station.cfg](https://github.com/projecthorus/radiosonde_auto_rx/blob/master/auto_rx/station.cfg.example) file, so that users can add/modify the relevant settings instead of having to re-do their configuration from scratch.
 
-## Version 1.3.2 (in beta)
-* Modified / Added the following fields to the [filtering]() section, at the bottom of the config file:
+## Version 1.3.2 (as of 1.3.2-beta4)
+* Modified / Added the following fields to the [filtering](https://github.com/projecthorus/radiosonde_auto_rx/blob/testing/auto_rx/station.cfg.example#L424) section, at the bottom of the config file:
 ```
 max_radius_km = 1000
 min_radius_km = 0
