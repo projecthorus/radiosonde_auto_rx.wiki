@@ -1,5 +1,32 @@
 This page attempts to keep a log of additions / changes to the [station.cfg](https://github.com/projecthorus/radiosonde_auto_rx/blob/master/auto_rx/station.cfg.example) file, so that users can add/modify the relevant settings instead of having to re-do their configuration from scratch.
 
+## Version 1.3.2 (in beta)
+* Modified / Added the following fields to the [filtering]() section, at the bottom of the config file:
+```
+max_radius_km = 1000
+min_radius_km = 0
+
+# Temporarily block the frequency of sondes which report a position outside of the above limits.
+# WARNING: This may cause sondes which sometimes report glitchy positions (RS92, DFM) to be blocked.
+# (True or False)
+radius_temporary_block = False
+```
+
+These settings allow temporarily blocking radiosonde outside or inside a specified radius limit. For example, you may want to focus your station on sondes launching from an airport near, you, in which case you might set:
+```
+max_radius_km = 300
+min_radius_km = 0
+radius_temporary_block = True
+```
+
+Conversely, you may be interested in only sondes that are far away from you, in which case you might set:
+```
+max_radius_km = 3000
+min_radius_km = 300
+radius_temporary_block = True
+```
+
+
 ## Version 1.1.3
 
 ### [station]
