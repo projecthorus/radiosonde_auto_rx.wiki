@@ -16,7 +16,7 @@ $ cd auto_rx
 $ ./build.sh
 ```
 
-New features will likely involve changes or additions to the configuration file, and hence you will need to copy the example configuration using:
+New features will likely involve changes or additions to the configuration file, and hence you might need to copy the example configuration using:
 ```
 $ cp station.cfg.example station.cfg
 ```
