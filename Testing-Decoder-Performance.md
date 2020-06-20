@@ -77,7 +77,7 @@ Most of the experimental decoders take 48 kHz sample rate input, with the follow
 
 The shift and resample steps above will need to be adjusted to suit. 
 
-## Current Performance Stats (1.2.0-beta7)
+## Current Performance Stats (1.3.2-beta4)
 
 Note: Only sondes which I have decent high-SNR samples for (and can generate low-SNR samples from) have statistics in this section.
 
@@ -88,26 +88,28 @@ Detection performance is given as the Eb/N0 value where a sonde type is reliably
 
 Sonde Type | 0 Hz Offset | +/- 5 kHz Offset
 -----------|-------------|-------------
-DFM | 10 | 11.5
-RS41 | 9 | 10.5
-RS92 | 12 | 14
-M10 | ~8 | 10.5
-LMS6-400 | 9.5 | 10.5
+DFM | 12 | 12.5
+RS41 | 9 | 11.5
+RS92 | 12 | 14.5
+M10 | ~7 | 8
+LMS6-400 | 8.5 | 10.5
 iMet | 17 | 17
 
+* Note: The detector thresholds are intentionally set so that a higher SNR is required before a decoder is started. This helps avoid having a decoder start with a low SNR, and sitting around for 2 minutes before timing out.
 
-### Demodulator Performance (using 'experimental' fsk_demod-based decode chains where possible)
+### Demodulator Performance (using fsk_demod-based decode chains where possible)
 Demodulator Performance is given as the Eb/N0 point where the calculated Packet Error Rate (PER) crosses over 50%.
 
 Sonde Type | Demod Type | Eb/N0 for 50% PER
 -----------|--------------|------------------
-DFM | fsk_demod | 9
-RS41 | fsk_demod | 9.5
-RS92 | fsk_demod | 10
-M10 | fsk_demod | 11.5
-LMS6-400 | fsk_demod | 7
+DFM | fsk_demod | 6.9
+RS41 | fsk_demod | 10.2
+RS92 | fsk_demod | 10.4
+M10 | fsk_demod | 8.9
+LMS6-400 | fsk_demod | 5.8
 iMet 4 | FM demod | 18
 
 Notes:
 * iMet performance is degraded compared to the others due to its use of AFSK.
 * Unsure if the good LMS6-400 performance is due to its use of concatenated codes (R=1/2 Conv Code + RS), or just an error in the low-SNR sample generation.
+* No suitable test samples for LMS6-1680 and Meisei iMS100 sondes.
