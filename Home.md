@@ -8,7 +8,7 @@ This fork of [rs1279's RS](https://github.com/rs1729/RS) codebase provides a set
 * APRS-IS (for display on sites such as [aprs.fi](https://aprs.fi))
 * [ChaseMapper](https://github.com/projecthorus/chasemapper) and [OziPlotter](https://github.com/projecthorus/oziplotter), for mobile radiosonde chasing.
 
-Currently we support the following radiosonde types:
+Currently we support the following radiosonde types for position decoding:
 * Vaisala RS92 (experimental support for the RS92-NGP)
 * Vaisala RS41
 * Graw DFM06/DFM09/DFM17/PS-15
