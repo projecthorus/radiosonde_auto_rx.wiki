@@ -107,6 +107,12 @@ Once you start uploading, your payload should show up on the tracker! Join #high
 ## E-Mail Notifications
 An e-mail notification can be sent when a new sonde is detected. A SMTP server must be configured and from/to addresses must be set. Refer to the [documentation](https://github.com/projecthorus/radiosonde_auto_rx/blob/master/auto_rx/station.cfg.example#L247) within the configuration file. Note that your email provider may only accept SSL or TLS connections on a specific port. 
 
+Once you have configured these settings, you can test that notification is working correctly by running:
+```
+$ cd ~/radiosonde_auto_rx/auto_rx/
+$ python -m autorx.email_notification
+```
+
 ## Sending Payload data to ChaseMapper / OziPlotter
 Payload position information can be emitted into the local network in two formats:
 * 'Horus UDP' messages, which are essentially JSON blobs emitted via UDP broadcast, and
