@@ -1,5 +1,22 @@
 This page attempts to keep a log of additions / changes to the [station.cfg](https://github.com/projecthorus/radiosonde_auto_rx/blob/master/auto_rx/station.cfg.example) file, so that users can add/modify the relevant settings instead of having to re-do their configuration from scratch.
 
+## Version 1.3.3
+* Added the following field in [aprs]
+```
+# Confirmation of the above setting (custom aprs_object_id)
+# Set to True to confirm use of the custom object ID set above.
+# Please read the notes above before setting this to True.
+aprs_use_custom_object_id = False
+```
+
+* Added into [email]
+```
+# Enable sending critical error notifications via email.
+# WARNING: If an error is persistent and you are running as a systemd service, this could result
+# in many e-mails being sent!
+email_error_notifications = False
+```
+
 ## Version 1.3.2
 * Modified / Added the following fields to the [filtering](https://github.com/projecthorus/radiosonde_auto_rx/blob/testing/auto_rx/station.cfg.example#L424) section, at the bottom of the config file:
 ```
