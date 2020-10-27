@@ -83,6 +83,7 @@ $ sudo wget -O /etc/udev/rules.d/20-rtlsdr.rules https://raw.githubusercontent.c
 ```
 Then, reboot the RPi.
 
+### Installing rtl-sdr from source (if required)
 If your package manager's version of rtl-sdr *does not* provide bias-tee support (no -T option), then you will need to compile from source:
 ```
 $ git clone https://github.com/osmocom/rtl-sdr.git
