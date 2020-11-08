@@ -72,10 +72,13 @@ $ sudo pip install flask flask-socketio
 ```
 A few errors may be shown while pip does it's thing. The packages we need should still be installed however.
 
-### 3.2. RTL-SDR from source
-As we may we wish to use the bias-tee option in the newer v3 RTLSDRs, we need a fairly recent version of the rtl-sdr software. Recent ubuntu distributions provide this support in the rtl-sdr package (package version 0.5.3-12 or newer), and as of 2020, Raspbian supports it too!
+### 3.2. RTL-SDR Utilities
+As we may we wish to use the bias-tee option in the newer v3 RTLSDRs, we need a fairly recent version of the rtl-sdr software. Recent ubuntu distributions provide this support in the rtl-sdr package (package version 0.5.3-12 or newer), and as of 2020, Raspbian supports it too! 
 
-**Note: There have been some reports that the version of rtl-sdr provided by Raspbian results in dropped samples on the RPi 4. If you encounter this issue, then it is recommended that rtl-sdr be compiled from source instead. **
+This means that you can probably just install the rtl-sdr utilities by running:
+```
+$ sudo apt-get install rtl-sdr
+```
 
 If you install via the system package manager, then most likely the required udev rules (which enable the pi user to access the RTLSDR) will not NOT have been installed (... sigh). To install these, run:
 ```
@@ -83,7 +86,7 @@ $ sudo wget -O /etc/udev/rules.d/20-rtlsdr.rules https://raw.githubusercontent.c
 ```
 Then, reboot the RPi.
 
-### Installing rtl-sdr from source (if required)
+### 3.2.1 Installing rtl-sdr from source (if required)
 If your package manager's version of rtl-sdr *does not* provide bias-tee support (no -T option), then you will need to compile from source:
 ```
 $ git clone https://github.com/osmocom/rtl-sdr.git
@@ -96,7 +99,7 @@ $ sudo ldconfig
 ```
 **IMPORTANT NOTE: Make sure to remove any installations of rtl-sdr already on your system before compiling/installing from source.** (i.e. `sudo apt-get remove rtl-sdr librtlsdr0 librtlsdr-dev`
 
-### 3.2.1 RTL-DVB Kernel Module Blacklisting
+### 3.2.2 RTL-DVB Kernel Module Blacklisting
 Because the kernel rtl_dvb driver (yes, these SDRs *can* be used to watch TV after all) will inhibit our intended use, we need to blacklist a few kernel modules.
 
 If you installed rtl-sdr from source as above, then a blacklist file should have already been installed, otherwise create a new module blacklist file using:
@@ -114,7 +117,7 @@ blacklist dvb_core
 ```
 Save the file (Ctrl+x, y), and reboot the Raspberry Pi.
 
-### 3.2.2 - Check your RTLSDRs are working!
+### 3.2.3 - Check your RTLSDRs are working!
 
 At this point it is worth checking that you can communicate with your RTLSDR, which can be achieved by running:
 ```
