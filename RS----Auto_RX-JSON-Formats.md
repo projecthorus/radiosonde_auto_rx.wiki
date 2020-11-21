@@ -39,10 +39,11 @@ Type Code | Name | Decoder | Subtypes
 ----------|------|---------|----------
 RS41 | Vaisala RS41 | rs41mod | RS41-SG, RS41-SGP (Pressure Sensor), RS41-SGM (Military)
 RS92 | Vaisala RS92 | rs92mod |
+DFM | Graw DFM06/DFM09/DFM17 | dfm09mod | DFM06, DFM09, DFM17
 M10 | Meteomodem M10 | m10mod |
 M20 | Meteomodem M20 | mXXmod |
 IMET | Intermet iMet-1AB / iMet-4 | imet1rs_dft |
 MK2LMS | Lockheed Martin Sippican LMS6 - 1680 MHz Variant | mk2a_lms1680 |
 LMS6 | Lockheed Martin Sippican LMS6 - 400 MHz Variant | lms6Xmod | LMS6, LMSX (possible new replacement for the LMS6)
-MEISEI | Meisei iMS100 | meisei100mod | 
+MEISEI | Meisei iMS100 / RS11G | meisei100mod | IMS100, RS11G
 
