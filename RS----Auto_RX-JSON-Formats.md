@@ -12,7 +12,7 @@ Field | Type | Description | Special Cases
 ------|------|-------------|--------------
 `id`  | string | Radiosonde Serial Number | iMet sondes do not provide a serial number, and so the ID field is just set to 'iMet'. auto_rx [generates a serial number](https://github.com/projecthorus/radiosonde_auto_rx/wiki/Model-Specific-Notes#intermet-imet-1--imet-4) based on launch time and transmit frequency. DFM sondes do not regularly transmit their serial number, and so before the serial number is observed the RS decoder will output an invalid serial number, resulting in auto_rx ignoring the packet. Ideally this number should be unique over the entire flight, but for some sondes this isn't always the case.
 `frame` | int | Frame Number | The overflow point for the frame numbers varies between sonde types. Some sondes (M10/M20) do not transmit a frame number at all, and so a unix timestamp (seconds since epoch) is provided in its place.
-`datetime` | string | Date/Time from the sonde's GPS. Usually as `YYYY-MM-DDTHH:MM:SSZ` format. | iMet sondes do not transmit date, and so only time (`HH:MM:SSZ`) is provided. auto_rx adds on the date portion.
+`datetime` | string | Date/Time from the sonde's GPS. Usually as `YYYY-MM-DDTHH:MM:SS.SSSZ` format. | auto_rx uses the dateutil `parse` function to decode the time, and so is fairly tolerant to variations in time format. iMet sondes do not transmit date, and so only time (`HH:MM:SSZ`) is provided. auto_rx adds on the date portion.
 `lat` | float | Latitude (decimal degrees) |
 `lon` | float | Longitude (decimal degrees) |
 `alt` | float | Altitude (metres) |
