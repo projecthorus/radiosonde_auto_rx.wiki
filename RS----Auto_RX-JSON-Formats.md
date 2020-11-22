@@ -29,6 +29,7 @@ Field | Type | Description | Default Value | Special Cases
 `vel_h` | float | Horizontal Velocity (m/s) | 0.0 |
 `vel_v` | float | Vertical Velocity (m/s) | 0.0 |
 `heading` | float | Heading (degrees True) | 0.0 |
+`sats` | int | Number of SVs used in position solution | 0 |
 `batt` | float | Battery Voltage (volts) | 0.0 |
 `bt` | int | RS41 burst-timer value, in seconds | None | 
 `encrypted` | bool | Flag to indicate if incoming telemetry is encrypted (e.g. RS41-SGM) | None | If this is set to True, the current frequency is locked out for 2 hours. 
