@@ -42,67 +42,39 @@ Both the `station_lat` and `station_lon` fields are in *decimal degrees*.
 
 You can also set your station location via a [GPSD server](https://gpsd.gitlab.io/gpsd/gpsd.html), by setting `gpsd_enabled` to `True`, and defining `gpsd_host` and `gpsd_port`.
 
-## Advanced Decoding Options
-There are now a set of 'experimental' demodulation chains available, which make use of David Rowe's FSK demodulator for better frequency drift tracking. Refer to [this technical note](https://github.com/projecthorus/radiosonde_auto_rx/blob/master/auto_rx/test/notes/2019-04-26_fsk_demod.md) for more information on these demodulators.
-
-These demodulators use somewhat more CPU usage, but may improve performance in the following situations:
-* Decoding of drifting Graw DFM06/09 radiosondes.
-* Decoding of drifting Lockheed Martin LMS6 radiosondes (the 400 MHz variant)
-* Decoding of 1680 MHz RS92-NGP radiosondes (un-tested with sondes 'in the wild' - please e-mail us with reports!)
-
-The experimental demodulator chains can be enabled [near the bottom of the configuration file](https://github.com/projecthorus/radiosonde_auto_rx/blob/master/auto_rx/station.cfg.example#L375).
 
 ## Uploading to APRS-IS
-auto_rx can upload sonde positions into APRS-IS, which are then viewable on sites like [aprs.fi](https://aprs.fi/)
-To use APRS-IS you need an amateur radio licence.
+auto_rx can upload sonde positions into APRS-IS, which are then viewable on sites like [aprs.fi](https://aprs.fi/), or [radiosondy.info](http://radiosondy.info/). To use APRS-IS you need an amateur radio licence.
 
 APRS-IS output is enabled through the following settings:
 * `[aprs] -> aprs_enabled` - Set this to `True`
 * `[aprs] -> upload_rate` - How often to upload positions to APRS (in seconds). Uploading more often than every 30 seconds is discouraged.
 * `[aprs] -> aprs_user` - Your amateur radio callsign. You can add an optional ['SSID'](http://www.aprs.org/aprs11/SSIDs.txt) on the end, i.e. N0CALL-4
 * `[aprs] -> aprs_pass` - Your APRS-IS passcode (a 5-digit number, which you can [generate here](https://apps.magicbug.co.uk/passcode/))
-* `[aprs] -> aprs_object_id` - The 'object name' that the sonde will appears as on APRS-IS. By default, this is set to `<id>`, which is replaced with the sonde serial number. You can also set this to a callsign (i.e. 'N0CALL-12'), though this *should not* be used if multiple sondes are tracked simultaneously.
 * `[aprs] -> aprs_custom_comment` - What goes in the comment field of the APRS beacon. The following data fields can be included, and will be auto-replaced with the actual data:
-  * `<freq>` - The sonde's TX frequency, i.e. 400.500 MHz
-  * `<type>` - The model of the radiosonde, i.e. RS92 or RS41
+  * `<freq>` - The sonde's TX frequency, i.e. `400.500 MHz`
+  * `<type>` - The model of the radiosonde, i.e. RS92 or RS41-SG
   * `<id>` - The serial number of the radiosonde.
   * `<vel_v>` - The current vertical velocity of the radiosonde (i.e. -5.1 m/s)
-  * `<temp>` - External temperature, reported by the radiosonde. Note that this only works on RS41s for now.
+  * `<temp>` - External temperature, reported by the radiosonde.
+  * `<humidity>` - Relative Humidity, reported by the radiosonde. (RS41 and iMet-4 sondes)
+  * `<pressure>` - Atmospheric Pressure, reported by the radiosonde. (RS41-SGP and iMet-4 sondes)
+  * `<batt>` - Reported battery voltage. (RS41, DFM, iMet 
 
-The default (compatible with what [radiosondy.info](https://radiosondy.info) expects), is: `Clb=<vel_v> t=<temp> <freq> Type=<type> Radiosonde http://bit.ly/2Bj4Sfk`
+The default (compatible with what [radiosondy.info](https://radiosondy.info) expects), is: `Clb=<vel_v> t=<temp> h=<humidity> p=<pressure> <freq> Type=<type> Radiosonde`
+The auto_rx version number is automatically appended to the end of the comment field.
 
 If you wish to upload your station location, you can do so by setting `station_beacon_enabled` to True (you will also need to set your station lat/lon as mentioned above).
 
 ## Uploading to the Habitat Tracker
-Uploading positions to the [Habitat High-Altitude Balloon tracker](http://tracker.habhub.org) gives the benefit of getting live predictions of the balloon's flight path, and is highly recommended!
+Uploading positions to the [Habitat High-Altitude Balloon tracker](http://tracker.sondehub.org) gives the benefit of getting live predictions of the balloon's flight path, and is highly recommended!
 
 First, the following parameters should be set:
 * `[habitat] -> habitat_enabled` - Set this to `True`
-* `[habitat] -> payload_callsign` - The callsign your flight will appears as on Habitat. Leave this at '<id>' to have this automatically generated based on the sonde's serial number. Only change this to something custom if you have a very good reason.
 * `[habitat] -> uploader_callsign` - Your callsign, which will show up in the 'received via' section on the tracker.
 * `[habitat] -> upload_rate` - How often to upload positions to Habitat. Default is every 30 seconds, and shouldn't be set any faster than this, to avoid overloading the Habitat backend servers. Note that in times of peak load on Habitat, we rate limit radiosonde telemetry.
 
 If you want your receive station to show up on the map, set your station's latitude/longitude in the `[station]` block, and set `[habitat] -> upload_listener_position` to `True`.
-
-### Setting up a Payload Document in Habitat
-Habitat only accepts telemetry in a [specific comma-delimited format](https://ukhas.org.uk/communication:protocol). For a payload to appear on the Habitat tracker, it needs to have a 'payload document', which describes the fields included as part of this format. 
-
-#### Option 1 - Auto Generate Payload Document (Recommended)
-radiosonde_auto_rx can automatically generate a payload document based on the sonde's serial number. If you wish to use this feature, set the payload_callsign field to `<id>` (the default). 
-
-The payload will appear on the Habitat tracker with the sonde's serial number as the callsign, prefixed by 'RS_', to allow easy filtering out of radiosonde tracks, which tend to clutter up the map!
-
-#### Option 2 - Manual Generation of Payload Document
-If you don't want to use the auto-generated payload documents, you will need to create your own. **Only do this if you have a very good reason not to use the auto-generated callsign & payload document.**
-
-The payload document I've created for YPADSONDE can be used an template, using the following instructions:
-* Visit http://habitat.habhub.org/genpayload/ , and to the right of 'Payload Configuration Documents', click 'Start from Existing'
-* Type 'YPADSONDE' into the search box, and select the newest YPADSONDE entry (look for the date on the right), which starts editing a new payload document.
-* **Change the Payload Name and Description to reflect your sonde launch details.**
-* **Under Parser Configuration, click 'edit', and change the Callsign to match the payload_callsign value you set earlier.**
-* At the bottom of the page, click 'Save', and do the same on the next page shown.
-
-Once you start uploading, your payload should show up on the tracker! Join #highaltitude on Freenode if you have issues.
 
 ## E-Mail Notifications
 An e-mail notification can be sent when a new sonde is detected. A SMTP server must be configured and from/to addresses must be set. Refer to the [documentation](https://github.com/projecthorus/radiosonde_auto_rx/blob/master/auto_rx/station.cfg.example#L247) within the configuration file. Note that your email provider may only accept SSL or TLS connections on a specific port. 
