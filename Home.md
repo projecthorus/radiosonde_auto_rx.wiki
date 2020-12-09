@@ -63,12 +63,12 @@ Update your system, then install the required dependencies using:
 ```
 $ sudo apt-get update
 $ sudo apt-get upgrade
-$ sudo apt-get install python-numpy python-setuptools python-crcmod python-requests python-dateutil python-pip sox git build-essential libtool cmake usbutils libusb-1.0-0-dev rng-tools libsamplerate-dev
+$ sudo apt-get install python3 python3-numpy python3-setuptools python3-crcmod python3-requests python3-dateutil python3-pip python3-flask sox git build-essential libtool cmake usbutils libusb-1.0-0-dev rng-tools libsamplerate-dev
 ```
 
-We then need to grab a few packages using Pip:
+We then need to grab a few packages using Pip (ensuring we use the Python 3 version):
 ```
-$ sudo pip install flask flask-socketio
+$ sudo pip3 install flask-socketio
 ```
 A few errors may be shown while pip does it's thing. The packages we need should still be installed however.
 
@@ -156,19 +156,24 @@ Note that after major updates, you will usually need to re-copy the station.cfg.
 To check everything is operational, start up the automatic receiver script using:
 ```
 (from within radiosonde_auto_rx/auto_rx)
-$ python auto_rx.py
+$ python3 auto_rx.py
 ```
 Depending on how you have configured the software, you should see output similar to the following:
 ```
-2018-06-01 21:54:18,753 INFO:Reading configuration file...
-2018-06-01 21:54:20,611 INFO:Config - Tested SDR #0 OK
-2018-06-01 21:54:20,612 INFO:Telemetry Logger - Started Telemetry Logger Thread.
-2018-06-01 21:54:20,621 INFO:APRS-IS - APRS Uploader Started.
-2018-06-01 21:54:20,622 INFO:OziMux - Started OziMux / Payload Summary Exporter
-2018-06-01 21:54:20,622 INFO:SDR #0 has been allocated to Scanner.
-2018-06-01 21:54:22,480 INFO:Scanner #0 - Starting Scanner Thread
-2018-06-01 21:54:22,486 INFO:Scanner #0 - Running frequency scan.
-2018-06-01 21:54:24,883 INFO:Habitat - Listener information uploaded.
+2020-12-09 09:02:57,021 INFO:Reading configuration file...
+2020-12-09 09:03:00,347 INFO:Config - Tested SDR #0 OK
+2020-12-09 09:03:00,353 INFO:Started Flask server on http://0.0.0.0:5000
+ * Serving Flask app "autorx.web" (lazy loading)
+2020-12-09 09:03:00,356 INFO:Telemetry Logger - Started Telemetry Logger Thread.
+ * Environment: production
+   WARNING: Do not use the development server in a production environment.
+   Use a production WSGI server instead.
+2020-12-09 09:03:00,358 INFO:OziMux - Started OziMux / Payload Summary Exporter
+ * Debug mode: off
+2020-12-09 09:03:00,830 INFO:Version - Local Version: 1.3.2  Current Master Version: 1.3.2
+2020-12-09 09:03:00,831 INFO:Task Manager - SDR #0 has been allocated to Scanner.
+2020-12-09 09:03:04,102 INFO:Scanner #0 - Starting Scanner Thread
+2020-12-09 09:03:04,112 INFO:Scanner #0 - Running frequency scan.
 ```
 This indicates that the software is successfully scanning for radiosondes. The rest of the functionality can only easily be tested with a signal from a radiosonde. These are launched at around 11:15Z and 23:15Z at most major airports around the world. 
 
@@ -215,7 +220,7 @@ Description=auto_rx
 After=syslog.target
 
 [Service]
-ExecStart=/usr/bin/python /home/pi/radiosonde_auto_rx/auto_rx/auto_rx.py -t 0
+ExecStart=/usr/bin/python3 /home/pi/radiosonde_auto_rx/auto_rx/auto_rx.py -t 0
 Restart=always
 RestartSec=120
 WorkingDirectory=/home/pi/radiosonde_auto_rx/auto_rx/
