@@ -141,3 +141,24 @@ The rotator can be commanded to turn to a 'home' azimuth/elevation when scanning
 * `[rotator] -> rotator_home_azimuth / rotator_home_elevation` - Set to the 'home' azimuth, i.e. the direction of your local radiosonde launch site.
 
 The rotator position is updated every 30 seconds by default. This can be changed with the `[upload] -> upload_rate` setting.
+
+### Starting rotctld on boot
+There are a few ways rotctld can be started on boot, but a simple way is just making use of /etc/rc.local.
+
+Make a script named `start_rotator.sh` in your home directory containing:
+```
+#!/usr/bin/env bash
+
+rotctld -m <model> -r /dev/ttyUSB0 -s 9600
+```
+(replacing the model, serial port, and baud rate above as appropriate)
+
+Make the script executable by running: `chmod +x start_rotator.sh`.
+If not already available, install the `screen` utility with: `sudo apt-get install screen`
+
+Now, edit /etc/rc.local as root (e.g. `sudo nano /etc/rc.local`) and add the following line at the bottom:
+```
+su - pi -c "screen -dm -S rotator /home/pi/start_rotator.sh"
+```
+
+If you are not running as the `pi` user, you will need to change `pi` in the line above. After a reboot this should start up. To access the [screen session](https://linuxize.com/post/how-to-use-linux-screen/), run `screen -r rotator` from a terminal. To detach from the screen session, hold down `Ctrl-a`, release, then press `d`.
