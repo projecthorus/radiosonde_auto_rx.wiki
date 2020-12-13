@@ -13,7 +13,7 @@ $$RS_S1130529,7106,00:50:00,-34.84254,138.58820,7273,13.0,-15.4,95.0,RS41-SG S11
 ```
 
 ### Callsign/ID (`<callsign>`)
-All radiosonde telemetry callsigns **must** be prefixed with `RS_` - this triggers an override in the Habitat parser, switching to a fixed parser for radiosonde telemetry and reducing load on the database.
+All radiosonde telemetry callsigns **must** be prefixed with `RS_` - this triggers an override in the Habitat parser, switching to a fixed parser (document ID: `8c36ab528b16cb3adf00b7e07a228854`) for radiosonde telemetry and reducing load on the database.
 
 Examples of valid callsigns:
 * RS41: `RS_S1130529`
