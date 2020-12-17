@@ -35,6 +35,13 @@ https://groups.google.com/forum/#!forum/radiosonde_auto_rx
 * Linux.conf.au 2019 - https://www.youtube.com/watch?v=YBy-bXEWZeM
 * UKHAS Conference 2019 - [Presented via Skype](https://youtu.be/azDJmMywBgw?t=643) which had some audio issues at the start. Slides [here](https://rfhead.net/sondes/auto_rx_presentation_UKHAS2019.pdf).
 
+## Contacts
+* [Mark Jessop](https://github.com/darksidelemm) - vk5qi@rfhead.net
+* [Michaela Wheeler](https://github.com/TheSkorm) - radiosonde@michaela.lgbt
+
+You can often find us in the #highaltitude IRC Channel on
+[Freenode](https://webchat.freenode.net/).
+
 ## Latest Updates
 Refer to the [Releases](https://github.com/projecthorus/radiosonde_auto_rx/releases) for information on the latest updates.
 
