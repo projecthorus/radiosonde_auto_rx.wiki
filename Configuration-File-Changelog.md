@@ -8,6 +8,21 @@ This page attempts to keep a log of additions / changes to the [station.cfg](htt
 # Please read the notes above before setting this to True.
 aprs_use_custom_object_id = False
 ```
+* Added fields for `aprs_custom_comment` and changed the default setting:
+```
+# The APRS-IS beacon comment. The following fields can be included:
+# <freq> - Sonde Frequency, e.g. 401.520 MHz
+# <type> - Sonde Type (e.g. RS41-SG, DFM09, etc....)
+# <id> - Sonde Serial Number (i.e. M1234567)
+# <vel_v> - Sonde Vertical Velocity (i.e. -5.1m/s)
+# <temp> - Sonde reported temperature. If no temp data available, this will report -273 degC. 
+# <humidity> - Sonde reported humidity.
+# <pressure> - Sonde reported pressure
+# <batt> - Battery Voltage (e.g. 3.1V)
+# The default comment (below) is compatible with radiosondy.info's parsers, and should only be modified
+# if absolutely necessary.
+aprs_custom_comment = Clb=<vel_v> t=<temp> h=<humidity> p=<pressure> <freq> Type=<type> Radiosonde
+```
 
 * Added into [email]
 ```
@@ -15,6 +30,12 @@ aprs_use_custom_object_id = False
 # WARNING: If an error is persistent and you are running as a systemd service, this could result
 # in many e-mails being sent!
 email_error_notifications = False
+```
+
+* Added into [web]
+```
+# KML refresh rate
+kml_refresh_rate = 10
 ```
 
 ## Version 1.3.2
