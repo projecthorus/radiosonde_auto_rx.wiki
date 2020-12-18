@@ -29,7 +29,7 @@ Once all the updates have been performed, restart the auto_rx service using:
 $ sudo systemctl restart auto_rx
 ```
 
-## Updating a Station from Python 2 to Python 3
+## Upgrading a station from Python 2 to Python 3
 If your station has been operating using Python 2 for years, and has now broken with recent updates (e.g. `ImportError: cannot import name JSONDecodeError`), then it's time to update your station to run using Python 3.
 
 You can either start from scratch with a fresh Raspbian install (and if you are running an old version of Raspbian e.g. stretch, this might be a good idea...), or you should be able to get the required Python 3 dependencies by running:
