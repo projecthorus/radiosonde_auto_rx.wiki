@@ -26,10 +26,24 @@ aprs_custom_comment = Clb=<vel_v> t=<temp> h=<humidity> p=<pressure> <freq> Type
 
 * Added into [email]
 ```
+# Send an e-mail for each new radiosonde observed.
+launch_notifications = True
+
+# Send e-mails when a radiosonde is detected descending near your station location
+landing_notifications = True
+
+# Range threshold for Landing notifications (km)
+landing_range_threshold = 30
+
+# Altitude threshold for Landing Notifications (metres)
+# Notifications will only occur for sondes which have been observed descending (>2m/s descent rate) below this altitude
+# for at least 10 observations
+landing_altitude_threshold = 1000
+
 # Enable sending critical error notifications via email.
 # WARNING: If an error is persistent and you are running as a systemd service, this could result
 # in many e-mails being sent!
-email_error_notifications = False
+error_notifications = False
 ```
 
 * Added into [web]
