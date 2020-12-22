@@ -1,12 +1,19 @@
 This page attempts to keep a log of additions / changes to the [station.cfg](https://github.com/projecthorus/radiosonde_auto_rx/blob/master/auto_rx/station.cfg.example) file, so that users can add/modify the relevant settings instead of having to re-do their configuration from scratch.
 
 ## Version 1.3.3
-* Added the following field in [aprs]
+* Added the following new fields in [aprs]
 ```
 # Confirmation of the above setting (custom aprs_object_id)
 # Set to True to confirm use of the custom object ID set above.
 # Please read the notes above before setting this to True.
 aprs_use_custom_object_id = False
+
+# APRS-IS Port Number to upload to.
+# When using radiosondy.info:
+#   Port 14590 - Packets stay within radiosondy.info. Non-licensed operators can use this.
+#   Port 14580 - Packets are forwarded out to the wider APRS-IS network. Only licensed amateur radio operators should use this!!
+# For all other APRS-IS servers (licensed amatuer radio operators only!), use port 14580.
+aprs_port = 14590
 ```
 * Added fields for `aprs_custom_comment` and changed the default setting:
 ```
