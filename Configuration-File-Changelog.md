@@ -12,7 +12,7 @@ aprs_use_custom_object_id = False
 # When using radiosondy.info:
 #   Port 14590 - Packets stay within radiosondy.info. Non-licensed operators can use this.
 #   Port 14580 - Packets are forwarded out to the wider APRS-IS network. Only licensed amateur radio operators should use this!!
-# For all other APRS-IS servers (licensed amatuer radio operators only!), use port 14580.
+# For all other APRS-IS servers (licensed amateur radio operators only!), use port 14580.
 aprs_port = 14590
 ```
 * Added fields for `aprs_custom_comment` and changed the default setting:
