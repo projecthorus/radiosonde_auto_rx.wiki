@@ -1,6 +1,6 @@
 This page attempts to keep a log of additions / changes to the [station.cfg](https://github.com/projecthorus/radiosonde_auto_rx/blob/master/auto_rx/station.cfg.example) file, so that users can add/modify the relevant settings instead of having to re-do their configuration from scratch.
 
-## Version 1.3.3
+## Version 1.4.0
 * Added the following new fields in [aprs]
 ```
 # Confirmation of the above setting (custom aprs_object_id)
