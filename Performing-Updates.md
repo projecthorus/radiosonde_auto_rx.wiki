@@ -36,6 +36,7 @@ You can either start from scratch with a fresh Raspbian install (and if you are 
 ```
 $ sudo apt-get install python3 python3-numpy python3-setuptools python3-crcmod python3-requests python3-dateutil python3-pip python3-flask
 $ cd ~/radiosonde_auto_rx/auto_rx/
+$ git pull
 $ sudo pip3 install -r requirements.txt
 ```
 
