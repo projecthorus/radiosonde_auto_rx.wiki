@@ -1,6 +1,6 @@
-radiosonde_auto_rx uploads radiosonde telemetry to the [Habitat balloon tracking database](http://habitat.habhub.org/) in a very specific format, allowing it to be parsed and displayed on the HabHub (if filtering is disabled) and [SondeHub](https://tracker.sondehub.org/) tracker maps. This page provides information on the formats used, and some notes on how various parameters are dealt with.
+radiosonde_auto_rx uploads radiosonde telemetry to the [Habitat balloon tracking database](http://habitat.habhub.org/) in a very specific format, allowing it to be parsed and displayed on the HabHub tracker (if filtering is disabled) and [SondeHub](https://tracker.sondehub.org/) tracker maps. This page provides information on the formats used, and some notes on how various parameters are dealt with.
 
-If developers of other radiosonde decoding software wish to contribute telemetry to the Habitat database, please follow the following conventions.
+If developers of other radiosonde decoding software wish to contribute telemetry to the Habitat database, please follow the following conventions to ensure consistency of data.
 
 ## Uploaded Sentence Format
 ```
