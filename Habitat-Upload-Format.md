@@ -39,10 +39,10 @@ Altitude is reported in metres (in whatever datum is provided by the sonde), as 
 Speed-over-ground, as reported by the sonde, in m/s to one decimal place.
 
 ### Temperature (`<temp>`)
-Temperature, in degrees celsius, to one decimal place.
+Temperature, in degrees celsius, to one decimal place. If no temperature data is available, a value of -273.0 should be used.
 
 ### Humidity (`<humidity>`)
-Relative Humidity (%), to one decimal place.
+Relative Humidity (%), to one decimal place. If no Humidity data is available, a value of -1.0 should be used.
 
 ### Comment Field
 The comment field is currently used to add in extra information that doesn't fit in the rest of the sentence. This currently includes:
