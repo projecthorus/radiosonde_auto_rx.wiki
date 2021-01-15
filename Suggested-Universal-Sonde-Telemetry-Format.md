@@ -9,6 +9,7 @@ Field | Type | Description | Allowed Values |  Notes
 ------|------|-------------|----------------|--------
 `software_name` | string | Name of the decoding software | | e.g. 'radiosonde_auto_rx', 'dxlAPRS', 'RS41Tracker'
 `software_version` | string | Version of the decoding software | | e.g. '1.4.0', '20210115'
+`uploader_callsign` | string | Callsign of the uploader | | Arbitrary string. Uploader position information and other metadata will be handled separately, but will need to match this callsign to enable calculation of listener statistics.
 `manufacturer` | string | Radiosonde Manufacturer | 'Vaisala', 'Graw', 'Meteomodem', 'Intermet', 'Lockheed Martin' |
 `type` | string | Top-Level Radiosonde Model | 'RS41', 'DFM', 'M10', 'M20', 'iMet', 'LMS6-400', 'LMS6-1680' (Others?) | The high-level radiosonde model, as can be determined just from the transmit modulation and packet format. e.g RS41, RS92, M10, M20, DFM, iMet, LMS6-400, LMS6-1680
 `serial`  | string | Radiosonde Serial Number. Where possible this should be in the format provided on the radiosonde itself. | | iMet sondes do not provide a serial number, and so auto_rx [generates a serial number](https://github.com/projecthorus/radiosonde_auto_rx/wiki/Model-Specific-Notes#intermet-imet-1--imet-4) based on launch time and transmit frequency. DFM sondes do not regularly transmit their serial number, and so data from these sondes should not be uploaded before the serial number is known.
