@@ -35,3 +35,8 @@ Field | Type | Description | Notes
 `sats` | int | Number of SVs used in position solution 
 `batt` | float | Battery Voltage (volts)
 `burst_timer` | int | RS41 burst-timer value, in seconds
+
+### Additional Optional Metadata Fields
+Field | Type | Description | Notes
+------|------|-------------|------
+`snr` | float | Signal-to-Noise ratio of the received signal, in dB
