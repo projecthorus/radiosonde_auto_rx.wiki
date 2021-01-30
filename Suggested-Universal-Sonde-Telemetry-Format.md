@@ -43,3 +43,5 @@ Field | Type | Description | Notes
 Field | Type | Description | Notes
 ------|------|-------------|------
 `snr` | float | Signal-to-Noise ratio of the received signal, in dB
+`uploader_position` | list | Station position, as a list [lat, lon, alt]
+`uploader_antenna` | string | Station antenna information, free-text string.
