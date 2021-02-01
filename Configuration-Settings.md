@@ -82,7 +82,7 @@ An e-mail notification can be sent when a new sonde is detected. A SMTP server m
 Once you have configured these settings, you can test that notification is working correctly by running:
 ```
 $ cd ~/radiosonde_auto_rx/auto_rx/
-$ python -m autorx.email_notification
+$ python3 -m autorx.email_notification
 ```
 
 ## Sending Payload data to ChaseMapper / OziPlotter
