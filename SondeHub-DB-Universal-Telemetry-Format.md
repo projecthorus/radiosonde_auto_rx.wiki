@@ -1,6 +1,6 @@
-Proposed format for a common repository of radiosonde telemetry.
+This page describes the telemetry format that is uploaded to the SondeHub ElasticSearch Database. API information for submitting and extracting telemetry to this database is available here: https://github.com/projecthorus/sondehub-infra/wiki/API-(Beta) 
 
-Each telemetry datapoint would be uploaded as a JSON object, with the following fields:
+Each telemetry datapoint is uploaded as a JSON object, with the fields described in the tables below. Multiple telemetry can be uploaded in one request, as described [here](https://github.com/projecthorus/sondehub-infra/wiki/API-(Beta)#-put--sondestelemetry).
 
 ### Mandatory Fields
 These fields represent the bare minimum amount of data that must be included in an upload.
