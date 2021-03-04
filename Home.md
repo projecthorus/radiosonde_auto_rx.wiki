@@ -79,6 +79,8 @@ This section is intended to assist with setup under a fresh Raspbian installatio
 
 For a good guide on setting up a 'headless' (no display) Raspberry Pi 2/3/4, [look here](https://hobbytronics.com.pk/raspberry-pi-stretch-headless-setup/).
 
+Alternatively, to run auto_rx as a Docker container, see [this guide](https://github.com/projecthorus/radiosonde_auto_rx/wiki/Docker).
+
 ### 3.1. Software Dependencies
 Update your system, then install the required dependencies using:
 ```
