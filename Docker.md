@@ -26,10 +26,14 @@ After updating the container image, to use the new image, any existing `radioson
 ### Running the container
 
 ```sh
-docker run -d --name radiosonde_auto_rx --restart="always" --device=/dev/bus/usb -v ~/radiosonde_auto_rx/station.cfg:/opt/auto_rx/station.cfg:ro -v ~/radiosonde_auto_rx/log:/opt/auto_rx/log -p 5000:5000 radiosonde_auto_rx
+docker run -d --name radiosonde_auto_rx --restart="always" --device=/dev/bus/usb -v ~/radiosonde_auto_rx/station.cfg:/opt/auto_rx/station.cfg:ro -v ~/radiosonde_auto_rx/log/:/opt/auto_rx/log/ -p 5000:5000 radiosonde_auto_rx
 ```
 
-Substitute `~/radiosonde_auto_rx/station.cfg` and `~/radiosonde_auto_rx/log` in the above command with the relevant local paths, ensuring that `station.cfg` has been created as per [Configuration-Settings](Configuration-Settings)
+Substitute `~/radiosonde_auto_rx/station.cfg` and `~/radiosonde_auto_rx/log/` in the above command with the relevant local paths on your Docker host.
+
+`station.cfg` should be configured as per [Configuration-Settings](Configuration-Settings). An example `station.cfg` can be found [here](https://raw.githubusercontent.com/projecthorus/radiosonde_auto_rx/master/auto_rx/station.cfg.example).
+
+Also ensure that an empty directly named `log` is available if you wish to retain log files.
 
 `--restart="always"` will result in the container automatically restarting after a failure or host system reboot.
 
