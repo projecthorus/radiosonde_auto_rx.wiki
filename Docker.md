@@ -33,7 +33,7 @@ Substitute `~/radiosonde_auto_rx/station.cfg` and `~/radiosonde_auto_rx/log/` in
 
 `station.cfg` should be configured as per [Configuration-Settings](Configuration-Settings). An example `station.cfg` can be found [here](https://raw.githubusercontent.com/projecthorus/radiosonde_auto_rx/master/auto_rx/station.cfg.example).
 
-Also ensure that an empty directly named `log` is available if you wish to retain log files.
+Also ensure that an empty directory named `log` is available if you wish to retain log files.
 
 `--restart="always"` will result in the container automatically restarting after a failure or host system reboot.
 
