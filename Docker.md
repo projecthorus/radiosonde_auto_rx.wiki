@@ -13,7 +13,7 @@ echo 'blacklist dvb_usb_rtl28xxu' | sudo tee /etc/modprobe.d/blacklist-dvb_usb_r
 sudo rmmod dvb_usb_rtl28xxu
 ```
 
-If the `rmmod` command errors, a reboot may will alternatively unload the driver.
+If the `rmmod` command errors, a reboot may be required to unload the driver.
 
 ### Running the container
 
