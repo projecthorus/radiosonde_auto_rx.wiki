@@ -1,5 +1,3 @@
-Note: `radiosonde_auto_rx` is not available as pre-built images at this time, and must instead be built locally. Prebuilt images will be available soon through GitHub Container Registry.
-
 ## Installation
 
 ### Prerequisites
@@ -13,20 +11,10 @@ sudo rmmod dvb_usb_rtl28xxu
 
 If the `rmmod` command errors, a reboot may will alternatively unload the driver.
 
-### Building and updating the container image
-
-```sh
-docker pull python:3.7-buster
-docker pull python:3.7-slim-buster
-docker build --rm --no-cache -t radiosonde_auto_rx https://github.com/projecthorus/radiosonde_auto_rx.git#testing
-```
-
-After updating the container image, to use the new image, any existing `radiosonde_auto_rx` containers need to be stopped and removed, and a new container run.
-
 ### Running the container
 
 ```sh
-docker run -d --name radiosonde_auto_rx --restart="always" --device=/dev/bus/usb -v ~/radiosonde_auto_rx/station.cfg:/opt/auto_rx/station.cfg:ro -v ~/radiosonde_auto_rx/log/:/opt/auto_rx/log/ -p 5000:5000 radiosonde_auto_rx
+docker run -d --name radiosonde_auto_rx --restart="always" --device=/dev/bus/usb -v ~/radiosonde_auto_rx/station.cfg:/opt/auto_rx/station.cfg:ro -v ~/radiosonde_auto_rx/log/:/opt/auto_rx/log/ -p 5000:5000 ghcr.io/projecthorus/radiosonde_auto_rx:testing
 ```
 
 Substitute `~/radiosonde_auto_rx/station.cfg` and `~/radiosonde_auto_rx/log/` in the above command with the relevant local paths on your Docker host.
@@ -46,10 +34,10 @@ If you wish to use Docker Compose instead of the `docker` CLI, the following bas
 ```yaml
 services:
   radiosonde_auto_rx:
-    build: https://github.com/projecthorus/radiosonde_auto_rx.git#testing
     container_name: radiosonde_auto_rx
     devices:
       - /dev/bus/usb
+    image: ghcr.io/projecthorus/radiosonde_auto_rx:testing
     ports:
       - 5000:5000
     restart: always
@@ -61,7 +49,17 @@ volumes:
   radiosonde_auto_rx_logs:
 ```
 
+`station.cfg` should be configured as per [Configuration-Settings](Configuration-Settings). An example `station.cfg` can be found [here](https://raw.githubusercontent.com/projecthorus/radiosonde_auto_rx/master/auto_rx/station.cfg.example). The above path (`./station.cfg`) should be updated to reflect the location of `station.cfg` on your Docker host.
+
 ## Other useful commands
+
+### Pulling the latest version of the container
+
+```sh
+docker pull ghcr.io/projecthorus/radiosonde_auto_rx:testing
+```
+
+You must then emove and recreate the container to use the newly pulled version.
 
 ### Restarting the container
 
