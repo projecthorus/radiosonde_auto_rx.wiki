@@ -1,5 +1,29 @@
 This page attempts to keep a log of additions / changes to the [station.cfg](https://github.com/projecthorus/radiosonde_auto_rx/blob/master/auto_rx/station.cfg.example) file, so that users can add/modify the relevant settings instead of having to re-do their configuration from scratch.
 
+## Version 1.5.0
+* Added a new [sondehub] section, for the SondeHub v2 Uploader
+```
+[sondehub]
+
+# Enable uploading to Sondehub v2 - please leave this enabled!
+sondehub_enabled = True
+
+# How often to push data to the SondeHub Database. (seconds)
+# All received positions are cached and uploaded every X seconds. 
+# Uploads are gzip compressed, so don't require much data transfer.
+sondehub_upload_rate = 15
+```
+* In [web] section, added `kml_refresh_rate` setting, which adjusts how often the live-KML data (http://localhost:5000/rs.kml) is updated.
+* Added new entries in the Demodulator / Decoder Tweaks area for iMet-54 and MRZ sondes:
+```
+imet54_experimental = True
+
+# MRZ sondes have not yet been tested with the fsk_demod flowgraph in the wild.
+# If someone can confirm that this works, I'll set it to True by default!
+mrz_experimental = False
+```
+
+
 ## Version 1.4.0
 * Added the following new fields in [aprs]
 ```
