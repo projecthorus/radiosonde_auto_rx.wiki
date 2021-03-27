@@ -18,7 +18,7 @@ If the `rmmod` command errors, a reboot may be required to unload the driver.
 ### Running the container
 
 ```sh
-docker run -d --name radiosonde_auto_rx --restart="always" --device=/dev/bus/usb -v ~/radiosonde_auto_rx/station.cfg:/opt/auto_rx/station.cfg:ro -v ~/radiosonde_auto_rx/log/:/opt/auto_rx/log/ -p 5000:5000 ghcr.io/projecthorus/radiosonde_auto_rx:testing
+docker run -d --name radiosonde_auto_rx --restart="always" --device=/dev/bus/usb -v ~/radiosonde_auto_rx/station.cfg:/opt/auto_rx/station.cfg:ro -v ~/radiosonde_auto_rx/log/:/opt/auto_rx/log/ -p 5000:5000 ghcr.io/projecthorus/radiosonde_auto_rx:latest
 ```
 
 Substitute `~/radiosonde_auto_rx/station.cfg` and `~/radiosonde_auto_rx/log/` in the above command with the relevant local paths on your Docker host.
@@ -41,7 +41,7 @@ services:
     container_name: radiosonde_auto_rx
     devices:
       - /dev/bus/usb
-    image: ghcr.io/projecthorus/radiosonde_auto_rx:testing
+    image: ghcr.io/projecthorus/radiosonde_auto_rx:latest
     ports:
       - 5000:5000
     restart: always
@@ -60,7 +60,7 @@ volumes:
 ### Pulling the latest version of the container
 
 ```sh
-docker pull ghcr.io/projecthorus/radiosonde_auto_rx:testing
+docker pull ghcr.io/projecthorus/radiosonde_auto_rx:latest
 ```
 
 You must then emove and recreate the container to use the newly pulled version.
