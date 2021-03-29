@@ -10,6 +10,15 @@ This page attempts to keep a log of additions / changes to the [station.cfg](htt
 # https://groups.google.com/forum/#!forum/radiosonde_auto_rx
 sondehub_contact_email = none@none.com
 ```
+* Added a new entry to the [filtering] section:
+```
+# Reported Time Threshold
+# Discard positions if the sonde's reported time is more than X hours from the system time.
+# This helps catch glitches around 00Z UTC from iMet & LMS6 sondes, and bad CRC checks from
+# DFM sondes.
+sonde_time_threshold = 3
+```
+
 
 ## Version 1.5.0
 * Added a new [sondehub] section, for the SondeHub v2 Uploader
