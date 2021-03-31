@@ -60,7 +60,7 @@ More recent (>=1.5.1) versions of auto_rx now require Python 3.6 at a minimum. U
 The absolute safest way to update to Raspbian Buster is to re-flash your RPi's uSD card. Yep, this means installing from scratch! Consult the [main wiki page](https://github.com/projecthorus/radiosonde_auto_rx/wiki) for instructions.
 
 ### For the brave - dist-upgrade
-It is sometimes possible to make use of the distribution upgrade mechanism that Debian (upon which Raspbian is based) offers. However, it may not always work, and may leave your system in a very broken state. Trying this on a remote station is extremely dangerous!
+It is sometimes possible to make use of the distribution upgrade mechanism that Debian (upon which Raspbian is based) offers. However, it may not always work, and may leave your system in a very broken state. **Trying this on a remote station is extremely dangerous! (I broke mine doing it...)**
 
 To upgrade, first modify the files /etc/apt/sources.list and /etc/apt/sources.list.d/raspi.list. In both files, change every occurrence of the word stretch to buster. (Both files will require sudo to edit, e.g. `sudo nano /etc/apt/sources.list`)
 
