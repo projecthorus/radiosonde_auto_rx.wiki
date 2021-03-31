@@ -69,6 +69,6 @@ Then open a terminal window and execute:
 sudo apt update
 sudo apt -y dist-upgrade
 ```
-Answer 'yes' to any prompts. There may also be a point at which the install pauses while a page of information is shown on the screen – hold the space key to scroll through all of this and then press q to continue.
+Answer 'yes' to any prompts. There may also be a point at which the install pauses while a page of information is shown on the screen – hold the space key to scroll through all of this and then press q to continue. There will also possibly be other question prompts displayed. In pretty much all cases the default selection should be OK, and you should be able to just press 'Enter' to continue.
 
 Once all this is done, you should *hopefully* be able to reboot your system (`sudo reboot`) and it will come back in a functional state... if not, uSD re-flash time!
