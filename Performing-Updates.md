@@ -32,7 +32,7 @@ $ sudo systemctl restart auto_rx
 ## Upgrading a station from Python 2 to Python 3
 If your station has been operating using Python 2 for years, and has now broken with recent updates (e.g. `ImportError: cannot import name JSONDecodeError`), then it's time to update your station to run using Python 3.
 
-You can either start from scratch with a fresh Raspbian install (and if you are running an old version of Raspbian e.g. stretch, this might be a good idea...), or you should be able to get the required Python 3 dependencies by running:
+You can either start from scratch with a fresh Raspbian install (and if you are running an old version of Raspbian e.g. stretch, this is a very good idea...), or you should be able to get the required Python 3 dependencies by running:
 ```
 $ sudo apt-get install python3 python3-numpy python3-setuptools python3-crcmod python3-requests python3-dateutil python3-pip python3-flask
 $ cd ~/radiosonde_auto_rx/auto_rx/
@@ -52,3 +52,23 @@ $ sudo systemctl daemon-reload
 ```
 
 Now you should be good to restart auto_rx!
+
+## Upgrading from Raspbian Buster (from Stretch)
+More recent (>=1.5.1) versions of auto_rx now require Python 3.6 at a minimum. Unfortunately, Raspbian Stretch (the raspbian version that was around when auto_rx first came out) only comes with Python 3.5, and so is incompatible. Time to upgrade!
+
+### Re-flash!
+The absolute safest way to update to Raspbian Buster is to re-flash your RPi's uSD card. Yep, this means installing from scratch! Consult the [main wiki page](https://github.com/projecthorus/radiosonde_auto_rx/wiki) for instructions.
+
+### For the brave - dist-upgrade
+It is sometimes possible to make use of the distribution upgrade mechanism that Debian (upon which Raspbian is based) offers. However, it may not always work, and may leave your system in a very broken state. Trying this on a remote station is extremely dangerous!
+
+To upgrade, first modify the files /etc/apt/sources.list and /etc/apt/sources.list.d/raspi.list. In both files, change every occurrence of the word stretch to buster. (Both files will require sudo to edit, e.g. `sudo nano /etc/apt/sources.list`)
+
+Then open a terminal window and execute:
+```
+sudo apt update
+sudo apt -y dist-upgrade
+```
+Answer 'yes' to any prompts. There may also be a point at which the install pauses while a page of information is shown on the screen – hold the space key to scroll through all of this and then press q to continue.
+
+Once all this is done, you should *hopefully* be able to reboot your system (`sudo reboot`) and it will come back in a functional state... if not, uSD re-flash time!
