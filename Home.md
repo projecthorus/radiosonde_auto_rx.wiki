@@ -75,14 +75,17 @@ By running auto_rx continuously, not just at known radiosonde launch times, you 
 * An antenna suitable for receiving on 400-406 MHz (a basic [1/4 wave monopole](https://m0ukd.com/calculators/quarter-wave-ground-plane-antenna-calculator/) is usually good enough). If you have an 70cm amateur-band antenna, that will probably work fine too.
 * For optimal receive performance, a preamplifier and a band-pass filter, like [this one](https://store.uputronics.com/index.php?route=product/product&path=59&product_id=54). You can still achieve pretty good results without one.
 
-## 3. Setup & Configuration
-This section is intended to assist with setup under a fresh Raspbian installation. The instructions should be usable on other Debian-based systems. 
+## 3. Setup & Configuration - Docker
+Probably the easiest way to get auto_rx going is using Docker - A guide on setting up using Docker is available here: https://github.com/projecthorus/radiosonde_auto_rx/wiki/Docker
+
+If you want to run auto_rx 'natively', then continue on with the guide below.
+
+## 4. Setup & Configuration - 'Native'
+This section is intended to assist with setup under a fresh Raspbian installation (Raspbian Buster or newer). The instructions should be usable on other Debian-based systems, noting that we require at least Python 3.6.
 
 For a good guide on setting up a 'headless' (no display) Raspberry Pi 2/3/4, [look here](https://hobbytronics.com.pk/raspberry-pi-stretch-headless-setup/).
 
-Alternatively, to run auto_rx as a Docker container, see [this guide](https://github.com/projecthorus/radiosonde_auto_rx/wiki/Docker).
-
-### 3.1. Software Dependencies
+### 4.1. Software Dependencies
 Update your system, then install the required dependencies using:
 ```
 $ sudo apt-get update
@@ -90,13 +93,7 @@ $ sudo apt-get upgrade
 $ sudo apt-get install python3 python3-numpy python3-setuptools python3-crcmod python3-requests python3-dateutil python3-pip python3-flask sox git build-essential libtool cmake usbutils libusb-1.0-0-dev rng-tools libsamplerate-dev
 ```
 
-We then need to grab a few packages using Pip:
-```
-$ sudo pip3 install flask-socketio==4.3.2 simplekml
-```
-A few errors may be shown while pip does it's thing. The packages we need should still be installed however.
-
-### 3.2. RTL-SDR Utilities
+### 4.2. RTL-SDR Utilities
 As we may we wish to use the bias-tee option in the newer v3 RTLSDRs, we need a fairly recent version of the rtl-sdr software. Recent ubuntu distributions provide this support in the rtl-sdr package (package version 0.5.3-12 or newer), and as of 2020, Raspbian supports it too! 
 
 This means that you can probably just install the rtl-sdr utilities by running:
@@ -110,7 +107,7 @@ $ sudo wget -O /etc/udev/rules.d/20-rtlsdr.rules https://raw.githubusercontent.c
 ```
 Then, reboot the RPi.
 
-### 3.2.1 Installing rtl-sdr from source (if required)
+### 4.2.1 Installing rtl-sdr from source (if required)
 If your package manager's version of rtl-sdr *does not* provide bias-tee support (no -T option), then you will need to compile from source:
 ```
 $ git clone https://github.com/osmocom/rtl-sdr.git
@@ -123,7 +120,7 @@ $ sudo ldconfig
 ```
 **IMPORTANT NOTE: Make sure to remove any installations of rtl-sdr already on your system before compiling/installing from source.** (i.e. `sudo apt-get remove rtl-sdr librtlsdr0 librtlsdr-dev`
 
-### 3.2.2 RTL-DVB Kernel Module Blacklisting
+### 4.2.2 RTL-DVB Kernel Module Blacklisting
 Because the kernel rtl_dvb driver (yes, these SDRs *can* be used to watch TV after all) will inhibit our intended use, we need to blacklist a few kernel modules.
 
 If you installed rtl-sdr from source as above, then a blacklist file should have already been installed, otherwise create a new module blacklist file using:
@@ -141,7 +138,7 @@ blacklist dvb_core
 ```
 Save the file (Ctrl+x, y), and reboot the Raspberry Pi.
 
-### 3.2.3 - Check your RTLSDRs are working!
+### 4.2.3 - Check your RTLSDRs are working!
 
 At this point it is worth checking that you can communicate with your RTLSDR, which can be achieved by running:
 ```
@@ -163,7 +160,7 @@ Reading samples in async mode...
 ```
 Hit Ctrl+C to kill rtl_test. If you see lots of warnings such as `lost at least <X> bytes`, this indicates USB bandwidth issues, or some other issue with the RTLSDR. One or two lines are usually OK...
 
-### 3.3. Cloning & Configuring the Radiosonde Auto RX Repository
+### 4.3. Cloning & Configuring the Radiosonde Auto RX Repository
 From your home directory, run:
 ```
 $ git clone https://github.com/projecthorus/radiosonde_auto_rx.git
@@ -176,7 +173,15 @@ Edit station.cfg (i.e. `nano station.cfg`) and modify the settings as required. 
 
 Note that after major updates, you will usually need to re-copy the station.cfg.example file, as new options will have been added.
 
-### 3.4. Initial Testing
+### 4.4. Python Dependencies
+We now need to grab a few additional packages using Pip.
+(This needs to be run from within the auto_rx directory we just cd'd into before)
+```
+$ sudo pip3 install -r requirements.txt
+```
+A few errors may be shown while pip does it's thing. The packages we need should still be installed however.
+
+### 4.4. Initial Testing
 To check everything is operational, start up the automatic receiver script using:
 ```
 (from within radiosonde_auto_rx/auto_rx)
@@ -223,9 +228,9 @@ To shut-down the automatic reception script hit Ctrl-C, and the threads will eve
 
 When a Radiosonde is successfully detected, a log-file will be created in the auto_rx/log/ directory, containing the telemetry for that flight.
 
-### 3.5. Automatic / Continuous Operation
+### 4.5. Automatic / Continuous Operation
 
-#### 3.5.1. Option #1 - Operation as a systemd Service (RECOMMENDED) 
+#### 4.5.1. Option #1 - Operation as a systemd Service (RECOMMENDED) 
 auto_rx can be operated in a 'continuous' mode, running as a systemd service.
 
 To set this up, the auto_rx.service file (located in radiosonde_auto_rx/auto_rx) must be edited to include your username, and the path to this directory.
@@ -277,7 +282,7 @@ To stop the service, simply run:
 $ sudo systemctl stop auto_rx.service
 ```
 
-#### 3.5.2. Option #2 - Operation via Crontab (Backup option if systemd not available - not recommended)
+#### 4.5.2. Option #2 - Operation via Crontab (Backup option if systemd not available - not recommended)
 As radiosonde launch times are quite predictable, auto_rx.py can be started around launch-time using a [crontab](https://help.ubuntu.com/community/CronHowto) entry.
 
 Note that when a process runs within cron, it doesn't have access to the user's $PATH environment variable, and hence utilities like rtl_power and rtl_fm will not be found. This can be fixed by declaring the PATH environment variable within the crontab.
@@ -293,7 +298,7 @@ Note: The auto_rx.sh script performs the following actions:
  * Changes directory into your auto_rx dir, then
  * Starts auto_rx.py with a 3 hour timeout, which means auto_rx will exit after 3 hours regardless of if any telemetry is being received. 
 
-## 4 - Updates
+## 5 - Updates
 Check the [releases page](https://github.com/projecthorus/radiosonde_auto_rx/releases) occasionally for information on new updates to the software. Refer to [this page](https://github.com/projecthorus/radiosonde_auto_rx/wiki/Performing-Updates) for information on how to perform updates to auto_rx.
 
 Sometimes we will block telemetry uploads to HabHub from older versions, to avoid causing issues when we change things like uploaded telemetry formats. 
