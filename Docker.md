@@ -92,7 +92,7 @@ volumes:
 docker pull ghcr.io/projecthorus/radiosonde_auto_rx:latest
 ```
 
-You must then emove and recreate the container to use the newly pulled version.
+You must then remove and recreate the container to use the newly pulled version.
 
 ### Restarting the container
 
