@@ -9,6 +9,12 @@ A pre-built Docker image is available at https://github.com/orgs/projecthorus/pa
 $ sudo apt-get install docker.io docker-compose
 ```
 
+### Add your user to the docker group
+```
+sudo usermod -aG docker $(whoami)
+```
+You will need to logout and log back in after this.
+
 ### RTL-SDR Kernel Blacklisting
 
 The RTL DVB kernel modules must first be blacklisted on the Docker host. RTL-SDR itself is not required on the Docker host. This can be accomplished using the following commands:
