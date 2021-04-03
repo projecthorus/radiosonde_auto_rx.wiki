@@ -34,6 +34,21 @@ sudo rmmod dvb_usb_rtl28xxu
 
 If the `rmmod` command errors, a reboot may be required to unload the driver.
 
+### Configuring radiosonde_auto_rx and creating a log directory
+
+`station.cfg` should be configured as per [Configuration-Settings](Configuration-Settings). An example `station.cfg` can be found [here](https://raw.githubusercontent.com/projecthorus/radiosonde_auto_rx/master/auto_rx/station.cfg.example).
+
+Also ensure that an empty directory named `log` is available if you wish to retain log files.
+
+A quick way to create these files, assuming you want to store them in your home directory, is:
+
+```sh
+mkdir -p ~/radiosonde_auto_rx/log
+curl -o ~/radiosonde_auto_rx/station.cfg https://raw.githubusercontent.com/projecthorus/radiosonde_auto_rx/master/auto_rx/station.cfg.example
+```
+
+Making sure to edit `~/radiosonde_auto_rx/station.cfg` to your requirements.
+
 ### Running the container
 
 ```sh
@@ -41,10 +56,6 @@ docker run -d --name radiosonde_auto_rx --restart="always" --device=/dev/bus/usb
 ```
 
 Substitute `~/radiosonde_auto_rx/station.cfg` and `~/radiosonde_auto_rx/log/` in the above command with the relevant local paths on your Docker host.
-
-`station.cfg` should be configured as per [Configuration-Settings](Configuration-Settings). An example `station.cfg` can be found [here](https://raw.githubusercontent.com/projecthorus/radiosonde_auto_rx/master/auto_rx/station.cfg.example).
-
-Also ensure that an empty directory named `log` is available if you wish to retain log files.
 
 `--restart="always"` will result in the container automatically restarting after a failure or host system reboot.
 
