@@ -92,7 +92,14 @@ volumes:
 docker pull ghcr.io/projecthorus/radiosonde_auto_rx:latest
 ```
 
-You must then remove and recreate the container to use the newly pulled version.
+You must then remove and recreate the container to use the newly pulled version, for example:
+
+```sh
+docker pull ghcr.io/projecthorus/radiosonde_auto_rx:latest
+docker stop radiosonde_auto_rx
+docker rm radiosonde_auto_rx
+docker run -d --name radiosonde_auto_rx --restart="always" --device=/dev/bus/usb -v ~/radiosonde_auto_rx/station.cfg:/opt/auto_rx/station.cfg:ro -v ~/radiosonde_auto_rx/log/:/opt/auto_rx/log/ --network=host ghcr.io/projecthorus/radiosonde_auto_rx:latest
+```
 
 ### Restarting the container
 
