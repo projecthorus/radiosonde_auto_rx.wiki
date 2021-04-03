@@ -6,7 +6,9 @@ A pre-built Docker image is available at https://github.com/orgs/projecthorus/pa
 
 ### Docker
 
-If Docker is not installed, a quick way to install the latest version is by using the [convenience script](https://docs.docker.com/engine/install/debian/#install-using-the-convenience-script):
+It is highly recommended that you use the latest version of Docker, rather than the one available from your systems default package repositories.
+
+A quick way to install the latest version of Docker is by using the [convenience script](https://docs.docker.com/engine/install/debian/#install-using-the-convenience-script):
 
 ```sh
 curl -fsSL https://get.docker.com -o get-docker.sh
