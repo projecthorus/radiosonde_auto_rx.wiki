@@ -61,29 +61,6 @@ Substitute `~/radiosonde_auto_rx/station.cfg` and `~/radiosonde_auto_rx/log/` in
 
 Once running, you can access the Web UI through `http://<docker-host>:5000`.
 
-## Docker Compose
-
-If you wish to use Docker Compose instead of the `docker` CLI, the following basic `docker-compose.yml` can be used as a starting point:
-
-```yaml
-services:
-  radiosonde_auto_rx:
-    container_name: radiosonde_auto_rx
-    devices:
-      - /dev/bus/usb
-    image: ghcr.io/projecthorus/radiosonde_auto_rx:latest
-    network: host
-    restart: always
-    volumes:
-      - ./station.cfg:/opt/auto_rx/station.cfg:ro
-      - radiosonde_auto_rx_logs:/opt/auto_rx/log
-
-volumes:
-  radiosonde_auto_rx_logs:
-```
-
-`station.cfg` should be configured as per [Configuration-Settings](Configuration-Settings). An example `station.cfg` can be found [here](https://raw.githubusercontent.com/projecthorus/radiosonde_auto_rx/master/auto_rx/station.cfg.example). The above path (`./station.cfg`) should be updated to reflect the location of `station.cfg` on your Docker host.
-
 ## Other useful commands
 
 ### Pulling the latest version of the container
@@ -146,3 +123,28 @@ docker logs --tail 50 --follow radiosonde_auto_rx
 ```sh
 docker exec -it radiosonde_auto_rx /bin/bash
 ```
+
+## Docker Compose
+
+If you wish to use Docker Compose instead of the `docker` CLI, the following basic `docker-compose.yml` can be used as a starting point:
+
+```yaml
+services:
+  radiosonde_auto_rx:
+    container_name: radiosonde_auto_rx
+    devices:
+      - /dev/bus/usb
+    image: ghcr.io/projecthorus/radiosonde_auto_rx:latest
+    network: host
+    restart: always
+    volumes:
+      - ./station.cfg:/opt/auto_rx/station.cfg:ro
+      - radiosonde_auto_rx_logs:/opt/auto_rx/log
+
+volumes:
+  radiosonde_auto_rx_logs:
+```
+
+`station.cfg` should be configured as per [Configuration-Settings](Configuration-Settings). An example `station.cfg` can be found [here](https://raw.githubusercontent.com/projecthorus/radiosonde_auto_rx/master/auto_rx/station.cfg.example). The above path (`./station.cfg`) should be updated to reflect the location of `station.cfg` on your Docker host.
+
+For help getting started with Docker Compose, @mikenye's [ADS-B Reception, Decoding & Sharing with Docker](https://mikenye.gitbook.io/ads-b/setting-up-the-host-system/install-docker-compose) guide is a great resource.
