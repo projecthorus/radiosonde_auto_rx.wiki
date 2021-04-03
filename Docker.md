@@ -4,16 +4,22 @@ A pre-built Docker image is available at https://github.com/orgs/projecthorus/pa
 
 ## Installation
 
-### System Packages
-```
-$ sudo apt-get install docker.io docker-compose
+### Docker
+
+If Docker is not installed, a quick way to install the latest version is by using the [convenience script](https://docs.docker.com/engine/install/debian/#install-using-the-convenience-script):
+
+```sh
+curl -fsSL https://get.docker.com -o get-docker.sh
+sudo sh get-docker.sh
 ```
 
-### Add your user to the docker group
-```
+If you'd like to be able to run `docker` commands as your non-root user, run:
+
+```sh 
 sudo usermod -aG docker $(whoami)
 ```
-You will need to logout and log back in after this.
+
+You will need to logout and log back in afterwards to pick up the changes to group membership.
 
 ### RTL-SDR Kernel Blacklisting
 
