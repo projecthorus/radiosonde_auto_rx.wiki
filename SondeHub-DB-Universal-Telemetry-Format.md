@@ -1,6 +1,6 @@
 This page describes the telemetry format that is uploaded to the SondeHub ElasticSearch Database. API information for submitting and extracting telemetry to this database is available here: https://github.com/projecthorus/sondehub-infra/wiki/API-(Beta) 
 
-Each telemetry datapoint is uploaded as a JSON object, with the fields described in the tables below. Multiple telemetry can be uploaded in one request, as described [here](https://github.com/projecthorus/sondehub-infra/wiki/API-(Beta)#-put--sondestelemetry).
+Each telemetry datapoint is uploaded as a JSON object, with the fields described in the tables below. Multiple telemetry datapoints can be uploaded in one request, as described [here](https://github.com/projecthorus/sondehub-infra/wiki/API-(Beta)#-put--sondestelemetry).
 
 ### Mandatory Fields
 These fields represent the bare minimum amount of data that must be included in an upload.
@@ -20,8 +20,7 @@ Field | Type | Description | Allowed Values |  Notes
 `lon` | float | Longitude (decimal degrees) |
 `alt` | float | Altitude (metres) | 
 
-### Optional Fields
-
+### Optional Telemetry Fields
 These fields should only be included in the uploaded JSON object if they are available, and considered to be reliable.
 
 Field | Type | Description | Notes
@@ -35,13 +34,16 @@ Field | Type | Description | Notes
 `heading` | float | Heading (degrees True) 
 `sats` | int | Number of SVs used in position solution 
 `batt` | float | Battery Voltage (volts)
-`burst_timer` | int | RS41 burst-timer value, in seconds
+`burst_timer` | int | RS41 burst-timer value, in seconds.
 `xdata` | string | Auxiliary Data (e.g Ozone data) as a hexadecimal string.
 `frequency` | float | Transmit frequency of the radiosonde in MHz.
 
-### Additional Optional Metadata Fields
+### Optional Metadata Fields
+These fields provide additional information about how and where the radiosonde telemetry was received.
+
 Field | Type | Description | Notes
 ------|------|-------------|------
 `snr` | float | Signal-to-Noise ratio of the received signal, in dB
+`rssi` | float | Received-Signal-Strength-Indication of the radiosonde signal, nominally in dBm
 `uploader_position` | list | Station position, as a list [lat, lon, alt]
 `uploader_antenna` | string | Station antenna information, free-text string.
