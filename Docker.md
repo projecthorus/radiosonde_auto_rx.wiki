@@ -29,7 +29,7 @@ The RTL DVB kernel modules must first be blacklisted on the Docker host. RTL-SDR
 
 ```sh
 echo 'blacklist dvb_usb_rtl28xxu' | sudo tee /etc/modprobe.d/blacklist-dvb_usb_rtl28xxu.conf
-sudo rmmod dvb_usb_rtl28xxu
+sudo modprobe -r dvb_usb_rtl28xxu
 ```
 
 If the `rmmod` command errors, a reboot may be required to unload the driver.
