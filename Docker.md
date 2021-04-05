@@ -15,7 +15,7 @@ curl -fsSL https://get.docker.com -o get-docker.sh
 sudo sh get-docker.sh
 ```
 
-If you'd like to be able to run `docker` commands as your non-root user, run:
+To be able to run `docker` commands as your non-root user (recommended), run:
 
 ```sh 
 sudo usermod -aG docker $(whoami)
