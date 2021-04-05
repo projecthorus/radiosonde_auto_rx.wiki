@@ -32,7 +32,7 @@ echo 'blacklist dvb_usb_rtl28xxu' | sudo tee /etc/modprobe.d/blacklist-dvb_usb_r
 sudo modprobe -r dvb_usb_rtl28xxu
 ```
 
-If the `rmmod` command errors, a reboot may be required to unload the driver.
+If the `modprobe -r` command errors, a reboot may be required to unload the module.
 
 ### Configuring radiosonde_auto_rx and creating a log directory
 
