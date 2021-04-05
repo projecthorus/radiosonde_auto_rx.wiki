@@ -52,7 +52,15 @@ Making sure to edit `~/radiosonde_auto_rx/station.cfg` to your requirements.
 ### Running the container
 
 ```sh
-docker run -d --name radiosonde_auto_rx --restart="always" --device=/dev/bus/usb -v ~/radiosonde_auto_rx/station.cfg:/opt/auto_rx/station.cfg:ro -v ~/radiosonde_auto_rx/log/:/opt/auto_rx/log/ --network=host ghcr.io/projecthorus/radiosonde_auto_rx:latest
+docker run \
+  -d \
+  --name radiosonde_auto_rx \
+  --restart="always" \
+  --device=/dev/bus/usb \
+  -v ~/radiosonde_auto_rx/station.cfg:/opt/auto_rx/station.cfg:ro \
+  -v ~/radiosonde_auto_rx/log/:/opt/auto_rx/log/ \
+  -p 5000:5000 \
+  ghcr.io/projecthorus/radiosonde_auto_rx:latest
 ```
 
 Substitute `~/radiosonde_auto_rx/station.cfg` and `~/radiosonde_auto_rx/log/` in the above command with the relevant local paths on your Docker host if not storing these in your home directory as per the above examples.
@@ -75,7 +83,7 @@ You must then remove and recreate the container to use the newly pulled version,
 docker pull ghcr.io/projecthorus/radiosonde_auto_rx:latest
 docker stop radiosonde_auto_rx
 docker rm radiosonde_auto_rx
-docker run -d --name radiosonde_auto_rx --restart="always" --device=/dev/bus/usb -v ~/radiosonde_auto_rx/station.cfg:/opt/auto_rx/station.cfg:ro -v ~/radiosonde_auto_rx/log/:/opt/auto_rx/log/ --network=host ghcr.io/projecthorus/radiosonde_auto_rx:latest
+docker run -d --name radiosonde_auto_rx --restart="always" --device=/dev/bus/usb -v ~/radiosonde_auto_rx/station.cfg:/opt/auto_rx/station.cfg:ro -v ~/radiosonde_auto_rx/log/:/opt/auto_rx/log/ -p 5000:5000 ghcr.io/projecthorus/radiosonde_auto_rx:latest
 ```
 
 ### Restarting the container
@@ -135,7 +143,8 @@ services:
     devices:
       - /dev/bus/usb
     image: ghcr.io/projecthorus/radiosonde_auto_rx:latest
-    network: host
+    ports:
+      - 5000:5000
     restart: always
     volumes:
       - ./station.cfg:/opt/auto_rx/station.cfg:ro
