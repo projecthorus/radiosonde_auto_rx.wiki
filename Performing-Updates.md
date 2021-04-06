@@ -1,4 +1,4 @@
-This repository is under constant development, and as such there will be regular feature additions and bug-fixes.
+This repository is under constant development, and as such there will be regular feature additions and bug-fixes. Also make sure to read the [release notes](https://github.com/projecthorus/radiosonde_auto_rx/releases) for each update, as they may include special commands you need to run.
 
 Before updating, stop the auto_rx service by running:
 ```
