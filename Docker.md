@@ -1,6 +1,6 @@
 [![Container Images](https://github.com/projecthorus/radiosonde_auto_rx/actions/workflows/container.yml/badge.svg?branch=testing)](https://github.com/projecthorus/radiosonde_auto_rx/actions/workflows/container.yml)
 
-A pre-built Docker image is available at https://github.com/orgs/projecthorus/packages/container/package/radiosonde_auto_rx.
+A pre-built Docker image is available at https://github.com/orgs/projecthorus/packages/container/package/radiosonde_auto_rx. To install this, follow the instructions below.
 
 ## Installation
 
