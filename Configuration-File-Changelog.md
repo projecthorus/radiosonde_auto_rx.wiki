@@ -1,5 +1,20 @@
 This page attempts to keep a log of additions / changes to the [station.cfg](https://github.com/projecthorus/radiosonde_auto_rx/blob/master/auto_rx/station.cfg.example) file, so that users can add/modify the relevant settings instead of having to re-do their configuration from scratch.
 
+## Version 1.5.2
+* Removed some Habitat-specific settings, as Habitat uploading is now deprecated.
+* Added a new entry to the [web] section:
+```
+# Enable control over the scanner, and starting/stopping decoders from the web interface.
+# A password must also be set (below).
+# USERS ENABLE THIS AT THEIR OWN RISK!!
+web_control = False
+
+# Password for controls on the web interface. The main interface will still be publicly available.
+# Note that as the web interface is HTTP-only, this password will be sent over the internet in the clear,
+# so don't re-use passwords!
+web_password = none
+```
+
 ## Version 1.5.1
 * Added a new entry to the [sondehub] section:
 ```
