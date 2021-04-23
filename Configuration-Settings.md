@@ -42,6 +42,15 @@ Both the `station_lat` and `station_lon` fields are in *decimal degrees*.
 
 You can also set your station location via a [GPSD server](https://gpsd.gitlab.io/gpsd/gpsd.html), by setting `gpsd_enabled` to `True`, and defining `gpsd_host` and `gpsd_port`.
 
+## Uploading to the SondeHub Tracker
+Uploading positions to the [SondeHub High-Altitude Balloon tracker](http://tracker.sondehub.org) gives the benefit of getting live predictions of the balloon's flight path, and is highly recommended! (.. and is enabled by default!)
+We used to upload to the [Habitat](https://habitat.habhub.org) database, but this has been deprecated in 1.5.2 to avoid overloading it. References to habitat in the configuration file settings are for legacy reasons and will be changed in the next major release.
+
+You should adjust the following parameters:
+* `[habitat] -> uploader_callsign` - Your callsign, which will show up in the 'received via' section on the tracker.
+* `[habitat] -> uploader_antenna` - A description of your receiving station.
+
+If you want your receive station to show up on the map, set your station's latitude/longitude in the `[station]` block, and set `[habitat] -> upload_listener_position` to `True`.
 
 ## Uploading to APRS-IS
 auto_rx can upload sonde positions into APRS-IS, which are then viewable on sites like [aprs.fi](https://aprs.fi/), or [radiosondy.info](http://radiosondy.info/). To use APRS-IS you need an amateur radio licence.
@@ -65,16 +74,6 @@ The default (compatible with what [radiosondy.info](https://radiosondy.info) exp
 The auto_rx version number is automatically appended to the end of the comment field.
 
 If you wish to upload your station location, you can do so by setting `station_beacon_enabled` to True (you will also need to set your station lat/lon as mentioned above).
-
-## Uploading to the Habitat Tracker
-Uploading positions to the [Habitat High-Altitude Balloon tracker](http://tracker.sondehub.org) gives the benefit of getting live predictions of the balloon's flight path, and is highly recommended!
-
-First, the following parameters should be set:
-* `[habitat] -> habitat_enabled` - Set this to `True`
-* `[habitat] -> uploader_callsign` - Your callsign, which will show up in the 'received via' section on the tracker.
-* `[habitat] -> upload_rate` - How often to upload positions to Habitat. Default is every 30 seconds, and shouldn't be set any faster than this, to avoid overloading the Habitat backend servers. Note that in times of peak load on Habitat, we rate limit radiosonde telemetry.
-
-If you want your receive station to show up on the map, set your station's latitude/longitude in the `[station]` block, and set `[habitat] -> upload_listener_position` to `True`.
 
 ## E-Mail Notifications
 An e-mail notification can be sent when a new sonde is detected. A SMTP server must be configured and from/to addresses must be set. Refer to the [documentation](https://github.com/projecthorus/radiosonde_auto_rx/blob/master/auto_rx/station.cfg.example#L247) within the configuration file. Note that your email provider may only accept SSL or TLS connections on a specific port. 
