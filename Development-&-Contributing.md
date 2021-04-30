@@ -44,6 +44,5 @@ Once we have established a SSH connection we can connect to the auto_rx docker i
 
 The auto_rx code is stored in the `/opt/auto_rx` folder so we can set this as our foot folder in Visual Studio Code. We can now make our changes and Visual Studio Code will save them on the host device. Website changes will be live immediately after saving and shift f5 in Chrome. You cannot make changes to the decoder binaries or other core components as the docker version currently doesn't support builds (possibly fixed in the future with devcontainer).
 
-# Pushing Changes
-
-To publish your changes to the main repository fork this repository and push your changes to the testing branch. You can then open a pull request and describe your changes.
+# Submitting a Pull Request
+To submit your changes to radiosonde_auto_rx, fork this repository and make your changes in the testing branch (not the main branch!). You can then open a pull request (which should be targeted at the testing branch of projecthorus/radiosonde_auto_rx), describing your changes. If you are contributing a fix to an [existing issue](https://github.com/projecthorus/radiosonde_auto_rx/issues) please discuss your changes in that issues discussion before submitting the pull request.
