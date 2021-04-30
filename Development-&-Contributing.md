@@ -4,7 +4,7 @@ Automatic Radiosonde Receiver Utilities can be installed [natively](https://gith
 
 The easiest way to develop and contribute to the project is with a native install on the latest testing branch.
 
-# Native Install
+## Native Install
 
 To install the testing branch natively replace the first command [here](https://github.com/projecthorus/radiosonde_auto_rx/wiki#43-cloning--configuring-the-radiosonde-auto-rx-repository) with:
 
@@ -28,7 +28,7 @@ If you are making significant changes to any core components that might affect y
 
 To update the user interface you can simply edit the relevant HTML, CSS, and JS files and upload them to the device, to force the changes to load on your web interface you will need to perform a forced reload with Shift F5 on Chrome.
 
-# Docker Install
+## Docker Install
 
 To install or update the testing branch with docker replace `radiosonde_auto_rx:latest` in commands from [here](https://github.com/projecthorus/radiosonde_auto_rx/wiki/Docker) with `radiosonde_auto_rx:testing`.
 
