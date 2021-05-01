@@ -1,5 +1,11 @@
 This repository is under constant development, and as such there will be regular feature additions and bug-fixes. Also make sure to read the [release notes](https://github.com/projecthorus/radiosonde_auto_rx/releases) for each update, as they may include special commands you need to run.
 
+## Docker Install
+To update a docker-based auto_rx installation, refer to the docker guide here: https://github.com/projecthorus/radiosonde_auto_rx/wiki/Docker#pulling-the-latest-version-of-the-container
+
+## Native Install
+For a 'native' install, use the following instructions.
+
 Before updating, stop the auto_rx service by running:
 ```
 $ sudo systemctl stop auto_rx
