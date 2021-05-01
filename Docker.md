@@ -94,6 +94,8 @@ docker run \
   ghcr.io/projecthorus/radiosonde_auto_rx:latest
 ```
 
+Make sure to check the [Configuration File Changelog](https://github.com/projecthorus/radiosonde_auto_rx/wiki/Configuration-File-Changelog) for changes you may need to make to your station.cfg file.
+
 ### Restarting the container
 
 Restarting the container is useful for picking up changes to `station.cfg`.
