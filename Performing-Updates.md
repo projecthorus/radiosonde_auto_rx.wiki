@@ -24,11 +24,7 @@ $ cd auto_rx
 $ ./build.sh
 ```
 
-New features will likely involve changes or additions to the configuration file, and hence you might need to copy the example configuration using:
-```
-$ cp station.cfg.example station.cfg
-```
-and edit station.cfg as per the main installation instructions. The [Configuration File Changelog](https://github.com/projecthorus/radiosonde_auto_rx/wiki/Configuration-File-Changelog) also provides information on what settings have been added/changed for each release.
+New features will likely involve changes or additions to the configuration file. The [Configuration File Change-log](https://github.com/projecthorus/radiosonde_auto_rx/wiki/Configuration-File-Changelog) also provides information on what settings have been added/changed for each release.
 
 Once all the updates have been performed, restart the auto_rx service using:
 ```
@@ -58,23 +54,3 @@ $ sudo systemctl daemon-reload
 ```
 
 Now you should be good to restart auto_rx!
-
-## Upgrading from Raspbian Buster (from Stretch)
-More recent (>=1.5.1) versions of auto_rx now require Python 3.6 at a minimum. Unfortunately, Raspbian Stretch (the raspbian version that was around when auto_rx first came out) only comes with Python 3.5, and so is incompatible. Time to upgrade!
-
-### Re-flash!
-The absolute safest way to update to Raspbian Buster is to re-flash your RPi's uSD card. Yep, this means installing from scratch! Consult the [main wiki page](https://github.com/projecthorus/radiosonde_auto_rx/wiki) for instructions.
-
-### For the brave - dist-upgrade
-It is sometimes possible to make use of the distribution upgrade mechanism that Debian (upon which Raspbian is based) offers. However, it may not always work, and may leave your system in a very broken state. **Trying this on a remote station is extremely dangerous! (I broke mine doing it...)**
-
-To upgrade, first modify the files /etc/apt/sources.list and /etc/apt/sources.list.d/raspi.list. In both files, change every occurrence of the word stretch to buster. (Both files will require sudo to edit, e.g. `sudo nano /etc/apt/sources.list`)
-
-Then open a terminal window and execute:
-```
-sudo apt update
-sudo apt -y dist-upgrade
-```
-Answer 'yes' to any prompts. There may also be a point at which the install pauses while a page of information is shown on the screen – hold the space key to scroll through all of this and then press q to continue. There will also possibly be other question prompts displayed. In pretty much all cases the default selection should be OK, and you should be able to just press 'Enter' to continue.
-
-Once all this is done, you should *hopefully* be able to reboot your system (`sudo reboot`) and it will come back in a functional state... if not, uSD re-flash time!
