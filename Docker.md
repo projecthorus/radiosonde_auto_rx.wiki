@@ -83,7 +83,15 @@ You must then remove and recreate the container to use the newly pulled version,
 docker pull ghcr.io/projecthorus/radiosonde_auto_rx:latest
 docker stop radiosonde_auto_rx
 docker rm radiosonde_auto_rx
-docker run -d --name radiosonde_auto_rx --restart="always" --device=/dev/bus/usb -v ~/radiosonde_auto_rx/station.cfg:/opt/auto_rx/station.cfg:ro -v ~/radiosonde_auto_rx/log/:/opt/auto_rx/log/ -p 5000:5000 ghcr.io/projecthorus/radiosonde_auto_rx:latest
+docker run \
+  -d \
+  --name radiosonde_auto_rx \
+  --restart="always" \
+  --device=/dev/bus/usb \
+  --network=host \
+  -v ~/radiosonde_auto_rx/station.cfg:/opt/auto_rx/station.cfg:ro \
+  -v ~/radiosonde_auto_rx/log/:/opt/auto_rx/log/ \
+  ghcr.io/projecthorus/radiosonde_auto_rx:latest
 ```
 
 ### Restarting the container
