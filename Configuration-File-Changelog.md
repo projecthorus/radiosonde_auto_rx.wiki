@@ -2,6 +2,10 @@ This page attempts to keep a log of additions / changes to the [station.cfg](htt
 
 ## Version 1.5.2
 * Removed some Habitat-specific settings, as Habitat uploading is now deprecated.
+* Re-named the frequency lists:
+  * `whitelist` -> `only_scan`
+  * `greylist` -> `always_scan`
+  * `blacklist` -> `never_scan`
 * Added a new entry to the [web] section:
 ```
 # Enable control over the scanner, and starting/stopping decoders from the web interface.
