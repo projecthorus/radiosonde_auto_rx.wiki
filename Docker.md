@@ -2,9 +2,9 @@
 
 A pre-built Docker image is available at https://github.com/orgs/projecthorus/packages/container/package/radiosonde_auto_rx. To install this, follow the instructions below.
 
-## Installation
+## 1. Installation
 
-### Docker
+### 1.1. Docker
 
 It is highly recommended that you use the latest version of Docker, rather than the one available from your systems default package repositories.
 
@@ -23,7 +23,7 @@ sudo usermod -aG docker $(whoami)
 
 You will need to logout and log back in afterwards to pick up the changes to group membership.
 
-### RTL-SDR Kernel Blacklisting
+### 1.2. RTL-SDR Kernel Blacklisting
 
 The RTL DVB kernel modules must first be blacklisted on the Docker host. RTL-SDR itself is not required on the Docker host. This can be accomplished using the following commands:
 
@@ -34,7 +34,7 @@ sudo modprobe -r dvb_usb_rtl28xxu
 
 If the `modprobe -r` command errors, a reboot may be required to unload the module.
 
-### Configuring radiosonde_auto_rx and creating a log directory
+### 1.3. Configuring radiosonde_auto_rx and creating a log directory
 
 `station.cfg` should be configured as per [Configuration-Settings](Configuration-Settings). An example `station.cfg` can be found [here](https://raw.githubusercontent.com/projecthorus/radiosonde_auto_rx/master/auto_rx/station.cfg.example).
 
@@ -49,7 +49,7 @@ curl -o ~/radiosonde_auto_rx/station.cfg https://raw.githubusercontent.com/proje
 
 Make sure to edit `~/radiosonde_auto_rx/station.cfg` to your requirements. e.g. if operating from a terminal, run `nano ~/radiosonde_auto_rx/station.cfg` to edit the file. It running from a GUI version of Raspbian, you can just open this file in a text editor.
 
-### Running the container
+### 1.4. Running the container
 
 ```sh
 docker run \
@@ -65,7 +65,7 @@ docker run \
 
 Substitute `~/radiosonde_auto_rx/station.cfg` and `~/radiosonde_auto_rx/log/` in the above command with the relevant local paths on your Docker host if not storing these in your home directory as per the above examples.
 
-`--restart="always"` will result in the container automatically restarting after a failure or host system reboot.
+`--restart="always"` will result in the container automatically restarting after a failure or host system reboot, so you don't need to run this command again unless updating the docker image (see below).
 
 You can check the status of the container by checking the logs:
 ```sh
@@ -74,9 +74,9 @@ docker logs --tail 50 --follow radiosonde_auto_rx
 
 Once running, you can access the Web UI through `http://<docker-host>:5000`. If accessing a auto_rx instance running on a local machine, that address would be `http://localhost:5000`.
 
-## Other useful commands
+## 2. Other useful commands
 
-### Pulling the latest version of the container (Updating)
+### 2.1. Pulling the latest version of the container (Updating)
 
 ```sh
 docker pull ghcr.io/projecthorus/radiosonde_auto_rx:latest
@@ -101,7 +101,7 @@ docker run \
 
 Make sure to check the [Configuration File Changelog](https://github.com/projecthorus/radiosonde_auto_rx/wiki/Configuration-File-Changelog) for changes you may need to make to your station.cfg file.
 
-### Restarting the container
+### 2.2. Restarting the container
 
 Restarting the container is useful for picking up changes to `station.cfg`.
 
@@ -109,19 +109,19 @@ Restarting the container is useful for picking up changes to `station.cfg`.
 docker restart radiosonde_auto_rx
 ```
 
-### Stoping the container
+### 2.3. Stoping the container
 
 ```sh
 docker stop radiosonde_auto_rx
 ```
 
-### Removing the container
+### 2.4. Removing the container
 
 ```sh
 docker rm radiosonde_auto_rx
 ```
 
-### Viewing the containers logs
+### 2.5. Viewing the containers logs
 
 #### All logs
 
@@ -147,7 +147,7 @@ docker logs --tail 50 --follow radiosonde_auto_rx
 docker exec -it radiosonde_auto_rx /bin/bash
 ```
 
-## Docker Compose
+## 3. Docker Compose (Advanced)
 
 If you wish to use Docker Compose instead of the `docker` CLI, the following basic `docker-compose.yml` can be used as a starting point:
 
