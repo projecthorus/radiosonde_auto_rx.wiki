@@ -47,7 +47,7 @@ mkdir -p ~/radiosonde_auto_rx/log
 curl -o ~/radiosonde_auto_rx/station.cfg https://raw.githubusercontent.com/projecthorus/radiosonde_auto_rx/master/auto_rx/station.cfg.example
 ```
 
-Making sure to edit `~/radiosonde_auto_rx/station.cfg` to your requirements.
+Make sure to edit `~/radiosonde_auto_rx/station.cfg` to your requirements. e.g. if operating from a terminal, run `nano ~/radiosonde_auto_rx/station.cfg` to edit the file. It running from a GUI version of Raspbian, you can just open this file in a text editor.
 
 ### Running the container
 
@@ -67,11 +67,16 @@ Substitute `~/radiosonde_auto_rx/station.cfg` and `~/radiosonde_auto_rx/log/` in
 
 `--restart="always"` will result in the container automatically restarting after a failure or host system reboot.
 
-Once running, you can access the Web UI through `http://<docker-host>:5000`.
+You can check the status of the container by checking the logs:
+```sh
+docker logs --tail 50 --follow radiosonde_auto_rx
+```
+
+Once running, you can access the Web UI through `http://<docker-host>:5000`. If accessing a auto_rx instance running on a local machine, that address would be `http://localhost:5000`.
 
 ## Other useful commands
 
-### Pulling the latest version of the container
+### Pulling the latest version of the container (Updating)
 
 ```sh
 docker pull ghcr.io/projecthorus/radiosonde_auto_rx:latest
