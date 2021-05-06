@@ -62,6 +62,7 @@ docker run \
   -v ~/radiosonde_auto_rx/log/:/opt/auto_rx/log/ \
   ghcr.io/projecthorus/radiosonde_auto_rx:latest
 ```
+Note that the above is one single command spread across multiple lines. Copy and paste it into your terminal.
 
 Substitute `~/radiosonde_auto_rx/station.cfg` and `~/radiosonde_auto_rx/log/` in the above command with the relevant local paths on your Docker host if not storing these in your home directory as per the above examples.
 
