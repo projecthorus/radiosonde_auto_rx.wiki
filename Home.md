@@ -1,6 +1,6 @@
 ![auto_rx logo](https://github.com/projecthorus/radiosonde_auto_rx/raw/master/autorx.png)
 
-# Automatic Radiosonde Receiver Utilities
+# radiosonde_auto_rx - Automatic Radiosonde Receiver Utilities
 
 This fork of [rs1279's RS](https://github.com/rs1729/RS) codebase provides a set of utilities ('auto_rx') to allow automatic reception and uploading of [Radiosonde](https://en.wikipedia.org/wiki/Radiosonde) positions to multiple services, including:
 
@@ -10,11 +10,6 @@ This fork of [rs1279's RS](https://github.com/rs1729/RS) codebase provides a set
   radiosonde chasing.
 
 Auto-RX's [Web Interface](https://github.com/projecthorus/radiosonde_auto_rx/wiki/Web-Interface-Guide) provides a way of seeing the live status of your station, and also a means of reviewing and analysing previous radiosonde flights. Collected meteorological data can be plotted in the common 'Skew-T' format.
-
-**This software is under regular development. Please [update regularly](https://github.com/projecthorus/radiosonde_auto_rx/wiki/Performing-Updates) to get bug-fixes and improvements!**
-
-Please consider joining the Google Group to receive updates on new software features:
-https://groups.google.com/forum/#!forum/radiosonde_auto_rx
 
 ### Radiosonde Support Matrix
 
@@ -35,6 +30,13 @@ Support for other radiosondes may be added as required - please send us sondes t
 
 Improvements from the upstream RS codebase will be merged into this codebase when/where appropriate. A big thanks to rs1729 for continuing to develop and improve these decoders, and working with us to make auto_rx decode *all* the radiosondes!
 
+### Updates
+
+**This software is under regular development. Please [update regularly](https://github.com/projecthorus/radiosonde_auto_rx/wiki/Performing-Updates) to get bug-fixes and improvements!**
+
+Please consider joining the Google Group to receive updates on new software features:
+https://groups.google.com/forum/#!forum/radiosonde_auto_rx
+
 ## Presentations
 * Linux.conf.au 2019 - https://www.youtube.com/watch?v=YBy-bXEWZeM
 * UKHAS Conference 2019 - [Presented via Skype](https://youtu.be/azDJmMywBgw?t=643) which had some audio issues at the start. Slides [here](https://rfhead.net/sondes/auto_rx_presentation_UKHAS2019.pdf).
@@ -54,10 +56,7 @@ Telemetry data uploaded into the APRS-IS network is generally considered to be r
 
 By uploading data into these systems (by enabling the relevant uploaders within the `station.cfg` file) you as the user agree for your data to be made available under these licenses. Note that uploading to Sondehub is enabled by default. 
 
-## Latest Updates
-Refer to the [Releases](https://github.com/projecthorus/radiosonde_auto_rx/releases) for information on the latest updates.
-
-**Please note that packets from versions older than v1.3.0 are now being blocked from entering HabHub, due to changes to the uploaded packet contents. Please update!**
+# Setup Guide
 
 ## 1. General Theory of Operation
 This software performs the following steps:
