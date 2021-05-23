@@ -9,10 +9,9 @@ This fork of [rs1279's RS](https://github.com/rs1729/RS) codebase provides a set
 * [ChaseMapper](https://github.com/projecthorus/chasemapper) for mobile
   radiosonde chasing.
 
+Auto-RX's [Web Interface](https://github.com/projecthorus/radiosonde_auto_rx/wiki/Web-Interface-Guide) provides a way of seeing the live status of your station, and also a means of reviewing and analysing previous radiosonde flights. Collected meteorological data can be plotted in the common 'Skew-T' format.
 
-There is also a web interface available on http://localhost:5000 ,
-allowing display of station status and basic tracking of the sonde
-position.
+
 
 Currently we support the following radiosonde types:
 * Vaisala RS92
