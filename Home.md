@@ -11,27 +11,29 @@ This fork of [rs1279's RS](https://github.com/rs1729/RS) codebase provides a set
 
 Auto-RX's [Web Interface](https://github.com/projecthorus/radiosonde_auto_rx/wiki/Web-Interface-Guide) provides a way of seeing the live status of your station, and also a means of reviewing and analysing previous radiosonde flights. Collected meteorological data can be plotted in the common 'Skew-T' format.
 
-
-
-Currently we support the following radiosonde types:
-* Vaisala RS92
-* Vaisala RS41
-* Graw DFM06/DFM09/DFM17/PS-15
-* Meteomodem M10 & M20
-* Intermet iMet-4 (and 'narrowband' iMet-1 sondes)
-* Intermet iMet-54
-* Lockheed Martin LMS6 (400 MHz and 1680 MHz variants, including the new 'LMS-X' unreleased type)
-* Meisei iMS-100
-* Meteo-Radiy MRZ (400 MHz variants)
-
-Support for other radiosondes may be added as required - please send us sondes to test with!
-
 **This software is under regular development. Please [update regularly](https://github.com/projecthorus/radiosonde_auto_rx/wiki/Performing-Updates) to get bug-fixes and improvements!**
-
-Improvements from the upstream RS codebase will be merged into this codebase when/where appropriate. A big thanks to rs1729 for continuing to develop and improve these decoders, and working with us to make auto_rx decode *all* the radiosondes!
 
 Please consider joining the Google Group to receive updates on new software features:
 https://groups.google.com/forum/#!forum/radiosonde_auto_rx
+
+### Radiosonde Support Matrix
+
+Manufacturer | Model | Position | Temperature | Humidity | Pressure
+-------------|-------|----------|-------------|----------|----------
+Vaisala | RS92-SGP/NGP | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark:
+Vaisala | RS41-SG/SGP/SGM | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark: (for -SGP)
+Graw | DFM06/09/17 | :heavy_check_mark: | :heavy_check_mark: | :x: | :x:
+Meteomodem | M10 | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark: | Not Sent
+Meteomodem | M20 | :heavy_check_mark: | :x: | :x: | Not Sent
+Intermet Systems | iMet-4 | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark: | Not Sent
+Intermet Systems | iMet-54 | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark: | Not Sent
+Lockheed Martin | LMS6-400/1680 | :heavy_check_mark: | :x: | :x: | :x:
+Meisei | iMS-100 | :heavy_check_mark: | :x: | :x: | :x:
+Meteo-Radiy | MRZ (400 MHz) | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark: | :x:
+
+Support for other radiosondes may be added as required - please send us sondes to test with! If you have any information about telemetry formats, we'd love to hear from you (see our contact details below).
+
+Improvements from the upstream RS codebase will be merged into this codebase when/where appropriate. A big thanks to rs1729 for continuing to develop and improve these decoders, and working with us to make auto_rx decode *all* the radiosondes!
 
 ## Presentations
 * Linux.conf.au 2019 - https://www.youtube.com/watch?v=YBy-bXEWZeM
