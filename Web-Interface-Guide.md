@@ -68,6 +68,8 @@ Note that auto_rx does not support temperature/humidity data for all the radioso
 
 We make no claims about the accuracy of the data presented in these plots! As the Temperature and Humidity calculations are reverse engineered from the transmitter telemetry, they may not include calibration parameters, and so may not necessarily be suitable for serious meteorological analysis purposes. 
 
+Thanks to dfelix for their [skewt-js library](https://github.com/dfelix/skewt-js), without which this would have been *much* more difficult to implement...
+
 ### Downloading Log Files
 If you wish to save a copy of the log files, you can select radiosonde flights from the list (or 'Select All') and click the 'Download Log' button. A zip file containing the requested log files will be downloaded. Note that it may take some time to generate the zip file, especially if many flights have been selected.
 
