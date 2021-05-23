@@ -45,9 +45,6 @@ https://groups.google.com/forum/#!forum/radiosonde_auto_rx
 * [Mark Jessop](https://github.com/darksidelemm) - vk5qi@rfhead.net
 * [Michaela Wheeler](https://github.com/TheSkorm) - radiosonde@michaela.lgbt
 
-You can often find us in the #highaltitude IRC Channel on
-[Freenode](https://webchat.freenode.net/).
-
 ## Licensing Information
 All software within this repository is licensed under the GNU General Public License v3. Refer this repositories LICENSE file for the full license text.
 
