@@ -46,7 +46,7 @@ Radiosonde flights can be selected in the table by clicking on the row, or on th
 Click the 'Reset' button to clear all flight paths off the map. The 'Select All' button can be used to select all radiosonde flights, but be aware that plotting many hundreds of radiosonde flight paths can take a long time, and may make your browser tab unresponsive!
 
 ### Plotting 'Landing' Sites
-The 'Plot Landings' buttons plots the last observed position for every radiosonde observed by your station. This provides a rough idea of the coverage of your station.
+The 'Plot Landings' buttons plots the last observed position for every radiosonde observed by your station. This provides a rough idea of the coverage of your station. Note that this plots **all** landings observer by your station, and isn't affected by what is selected in the table.
 
 ![Landing Plot](https://rfhead.net/sondes/autorx/historical_landings.jpg)
 
