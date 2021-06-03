@@ -1,5 +1,13 @@
 This page attempts to keep a log of additions / changes to the [station.cfg](https://github.com/projecthorus/radiosonde_auto_rx/blob/master/auto_rx/station.cfg.example) file, so that users can add/modify the relevant settings instead of having to re-do their configuration from scratch.
 
+## Version 1.5.4 (in beta)
+* Added to [debugging] section:
+```
+# Save raw hexadecimal radiosonde frame data. This is useful to provide data for telemetry analysis.
+# Raw hex data is saved to the logging directory with a filename of format YYYYMMDD-HHMMSS_<type>_<freq>.raw
+save_raw_hex = False
+```
+
 ## Version 1.5.2
 * Removed some Habitat-specific settings, as Habitat uploading is now deprecated.
 * Re-named the frequency lists:
