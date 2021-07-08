@@ -276,6 +276,23 @@ $ sudo systemctl enable auto_rx.service
 $ sudo systemctl start auto_rx.service
 ```
 
+You can check on the status of the service by running:
+```
+$ sudo systemctl status auto_rx.service
+(which will produce output like:)
+● auto_rx.service - auto_rx
+   Loaded: loaded (/etc/systemd/system/auto_rx.service; enabled; vendor preset: enabled)
+   Active: active (running) since Wed 2021-07-07 22:11:31 UTC; 11h ago
+ Main PID: 18125 (python3)
+    Tasks: 12 (limit: 2062)
+   CGroup: /system.slice/auto_rx.service
+           └─18125 /usr/bin/python3 /home/pi/radiosonde_auto_rx/auto_rx/auto_rx.py -t 0 --systemlog
+
+Jul 08 09:44:50 sonderx auto_rx[18125]: 2021-07-08 09:44:50,123 INFO:Scanner #00000002 - Running frequency scan.
+Jul 08 09:45:00 sonderx auto_rx[18125]: 2021-07-08 09:45:00,242 INFO:Scanner #00000002 - Detected peaks on 2 frequencies (MHz): [401.5 402.5]
+Jul 08 09:45:26 sonderx auto_rx[18125]: 2021-07-08 09:45:26,163 INFO:Scanner #00000002 - Running frequency scan.
+```
+
 The log output can be viewed by running:
 ```
 $ sudo journalctl -u auto_rx.service -f -n
