@@ -64,6 +64,8 @@ docker run \
 ```
 Note that the above is one single command spread across multiple lines. Copy and paste it into your terminal.
 
+Once this is run, the auto_rx Docker image will automatically start on system boot.
+
 Substitute `~/radiosonde_auto_rx/station.cfg` and `~/radiosonde_auto_rx/log/` in the above command with the relevant local paths on your Docker host if not storing these in your home directory as per the above examples.
 
 `--restart="always"` will result in the container automatically restarting after a failure or host system reboot, so you don't need to run this command again unless updating the docker image (see below).
