@@ -6,6 +6,14 @@ This page attempts to keep a log of additions / changes to the [station.cfg](htt
 aprs_custom_comment = Clb=<vel_v> t=<temp> h=<humidity> p=<pressure> <freq> Type=<type> ser=<id> Radiosonde
 ```
 
+* Added an option for an experimental LMS6-1680 decode chain, in the Demodulator / Decoder Tweaks section:
+```
+# LMS6-1680 Decoder options:
+# False = Less CPU, possibly worse weak-signal performance.
+# True = Higher CPU (Pushing a RPi 3 to its limits), possibly better weak-signal performance.
+lms6-1680_experimental = False
+```
+
 ## Version 1.5.4
 * Added to [debugging] section (defaults to disabled if not present):
 ```
