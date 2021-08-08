@@ -14,6 +14,8 @@ aprs_custom_comment = Clb=<vel_v> t=<temp> h=<humidity> p=<pressure> <freq> Type
 lms6-1680_experimental = False
 ```
 
+* Remove `aprs_position_report` option from configuration file. By common convention radiosonde positions are uploaded as APRS objects, not as position reports, and using both can cause issues. 
+
 ## Version 1.5.4
 * Added to [debugging] section (defaults to disabled if not present):
 ```
