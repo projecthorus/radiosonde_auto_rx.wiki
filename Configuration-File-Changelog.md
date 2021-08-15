@@ -1,7 +1,7 @@
 This page attempts to keep a log of additions / changes to the [station.cfg](https://github.com/projecthorus/radiosonde_auto_rx/blob/master/auto_rx/station.cfg.example) file, so that users can add/modify the relevant settings instead of having to re-do their configuration from scratch.
 
 ## Version 1.5.5
-* It is highly recommended that users modify their `aprs_custom_comment` setting to include the 'uncompressed' radiosonde serial number.
+* It is highly recommended that users modify their `aprs_custom_comment` setting to include the 'uncompressed' radiosonde serial number. This involves adding `ser=<id>` into the comment string. I recommend using the following:
 ```
 aprs_custom_comment = Clb=<vel_v> t=<temp> h=<humidity> p=<pressure> <freq> Type=<type> ser=<id> Radiosonde
 ```
