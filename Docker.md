@@ -165,10 +165,7 @@ services:
     restart: always
     volumes:
       -  ~/radiosonde_auto_rx/station.cfg:/opt/auto_rx/station.cfg:ro
-      - radiosonde_auto_rx_logs:/opt/auto_rx/log
-
-volumes:
-  radiosonde_auto_rx_logs:
+      - ~/radiosonde_auto_rx/log/:/opt/auto_rx/log
 ```
 
 `station.cfg` should be configured as per [Configuration-Settings](Configuration-Settings). An example `station.cfg` can be found [here](https://raw.githubusercontent.com/projecthorus/radiosonde_auto_rx/master/auto_rx/station.cfg.example). The above path (`~/radiosonde_auto_rx/station.cfg`) should be updated to reflect the location of `station.cfg` on your Docker host.
