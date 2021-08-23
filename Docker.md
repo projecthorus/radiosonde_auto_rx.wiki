@@ -164,7 +164,7 @@ services:
     network: host
     restart: always
     volumes:
-      -  ~/radiosonde_auto_rx/station.cfg:/opt/auto_rx/station.cfg:ro
+      - ~/radiosonde_auto_rx/station.cfg:/opt/auto_rx/station.cfg:ro
       - ~/radiosonde_auto_rx/log/:/opt/auto_rx/log
 ```
 
