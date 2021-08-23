@@ -168,6 +168,8 @@ services:
       - ~/radiosonde_auto_rx/log/:/opt/auto_rx/log
 ```
 
-`station.cfg` should be configured as per [Configuration-Settings](Configuration-Settings). An example `station.cfg` can be found [here](https://raw.githubusercontent.com/projecthorus/radiosonde_auto_rx/master/auto_rx/station.cfg.example). The above path (`~/radiosonde_auto_rx/station.cfg`) should be updated to reflect the location of `station.cfg` on your Docker host.
+`station.cfg` should be configured as per [Configuration-Settings](Configuration-Settings). An example `station.cfg` can be found [here](https://raw.githubusercontent.com/projecthorus/radiosonde_auto_rx/master/auto_rx/station.cfg.example).
+
+Substitute `~/radiosonde_auto_rx/station.cfg` and `~/radiosonde_auto_rx/log/` in the above configuration with the relevant local paths on your Docker host if not storing these in your home directory as per the above examples.
 
 For help getting started with Docker Compose, @mikenye's [ADS-B Reception, Decoding & Sharing with Docker](https://mikenye.gitbook.io/ads-b/setting-up-the-host-system/install-docker-compose) guide is a great resource.
