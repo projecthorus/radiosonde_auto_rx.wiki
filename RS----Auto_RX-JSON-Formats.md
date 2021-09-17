@@ -82,6 +82,8 @@ $ python3 auto_rx.py -m UDP -f 403.000
 ```
 Note that the frequency value will be used when sending data off to SondeHub. Don't worry too much about it though, as this value is overridden if any incoming UDP data contains a 'freq' field (which it should).
 
+To see how auto_rx is handling each packet, include the `-v` option for more verbose output.
+
 ### Starting up decoders outside of auto_rx
 The following provides an example of starting up a decode chain outside of auto_rx, and feeding the output data from the decoder into auto_rx via netcat:
 
