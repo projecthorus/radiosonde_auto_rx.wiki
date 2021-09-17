@@ -10,9 +10,9 @@ These fields represent the bare minimum amount of data for a sonde position to b
 
 Field | Type | Description | Special Cases
 ------|------|-------------|--------------
-`id`  | string | Radiosonde Serial Number | iMet sondes do not provide a serial number, and so the ID field is just set to 'iMet'. auto_rx [generates a serial number](https://github.com/projecthorus/radiosonde_auto_rx/wiki/Model-Specific-Notes#intermet-imet-1--imet-4) based on launch time and transmit frequency. DFM sondes do not regularly transmit their serial number, and so before the serial number is observed the RS decoder will output an invalid serial number, resulting in auto_rx ignoring the packet. Ideally this number should be unique over the entire flight, but for some sondes this isn't always the case.
-`frame` | int | Frame Number | The overflow point for the frame numbers varies between sonde types. Some sondes (M10/M20) do not transmit a frame number at all, and so a unix timestamp (seconds since epoch) is provided in its place.
-`datetime` | string | Date/Time from the sonde's GPS. Usually as `YYYY-MM-DDTHH:MM:SS.SSSZ` format. | auto_rx uses the dateutil `parse` function to decode the time, and so is fairly tolerant to variations in time format. iMet sondes do not transmit date, and so only time (`HH:MM:SSZ`) is provided. auto_rx adds on the date portion.
+`id`  | string | Radiosonde Serial Number | iMet sondes do not provide a serial number, and so the ID field is just set to 'iMet'. auto_rx [generates a serial number](https://github.com/projecthorus/radiosonde_auto_rx/wiki/Model-Specific-Notes#intermet-imet-1--imet-4) based on launch time and transmit frequency. DFM sondes do not regularly transmit their serial number, and so before the serial number is observed the RS decoder will output an invalid serial number (DFM-xxxxxxx), resulting in auto_rx ignoring the packet. 
+`frame` | int | Frame Number | The overflow point for the frame numbers varies between sonde types. Some sondes (M10/M20) do not transmit a frame number at all, and so a unix timestamp (seconds since epoch) is provided in its place. Ideally this number should be unique over the entire flight, but for some sondes this isn't always the case.
+`datetime` | string | Date/Time from the sonde's GPS. Usually as `YYYY-MM-DDTHH:MM:SS.SSSSSSZ` format. | auto_rx uses the dateutil `parse` function to decode the time, and so is fairly tolerant to variations in time format. iMet and LMS6 sondes do not transmit date, and so only time (`HH:MM:SSZ`) is provided. auto_rx adds on the date portion.
 `lat` | float | Latitude (decimal degrees) |
 `lon` | float | Longitude (decimal degrees) |
 `alt` | float | Altitude (metres) |
@@ -21,34 +21,37 @@ Field | Type | Description | Special Cases
 
 Field | Type | Description | Default Value | Special Cases
 ------|------|-------------|---------------|--------------
-`type` | string | Radiosonde type provided by the decoder | Based on the decoder which was started. | 
-`subtype` | string | If known, the specific model of radiosonde being decoded. Mainly used | None | RS41 subtypes are provided as a string, DFM subtypes are provided as a hex code, decoded [here](https://github.com/projecthorus/radiosonde_auto_rx/blob/master/auto_rx/autorx/sonde_specific.py#L85).
-`temp` | float | Measured Temperature (deg C) | -273.0 | 
-`humidity` | float | Measured Relative Humidity (%) | -1 |
-`pressure` | float | Measured Pressure (hPa) | -1 |
+`type` | string | Radiosonde type provided by the decoder | Based on the decoder which was started. |
+`subtype` | string | If known, the specific model of radiosonde being decoded. Mainly used | None | RS41 subtypes are provided as a string (e.g. RS41-SGP), DFM subtypes are provided as a hex code, decoded [here](https://github.com/projecthorus/radiosonde_auto_rx/blob/master/auto_rx/autorx/sonde_specific.py#L85).
+`temp` | float | Measured Temperature (deg C) | -273.0 | A value of -273.0 is interpreted as invalid data, and is not passed on to SondeHub.
+`humidity` | float | Measured Relative Humidity (%) | -1 | A value of -1 is interpreted as invalid data, and is not passed on to SondeHub.
+`pressure` | float | Measured Pressure (hPa) | -1 | A value of -1 is interpreted as invalid data, and is not passed on to SondeHub.
 `vel_h` | float | Horizontal Velocity (m/s) | 0.0 |
 `vel_v` | float | Vertical Velocity (m/s) | 0.0 |
-`heading` | float | Heading (degrees True) | 0.0 |
+`heading` | float | Heading (degrees True) | 0.0 | Note that this is the direction of travel of the sonde, not the wind direction.
 `sats` | int | Number of SVs used in position solution | 0 |
 `batt` | float | Battery Voltage (volts) | 0.0 |
-`bt` | int | RS41 burst-timer value, in seconds | None | 
+`bt` | int | RS41 burst-timer value, in seconds | None | Counts down to 0 after burst. 
+`aux` | string | RS41 XDATA, provided as a hexadecimal string | |
 `encrypted` | bool | Flag to indicate if incoming telemetry is encrypted (e.g. RS41-SGM) | None | If this is set to True, the current frequency is locked out for 2 hours. 
-`freq` | int | Centre frequency of the radiosonde signal, supplied in kHz. If supplied, this will be used instead of any frequency information auto_rx may already have.
+`freq` | int | Centre frequency of the radiosonde signal, supplied in **kHz**. If supplied, this will be used instead of any frequency information auto_rx may already have.
 
 
 ## Radiosonde Types and known Subtypes
 
+The following table shows the type codes recognised by auto_rx, and what decoder is used for each.
+
 Type Code | Name | Decoder | Subtypes 
 ----------|------|---------|----------
 RS41 | Vaisala RS41 | rs41mod | RS41-SG, RS41-SGP (Pressure Sensor), RS41-SGM (Military)
-RS92 | Vaisala RS92 | rs92mod |
+RS92 | Vaisala RS92 | rs92mod | RS92-SGP, RS92-NGP
 DFM | Graw DFM06/DFM09/DFM17 | dfm09mod | DFM06, DFM09, DFM17
 M10 | Meteomodem M10 | m10mod |
 M20 | Meteomodem M20 | mXXmod |
-IMET4 | Intermet iMet-1AB / iMet-4 | imet1rs_dft |
-IMET5 | Intermet Systems iMet-50/iMet-54 | imet54mod |
+IMET | Intermet iMet-1AB / iMet-4 | imet1rs_dft | (Note that dft_detect returns IMET4.)
+IMET5 | Intermet Systems iMet-50/iMet-54 | imet54mod | iMet-54, iMet-50
 MK2LMS | Lockheed Martin Sippican LMS6 - 1680 MHz Variant | mk2mod |
-LMS6 | Lockheed Martin Sippican LMS6 - 400 MHz Variant | lms6Xmod | LMS6, LMSX (possible new replacement for the LMS6)
+LMS6 | Lockheed Martin Sippican LMS6 - 403 MHz Variant | lms6Xmod | LMS6-403, LMS6-403-2, LMSX-403 (possible new replacement for the LMS6)
 MEISEI | Meisei iMS100 / RS11G | meisei100mod | IMS100, RS11G
 MRZ | Meteo-Radiy MRZ | mp3h1mod | 
 
