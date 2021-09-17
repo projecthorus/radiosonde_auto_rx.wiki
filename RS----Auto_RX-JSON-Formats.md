@@ -33,6 +33,7 @@ Field | Type | Description | Default Value | Special Cases
 `batt` | float | Battery Voltage (volts) | 0.0 |
 `bt` | int | RS41 burst-timer value, in seconds | None | 
 `encrypted` | bool | Flag to indicate if incoming telemetry is encrypted (e.g. RS41-SGM) | None | If this is set to True, the current frequency is locked out for 2 hours. 
+`freq` | int | Centre frequency of the radiosonde signal, supplied in kHz. If supplied, this will be used instead of any frequency information auto_rx may already have.
 
 
 ## Radiosonde Types and known Subtypes
@@ -48,4 +49,44 @@ IMET | Intermet iMet-1AB / iMet-4 | imet1rs_dft |
 MK2LMS | Lockheed Martin Sippican LMS6 - 1680 MHz Variant | mk2a_lms1680 |
 LMS6 | Lockheed Martin Sippican LMS6 - 400 MHz Variant | lms6Xmod | LMS6, LMSX (possible new replacement for the LMS6)
 MEISEI | Meisei iMS100 / RS11G | meisei100mod | IMS100, RS11G
+
+## auto_rx 'UDP Mode' Configuration
+In this mode, auto_rx listens for JSON data in the above described format on UDP port 50000 (one JSON object per UDP packet). This is useful if you want to run the decoders separately, or experiment with running multiple decoders at once.
+
+Entering this mode require a few configuration adjustments, and then adjustments to how auto_rx is started.
+
+Within your station.cfg file, you will need to set your SDR device ID to 'TCP001', e.g.:
+```
+# Individual SDR Settings. 
+[sdr_1]
+# Device Index / Serial
+#	If using a single RTLSDR, set this value to 0
+#	If using multiple SDRs, you MUST allocate each SDR a unique serial number using rtl_eeprom
+#	i.e. to set the serial number of a (single) connected RTLSDR: rtl_eeprom -s 00000002
+#	Then set the device_idx below to 00000002, and repeat for the other [sdr_n] sections below
+#
+#   For the special case when auto_rx is used entirely with a JSON-via-UDP input, set the below to TCP001
+#   This will bypass all RTLSDR checks and allow auto_rx to continue running.
+device_idx = TCP001
+```
+All other settings are configured as normal.
+
+Then, to start up auto_rx in UDP mode, run it with:
+```
+$ python3 auto_rx.py -m UDP -f 403.000
+```
+Note that the frequency value will be used when sending data off to SondeHub. Don't worry too much about it though, as this value is overridden if any incoming UDP data contains a 'freq' field (which it should).
+
+### Starting up decoders outside of auto_rx
+The following provides an example of starting up a decode chain outside of auto_rx, and feeding the output data from the decoder into auto_rx via netcat:
+
+```
+rtl_fm -p 0 -d 0 -M raw -F9 -s 48000 -f 401488000 2>/dev/null |./fsk_demod --cs16 -b 1200 -u 22800 -s 2 48000 4800 - - | ./rs41mod --ptu2 --json --softin -i --jsn_cfq 401500000 | nc -u localhost 50000
+```
+
+Breaking this apart a little, we have a few commands piped together:
+* rtl_fm, producing signed 16-bit IQ output (the 'raw' option), at 48 kHz sample rate, tuned 12 kHz below the expected sonde centre frequency (401.5 MHz)
+* fsk_demod, configured to accept that IQ input (`--cs16`), and look for a 4800 baud signal between +1200 and +22800 Hz. The demod is configured to output soft-symbols (floating point values between -1.0 and +1.0) via the `-s` option.
+* rs41mod, which accepts the soft-symbols (`--softin -i`) calculates PTU data (pressure/temp/humidity, via the `--ptu2` flag), and outputs JSON data to stdout (`--json`). We also tell the decoder what the centre frequency of the incoming signal is (`--jsn_cfg 401500000`) so it can include this in the UDP packets.
+
 
