@@ -89,4 +89,21 @@ Breaking this apart a little, we have a few commands piped together:
 * fsk_demod, configured to accept that IQ input (`--cs16`), and look for a 4800 baud signal between +1200 and +22800 Hz. The demod is configured to output soft-symbols (floating point values between -1.0 and +1.0) via the `-s` option.
 * rs41mod, which accepts the soft-symbols (`--softin -i`) calculates PTU data (pressure/temp/humidity, via the `--ptu2` flag), and outputs JSON data to stdout (`--json`). We also tell the decoder what the centre frequency of the incoming signal is (`--jsn_cfg 401500000`) so it can include this in the UDP packets.
 
+### Performing a Radiosonde Detection
+To know which decoder to start up, you need to know what radiosonde type you are listening to! Sometimes you will know this in advance (e.g. scheduled launches from a known launch site), other times not so much (which is why auto_rx exists in the first place...). You can use the `dft_detect` utility to determine what you are listening to:
+```
+$ rtl_fm -p 0 -d 0 -M raw -F9 -s 48000 -f 401500000 2>/dev/null |./dft_detect -t 5 --iq --bw 20 --dc - 48000 16
+RS41: 0.9874 , +313.3Hz
+```
 
+In this example there is a RS41 within the receiver passband, with a centre frequency at ~+313 Hz. The `0.9874` number is a 'correlation score', indicating how well the detector was able to match the RS41 header to the received signal.
+
+While the rtl_fm argument is pretty similar to what is used in the RS41 decoding example earlier, note that we have tuned to the centre frequency of the radiosonde signal, not the -12 kHz offset frequency we used to decode.
+
+The argument to dft_detect are as follows:
+* `-t 5` - Only run the detection processes for 5 seconds. This is long enough to reliably detect any radiosonde type.
+* `--iq` - Accept IQ input
+* `--bw 20` - Filter the input to a 20 kHz bandwidth.
+* `--dc` - Apply a DC-blocking filter to the input.
+* `-` - Take input from stdin
+* `48000 16` - Informs the decoder that the input sample rate is 48 kHz, with 16-bit samples.
