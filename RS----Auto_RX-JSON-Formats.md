@@ -83,7 +83,9 @@ Note that the frequency value will be used when sending data off to SondeHub. Do
 The following provides an example of starting up a decode chain outside of auto_rx, and feeding the output data from the decoder into auto_rx via netcat:
 
 ```
-rtl_fm -p 0 -d 0 -M raw -F9 -s 48000 -f 401488000 |./fsk_demod --cs16 -b 1200 -u 22800 -s 2 48000 4800 - - | ./rs41mod --ptu2 --json --softin -i --jsn_cfq 401500000 | nc -u localhost 50000
+rtl_fm -p 0 -d 0 -M raw -F9 -s 48000 -f 401488000 | \
+./fsk_demod --cs16 -b 1200 -u 22800 -s 2 48000 4800 - - | \
+./rs41mod --ptu2 --json --softin -i --jsn_cfq 401500000 | nc -u localhost 50000
 ```
 
 Breaking this apart a little, we have a few commands piped together:
@@ -113,10 +115,10 @@ The argument to dft_detect are as follows:
 The radiosonde types detected by dft_detect are presented in the 'Radiosonde Types and known Subtypes' further above.
 
 ### Other Decoder Startup Examples
-The following points show some examples of starting up a decoder for different types of radiosondes. In all cases the sonde frequency is assumed to be 401.5 MHz.
+The following points show some examples of starting up a decoder for different types of radiosondes. In all cases the sonde frequency is assumed to be 401.5 MHz. Append `| nc -u localhost 50000` to feed data into auto_rx.
 
 * LMS6-403: `rtl_fm -p 0 -d 0 -M raw -F9 -s 48000 -f 401488000 |./fsk_demod --cs16 -b 1200 -u 22800 -s 2 48000 4800 - - | ./lms6Xmod --json --softin --vit2 -i -r --jsn_cfq 401500000`
 * iMet-4: `rtl_fm -p 0 -d 0 -M fm -F9 -s 15k -f 401500000 | sox -t raw -r 15k -e s -b 16 -c 1 - -r 48000 -b 8 -t wav - highpass 20 |./imet1rs_dft --json -r --jsn_cfq 401500000`
   * Note that this decoder requires FM-demodulated audio input, and the 'sox' utility is used to perform some audio filtering and resampling.
 * DFM: `rtl_fm -p 0 -d 0 -M raw -F9 -s 50000 -f 401487500 |./fsk_demod --cs16 -b 1250 -u 23750 -s 2 50000 2500 - - | ./dfm09mod -vv --ecc --json --dist --auto --softin -i -R --jsn_cfq 401500000`
-  * Note the different sample rates used (targeting a multiple of the baud rate, in this case 2500 baud)
+  * Note the different sample rates used (targeting a multiple of the baud rate, in this case 2500 baud).
