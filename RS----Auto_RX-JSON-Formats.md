@@ -35,6 +35,7 @@ Field | Type | Description | Default Value | Special Cases
 `aux` | string | RS41 XDATA, provided as a hexadecimal string | |
 `encrypted` | bool | Flag to indicate if incoming telemetry is encrypted (e.g. RS41-SGM) | None | If this is set to True, the current frequency is locked out for 2 hours. 
 `freq` | int | Centre frequency of the radiosonde signal, supplied in **kHz**. If supplied, this will be used instead of any frequency information auto_rx may already have.
+`tx_frequency` | int | Frequency of the radiosonde transmission, as determined from information in the telemetry, in **kHz**.
 
 
 ## Radiosonde Types and known Subtypes
