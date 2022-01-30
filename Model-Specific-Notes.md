@@ -14,4 +14,5 @@ As a way around this issue, auto_rx generates a unique ID for each received iMet
 
 These two bits of information are concatenated, and a SHA256 hash is calculated. The last 8 characters of the hash are used for the Sondehub ID, and the last 5 for the APRS callsign. The code that calculates the ID is [available here](https://github.com/projecthorus/radiosonde_auto_rx/blob/v1.0.1/auto_rx/autorx/sonde_specific.py#L53).
 
+**Warning - iMet-1 sondes increment their frame counter twice every second, vs once per second for iMet-4 sondes. This needs to be detected and compensated for when calculating the power-on time. Refer [here](https://github.com/projecthorus/radiosonde_auto_rx/blob/testing/auto_rx/autorx/decode.py#L1344) for the algorithm used.**
 
