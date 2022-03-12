@@ -112,7 +112,7 @@ Restarting the container is useful for picking up changes to `station.cfg`.
 docker restart radiosonde_auto_rx
 ```
 
-### 2.3. Stoping the container
+### 2.3. Stopping the container
 
 ```sh
 docker stop radiosonde_auto_rx
