@@ -18,7 +18,7 @@ git checkout testing
 
 * spyserver_client needs to be complied and copied into auto_rx dir
 ```
-apt-get install libsamplerate
+apt-get install libsamplerate0-dev
 git clone https://github.com/miweber67/spyserver_client
 cd spyserver_client
 make
