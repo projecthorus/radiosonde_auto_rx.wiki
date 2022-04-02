@@ -1,7 +1,10 @@
 **WARNING: Multi-Channel Decoding is extremely experimental.**
+* **It is not finished.**
+* **It will probably break.**
+* **It may have performance issues.**
 
 ## Setup
-* Have to install the 'long' way for now.
+* Have to install the 'long' way for now: https://github.com/projecthorus/radiosonde_auto_rx/wiki#4-setup--configuration---native
 * Use my testing branch:
 ```
 git clone https://github.com/darksidelemm/radiosonde_auto_rx.git
