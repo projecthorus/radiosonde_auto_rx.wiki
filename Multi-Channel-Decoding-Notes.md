@@ -3,6 +3,7 @@
 * **It will probably break.**
 * **It may have performance issues.**
 * **The web interface is not set up well for this (SDR listing up the top is a mess)**
+* **The Spyserver Client takes ages to connect and start getting samples, so scanning is very slow.**
 
 ## Hardware
 * One RTLSDR
