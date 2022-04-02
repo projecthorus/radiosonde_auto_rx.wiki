@@ -4,6 +4,11 @@
 * **It may have performance issues.**
 * **The web interface is not set up well for this (SDR listing up the top is a mess)**
 
+## Hardware
+* One RTLSDR
+* One Airspy Mini
+* RF splitter, to connect both to one antenna.
+
 ## Setup
 * Have to install the 'long' way for now: https://github.com/projecthorus/radiosonde_auto_rx/wiki#4-setup--configuration---native
 * Use my testing branch:
@@ -18,6 +23,7 @@ git checkout testing
   * `allow_control = 0`
   * `initial_frequency = 403000000`
   * Set `initial_gain` to something correct. Might need to test with SDR# to get that right.
+  * While we're not getting spectrum data from the SpyServer, the fft_fps and fft_bin_bits can be wound right back to save CPU (e.g. fft_bin_bits to 8, fft_fps to 5). This may need to be set back when we start using the spyserver for spectrum data.
   * Test SpyServer is working with a client like SDR# or SDR++
 
 * spyserver_client needs to be complied and copied into auto_rx dir
