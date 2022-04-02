@@ -1,0 +1,34 @@
+**WARNING: Multi-Channel Decoding is extremely experimental.**
+
+## Setup
+* Have to install the 'long' way for now.
+* Use my testing branch:
+```
+git clone https://github.com/darksidelemm/radiosonde_auto_rx.git
+cd radiosonde_auto_rx
+git checkout testing
+```
+
+* Needs an Airspy SpyServer running.
+  * `maximum_clients = 20`
+  * `allow_control = 0`
+  * `initial_frequency = 403000000`
+  * Set `initial_gain` to something correct. Might need to test with SDR# to get that right.
+  * Test SpyServer is working with a client like SDR# or SDR++
+
+* spyserver_client needs to be complied and copied into auto_rx dir
+```
+apt-get install libsamplerate
+git clone https://github.com/miweber67/spyserver_client
+cd spyserver_client
+make
+cp ss_client ~/radiosonde_auto_rx/auto_rx/ss_iq
+```
+
+* No Spectrum support when receiving using a SpyServer. A RTLSDR needs to be connected to the same antenna to be able to get spectrum data. 
+  * Gain/device settings hardcoded in here: https://github.com/darksidelemm/radiosonde_auto_rx/blob/testing/auto_rx/autorx/sdr_wrappers.py#L350
+
+## Configuration
+* sdr_type to `SpyServer`
+* sdr_quantity to maybe 5 to start with. Need to watch CPU usage.
+* Set Search [min/max frequency](https://github.com/darksidelemm/radiosonde_auto_rx/blob/testing/auto_rx/station.cfg.example#L109) to *within* the available range of the SpyServer with a fixed centre freq.
