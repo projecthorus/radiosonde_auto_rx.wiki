@@ -2,6 +2,7 @@
 * **It is not finished.**
 * **It will probably break.**
 * **It may have performance issues.**
+* **The web interface is not set up well for this (SDR listing up the top is a mess)**
 
 ## Setup
 * Have to install the 'long' way for now: https://github.com/projecthorus/radiosonde_auto_rx/wiki#4-setup--configuration---native
