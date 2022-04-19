@@ -6,7 +6,6 @@
 * **The Spyserver Client takes ages to connect and start getting samples, so scanning is very slow.**
 
 ## Hardware
-* One RTLSDR
 * One Airspy Mini
 * RF splitter, to connect both to one antenna.
 
@@ -23,8 +22,10 @@ git checkout testing
   * `maximum_clients = 20`
   * `allow_control = 0`
   * `initial_frequency = 403000000`
-  * Set `initial_gain` to something correct. Might need to test with SDR# to get that right.
-  * While we're not getting spectrum data from the SpyServer, the fft_fps and fft_bin_bits can be wound right back to save CPU (e.g. fft_bin_bits to 8, fft_fps to 5). This may need to be set back when we start using the spyserver for spectrum data.
+  * Set `initial_gain` to something correct. Might need to test with SDR# to get that right. About 17 seems ok with no preamp.
+  * Have tested with the following fft settings:
+    * fft_fps = 5
+    * fft_bin_bits = 14   (Results in ~300 Hz bin bandwidth)
   * Test SpyServer is working with a client like SDR# or SDR++
 
 * spyserver_client needs to be complied and copied into auto_rx dir
@@ -32,14 +33,14 @@ git checkout testing
 apt-get install libsamplerate0-dev
 git clone https://github.com/miweber67/spyserver_client
 cd spyserver_client
+git checkout fft_fixing     # Temporary! 
 make
 cp ss_client ~/radiosonde_auto_rx/auto_rx/ss_iq
+cp ss_client ~/radiosonde_auto_rx/auto_rx/ss_power
 ```
 
-* No Spectrum support when receiving using a SpyServer. A RTLSDR needs to be connected to the same antenna to be able to get spectrum data. 
-  * Gain/device settings hardcoded in here: https://github.com/darksidelemm/radiosonde_auto_rx/blob/testing/auto_rx/autorx/sdr_wrappers.py#L350
 
 ## Configuration
 * sdr_type to `SpyServer`
 * sdr_quantity to maybe 5 to start with. Need to watch CPU usage.
-* Set Search [min/max frequency](https://github.com/darksidelemm/radiosonde_auto_rx/blob/testing/auto_rx/station.cfg.example#L109) to *within* the available range of the SpyServer with a fixed centre freq.
+* Set Search [min/max frequency](https://github.com/darksidelemm/radiosonde_auto_rx/blob/testing/auto_rx/station.cfg.example#L109) needs to result in a centre frequency *exactly* the same as the initial frequency of the spyserver. If running 6 MHz bandwidth, set limits to initial_freq +/- 2.4 MHz.
