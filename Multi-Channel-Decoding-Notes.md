@@ -43,4 +43,5 @@ cp ss_client ~/radiosonde_auto_rx/auto_rx/ss_power
 ## Configuration
 * sdr_type to `SpyServer`
 * sdr_quantity to maybe 5 to start with. Need to watch CPU usage.
-* Set Search [min/max frequency](https://github.com/darksidelemm/radiosonde_auto_rx/blob/testing/auto_rx/station.cfg.example#L109) needs to result in a centre frequency *exactly* the same as the initial frequency of the spyserver. If running 6 MHz bandwidth, set limits to initial_freq +/- 2.4 MHz.
+* Set Search [min/max frequency](https://github.com/darksidelemm/radiosonde_auto_rx/blob/testing/auto_rx/station.cfg.example#L109) needs to result in a centre frequency *exactly* the same as the initial frequency of the spyserver. If running 6 MHz bandwidth, set limits to initial_freq +/- 2.4 MHz. Examples:
+  * For 403 MHz initial_frequency, use 400.6 and 405.4 MHz
