@@ -7,7 +7,8 @@
 
 ## Hardware
 * One Airspy Mini
-* RF splitter, to connect both to one antenna.
+* Antenna
+* Raspberry Pi 4, or similar class of SBC (or some other Intel machine I guess). I'm running 64-bit Raspbian on my RPi 4.
 
 ## Setup
 * Have to install the 'long' way for now: https://github.com/projecthorus/radiosonde_auto_rx/wiki#4-setup--configuration---native
