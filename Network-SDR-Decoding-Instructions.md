@@ -1,26 +1,43 @@
-**WARNING: Multi-Channel Decoding is extremely experimental.**
-* **It is not finished.**
-* **It will probably break.**
-* **It may have performance issues. (RPi 4 or better is required)**
+Ever wanted to decode *all* the sondes your station can see, simultaneously? With the new Network SDR support (Currently SpyServer only, though we plan to add support for the KA9Q server) in radiosonde_auto_rx v1.6.0, this is now possible! 
+
+However, some caveats:
+* **It is in very early development, and only limited testing has been performed of decoding many sondes simultaneously.**
+* **It uses a lot of CPU. You will need to be using a RPi 4 at minimum, running Raspbian 64-bit.**
+* **Scanning is currently quite slow, due to the long time it takes spyserver_client to connect.**
 * **The web interface is not set up well for this (SDR listing up the top is a mess)**
-* **The Spyserver Client takes ages to connect and start getting samples, so scanning is very slow.**
+* **It may break in interesting ways.**
+
+## Thanks
+Big thanks to the following people for making this possible:
+* miweber67 for making an open-source command-line [SpyServer Client](https://github.com/miweber67/spyserver_client)
+* Phil Karn KA9Q for developing an open source [network SDR server](https://github.com/ka9q/ka9q-radio) which will be supported soon.
 
 ## Hardware
-* One Airspy Mini (Airspy R2 may work, but you will probably need a lot more CPU)
-* Antenna
-* Raspberry Pi 4, or similar class of SBC (or some other Intel machine I guess).
+* One Airspy Mini (Airspy R2 may work, but you will probably need a lot more CPU to handle the wider bandwidth). Currently we only support connecting to one backend server, so you need to provide the frequency coverage you need with a single SDR.
+* An Antenna (and maybe a preamp?) - I'm hoping you've already had a radiosonde_auto_rx station running, so you have some idea on what is required here!
+* At the bare minimum, a Raspberry Pi 4, or similar class of SBC (or a faster Intel machine).
   * I *highly* recommend running the 64-bit version of Raspbian.
 
-## Setup
-* Have to install the 'long' way for now, as we need spyserver_client: https://github.com/projecthorus/radiosonde_auto_rx/wiki#4-setup--configuration---native
-* Use the testing branch:
+### Notes on Receive Bandwidth
+Pretty much all SDRs have a usable receive bandwidth which is smaller than the sample rate in use, due to passband filter rolloff. Typically, about 80% of the sample rate is usable. E.g. for a 6 MHz sample rate (the Airspy Mini's maximum), 4.8 MHz is usable. 
+
+So, this means that a Airspy Mini will *not* be able to cover the entirety of the 400-406 MHz radiosonde band. You will need to pick a centre frequency such that the frequency range covered is suitable for your area. Some examples:
+* 402.5 MHz Centre = 400.1 - 404.9 MHz centre (Suitable for use in Australia where sondes are generally found in 400-403 MHz)
+* 403 MHz Centre = 400.6 - 405.4 MHz
+
+## Setup - radiosonde_auto_rx
+As we need to add some extra binaries into the auto_rx directory to be able to connect to the SpyServer client, we have to install auto_rx the 'long' way for now: https://github.com/projecthorus/radiosonde_auto_rx/wiki#4-setup--configuration---native
+
+Use the testing branch when getting the source:
 ```
 git clone https://github.com/projecthorus/radiosonde_auto_rx.git
 cd radiosonde_auto_rx
 git checkout testing
 ```
 
-### Airspy SpyServer
+## Setup - Airspy SpyServer
+
+### AirSpy SpyServer
 Get it from here: https://airspy.com/download/
 Use the ARM64 version if you are running 64-bit Raspbian.
 
@@ -34,7 +51,9 @@ Recommended configuration settings:
     * fft_bin_bits = 14   (Results in ~300 Hz bin bandwidth)
   * Test SpyServer is working with a client like SDR# or SDR++
 
-* spyserver_client needs to be complied and copied into auto_rx dir
+### SpyServer Client
+spyserver_client needs to be complied and copied into auto_rx directory.
+
 ```
 apt-get install libsamplerate0-dev
 git clone https://github.com/miweber67/spyserver_client
@@ -44,10 +63,14 @@ cp ss_client ~/radiosonde_auto_rx/auto_rx/ss_iq
 cp ss_client ~/radiosonde_auto_rx/auto_rx/ss_power
 ```
 
-
-## Configuration
+### Configuration
+Use the station.cfg.example.network file as a starting point.
 
 * sdr_type to `SpyServer`
 * sdr_quantity to maybe 5 to start with. Need to watch CPU usage.
-* Set Search [min/max frequency](https://github.com/darksidelemm/radiosonde_auto_rx/blob/testing/auto_rx/station.cfg.example#L109) needs to result in a centre frequency *exactly* the same as the initial frequency of the spyserver. If running 6 MHz bandwidth, set limits to initial_freq +/- 2.4 MHz. Examples:
-  * For 403 MHz initial_frequency, use 400.6 and 405.4 MHz
+* Set the Search [min/max frequency](https://github.com/darksidelemm/radiosonde_auto_rx/blob/testing/auto_rx/station.cfg.example#L109) to roughly cover the range your SpyServer covers, though this range will be over-ridden by whatever the server is configured for.
+
+You can also use the `always_decode` option to start up persistent decoders, if you know the launch site(s) near you are always using the same frequency.
+
+## Setup - KA9Q Server
+TODO...
