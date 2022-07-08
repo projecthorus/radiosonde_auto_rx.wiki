@@ -7,7 +7,9 @@ However, some caveats:
 * **The web interface is not set up well for this (SDR listing up the top is a mess)**
 * **It may break in interesting ways.**
 
-## Thanks
+Currently auto_rx only supports connecting to a SpyServer instance. I am not entirely happy about this - SpyServer is closed source, and while there are open source implementations of the protocol, we are still subject to the developers whims, particularly in regard to what SDRs are supported. Phil Karn (KA9Q) has made significant development on a fully open source network SDR server which auto_rx should hopefully support soon.
+
+## Acknowledgements
 Big thanks to the following people for making this possible:
 * miweber67 for making an open-source command-line [SpyServer Client](https://github.com/miweber67/spyserver_client)
 * Phil Karn KA9Q for developing an open source [network SDR server](https://github.com/ka9q/ka9q-radio) which will be supported soon.
