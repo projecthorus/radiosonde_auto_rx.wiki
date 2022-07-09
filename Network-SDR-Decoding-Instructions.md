@@ -28,9 +28,9 @@ So, this means that a Airspy Mini will *not* be able to cover the entirety of th
 * 403 MHz Centre = 400.6 - 405.4 MHz
 
 ## Setup - radiosonde_auto_rx
-As we need to add some extra binaries into the auto_rx directory to be able to connect to the SpyServer client, we have to install auto_rx the 'long' way for now: https://github.com/projecthorus/radiosonde_auto_rx/wiki#4-setup--configuration---native
+The changes to support connections to Network SDRs are currently in the testing branch of radiosonde_auto_rx. If using the [Docker install method](https://github.com/projecthorus/radiosonde_auto_rx/wiki/Docker), replace 'latest' with 'testing' when using the `docker run` command.
 
-Use the testing branch when getting the source:
+If installing the ['long' way](https://github.com/projecthorus/radiosonde_auto_rx/wiki#4-setup--configuration---native), use the testing branch when getting the source:
 ```
 git clone https://github.com/projecthorus/radiosonde_auto_rx.git
 cd radiosonde_auto_rx
