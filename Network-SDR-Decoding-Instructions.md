@@ -30,6 +30,19 @@ So, this means that a Airspy Mini will *not* be able to cover the entirety of th
 ## Setup - radiosonde_auto_rx
 The changes to support connections to Network SDRs are currently in the testing branch of radiosonde_auto_rx. If using the [Docker install method](https://github.com/projecthorus/radiosonde_auto_rx/wiki/Docker), replace 'latest' with 'testing' when using the `docker run` command.
 
+e.g.:
+```sh
+docker run \
+  -d \
+  --name radiosonde_auto_rx \
+  --restart="always" \
+  --device=/dev/bus/usb \
+  --network=host \
+  -v ~/radiosonde_auto_rx/station.cfg:/opt/auto_rx/station.cfg:ro \
+  -v ~/radiosonde_auto_rx/log/:/opt/auto_rx/log/ \
+  ghcr.io/projecthorus/radiosonde_auto_rx:testing
+```
+
 If installing the ['long' way](https://github.com/projecthorus/radiosonde_auto_rx/wiki#4-setup--configuration---native), use the testing branch when getting the source:
 ```
 git clone https://github.com/projecthorus/radiosonde_auto_rx.git
@@ -55,9 +68,10 @@ Recommended configuration settings:
 
 ### SpyServer Client
 spyserver_client needs to be complied and copied into auto_rx directory.
+If you are using the docker install method, then this doesn't need to be done, as the docker image already includes spyserver_client.
 
 ```
-apt-get install libsamplerate0-dev
+sudo apt-get install libsamplerate0-dev
 git clone https://github.com/miweber67/spyserver_client
 cd spyserver_client
 make
@@ -66,7 +80,7 @@ cp ss_client ~/radiosonde_auto_rx/auto_rx/ss_power
 ```
 
 ### Configuration
-Use the station.cfg.example.network file as a starting point.
+Use the [station.cfg.example.network](https://github.com/projecthorus/radiosonde_auto_rx/blob/testing/auto_rx/station.cfg.example.network) file as a starting point.
 
 * sdr_type to `SpyServer`
 * sdr_quantity to maybe 5 to start with. Need to watch CPU usage.
