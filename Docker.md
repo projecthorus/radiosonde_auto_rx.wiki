@@ -102,6 +102,8 @@ docker run \
   ghcr.io/projecthorus/radiosonde_auto_rx:latest
 ```
 
+You can also switch to the testing branch of auto_rx by replacing `latest` with `testing` above.
+
 Make sure to check the [Configuration File Changelog](https://github.com/projecthorus/radiosonde_auto_rx/wiki/Configuration-File-Changelog) for changes you may need to make to your station.cfg file.
 
 ### 2.2. Restarting the container
