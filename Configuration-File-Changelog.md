@@ -1,5 +1,38 @@
 This page attempts to keep a log of additions / changes to the [station.cfg](https://github.com/projecthorus/radiosonde_auto_rx/blob/master/auto_rx/station.cfg.example) file, so that users can add/modify the relevant settings instead of having to re-do their configuration from scratch.
 
+## Version 1.6.0 (Beta)
+* Added Network-SDR Connection Options in `[sdr]` section. Refer the [example networked configuration](https://github.com/projecthorus/radiosonde_auto_rx/blob/testing/auto_rx/station.cfg.example.network#L16) for details.
+
+* Added to `[search_params]` section:
+```
+# always_decode - Always-running decoders. Only possible in a multi-SDR (or network-based SDR) system.
+# List must be in the form: [[401.5,"RS41"], [402.5,"DFM"], [400.5,"M10"], [400.5,"IMET"]]
+# Valid sonde types: RS41, RS92, DFM, M10, M20, IMET, IMET5, MK2LMS, LMS6, MEISEI, MRZ, MTS01
+always_decode = []
+```
+
+* Added to `[logging]` section:
+```
+# Enable logging of system-level logs to disk. 
+# This is the equivalent of starting auto_rx with the --systemlog option, but only takes effect after the config file is read.
+# These logs will end up in the log directory.
+save_system_log = False
+
+# Enable logging of debug messages. 
+# This is the equivalent of starting auto_rx with the -v option, but only takes effect after the config file is read.
+# This setting, in combination with save_system_log (above), can help provide detailed information when debugging
+# auto_rx operational issues.
+enable_debug_logging = False
+```
+
+* Added to `[advanced]` section:
+```
+# Paths to SpyServer client (https://github.com/miweber67/spyserver_client) utilities, for experimental SpyServer Client support
+# At the moment we assume these are in the auto_rx directory.
+ss_iq_path = ./ss_iq
+ss_power_path = ./ss_power
+```
+
 ## Version 1.5.5
 * It is highly recommended that users modify their `aprs_custom_comment` setting to include the 'uncompressed' radiosonde serial number. This involves adding `ser=<id>` into the comment string. I recommend using the following:
 ```
