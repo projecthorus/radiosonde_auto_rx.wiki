@@ -60,7 +60,7 @@ Use the ARM64 version if you are running 64-bit Raspbian.
 
 Recommended configuration settings:
   * `maximum_clients = 20`
-  * `allow_control = 0`
+  * `allow_control = 0` (This one is important! If this is set to 1, auto_rx will eventually error out)
   * `initial_frequency = 403000000` (This will result in coverage from 400.1 to 404.9 MHz with a Airspy Mini)
   * Set `initial_gain` to something correct. Might need to test with SDR# to get that right. About 17 seems ok with no preamp.
   * Have tested with the following fft settings (to reduce CPU usage a bit):
