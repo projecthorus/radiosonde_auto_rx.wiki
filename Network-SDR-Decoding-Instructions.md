@@ -1,13 +1,13 @@
 Ever wanted to decode *all* the sondes your station can see, simultaneously? With the new Network SDR support (Currently SpyServer only, though we plan to add support for the KA9Q server) in radiosonde_auto_rx v1.6.0, this is now possible! 
 
 However, some caveats:
-* **It is in very early development, and only limited testing has been performed of decoding many sondes simultaneously.**
 * **It uses a lot of CPU. You will need to be using a RPi 4 at minimum, running Raspbian 64-bit.**
   * If using a RPi4, you will need active cooling, else your RPi will overheat and under-clock very quickly, causing things to break. 
   * If you have an old Intel CPU machine around (i3, i5, etc), then that will probably perform better than any RPi.
 * **Scanning is currently quite slow, due to the long time it takes spyserver_client to connect.**
 * **The web interface is not set up well for this (SDR listing up the top is a mess)**
 * **It may break in interesting ways.**
+* **There are known issues with SpyServer refusing connections after some time (can be days to weeks of operation).**
 
 Currently auto_rx only supports connecting to a SpyServer instance. I am not entirely happy about this - SpyServer is closed source, and while there are open source implementations of the protocol, we are still subject to the developers whims, particularly in regard to what SDRs are supported. Phil Karn (KA9Q) has made significant development on a fully open source network SDR server which auto_rx should hopefully support soon.
 
@@ -22,12 +22,14 @@ Big thanks to the following people for making this possible:
 * At the bare minimum, a Raspberry Pi 4, or similar class of SBC (or a faster Intel machine).
   * I *highly* recommend running the 64-bit version of Raspbian.
 
-### Notes on Receive Bandwidth
+### Notes on Receive Bandwidth & Coverage
 Pretty much all SDRs have a usable receive bandwidth which is smaller than the sample rate in use, due to passband filter rolloff. Typically, about 80% of the sample rate is usable. E.g. for a 6 MHz sample rate (the Airspy Mini's maximum), 4.8 MHz is usable. 
 
 So, this means that a Airspy Mini will *not* be able to cover the entirety of the 400-406 MHz radiosonde band. You will need to pick a centre frequency such that the frequency range covered is suitable for your area. Some examples:
 * 402.5 MHz Centre = 400.1 - 404.9 MHz centre (Suitable for use in Australia where sondes are generally found in 400-403 MHz)
 * 403 MHz Centre = 400.6 - 405.4 MHz
+
+The `min_freq` and `max_freq` configuration settings must be set to either be the same as these band edges, or 'inside' them. While the scan plot on the web interface will show the entire SDR bandwidth, any peaks outside the range `min_freq` to `max_freq` will be dropped.
 
 ## Setup - radiosonde_auto_rx
 The changes to support connections to Network SDRs are currently in the testing branch of radiosonde_auto_rx. If using the [Docker install method](https://github.com/projecthorus/radiosonde_auto_rx/wiki/Docker), replace 'latest' with 'testing' when using the `docker run` command.
@@ -85,8 +87,8 @@ cp ss_client ~/radiosonde_auto_rx/auto_rx/ss_power
 Use the [station.cfg.example.network](https://github.com/projecthorus/radiosonde_auto_rx/blob/testing/auto_rx/station.cfg.example.network) file as a starting point.
 
 * sdr_type to `SpyServer`
-* sdr_quantity to maybe 5 to start with. Need to watch CPU usage.
-* Set the Search [min/max frequency](https://github.com/darksidelemm/radiosonde_auto_rx/blob/testing/auto_rx/station.cfg.example#L109) to roughly cover the range your SpyServer covers, though this range will be over-ridden by whatever the server is configured for.
+* sdr_quantity to maybe 5 to start with. 
+* Set the Search [min/max frequency](https://github.com/projecthorus/radiosonde_auto_rx/blob/testing/auto_rx/station.cfg.example#L113) to be either the same range as your SpyServer will cover, or narrower. Any peaks detected outside of this range will be discarded.
 
 You can also use the `always_decode` option to start up persistent decoders, if you know the launch site(s) near you are always using the same frequency.
 
