@@ -86,6 +86,13 @@ $ cd ~/radiosonde_auto_rx/auto_rx/
 $ python3 -m autorx.email_notification
 ```
 
+Users running auto_rx using Docker will need to gain a shell within the docker image:
+```
+$ docker exec -it radiosonde_auto_rx /bin/bash
+Then run:
+$ python3 -m autorx.email_notification
+```
+
 ## Sending Payload data to ChaseMapper / OziPlotter
 Payload position information can be emitted into the local network in two formats:
 * 'Horus UDP' messages, which are essentially JSON blobs emitted via UDP broadcast, and
