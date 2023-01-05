@@ -7,7 +7,7 @@ However, some caveats:
 * **Scanning is currently quite slow, due to the long time it takes spyserver_client to connect.**
 * **The web interface is not set up well for this (SDR listing up the top is a mess)**
 * **It may break in interesting ways.**
-* **There are known issues with SpyServer refusing connections after some time (can be days to weeks of operation).**
+* **There are known issues with SpyServer refusing connections after some time (can be days to weeks of operation... or not happen at all).**
 
 Currently auto_rx only supports connecting to a SpyServer instance. I am not entirely happy about this - SpyServer is closed source, and while there are open source implementations of the protocol, we are still subject to the developers whims, particularly in regard to what SDRs are supported. Phil Karn (KA9Q) has made significant development on a fully open source network SDR server which auto_rx should hopefully support soon.
 
