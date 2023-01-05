@@ -2,9 +2,9 @@ Ever wanted to decode *all* the sondes your station can see, simultaneously? Wit
 
 However, some caveats:
 * **It uses a lot of CPU. You will need to be using a RPi 4 at minimum, running Raspbian 64-bit.**
-  * If using a RPi4, you will need active cooling, else your RPi will overheat and under-clock very quickly, causing things to break. 
+  * If using a RPi4, you will need active cooling, else your RPi will overheat and under-clock very quickly, causing things to break. (This is true for a RPi4 in general however...)
   * If you have an old Intel CPU machine around (i3, i5, etc), then that will probably perform better than any RPi.
-* **Scanning is currently quite slow, due to the long time it takes spyserver_client to connect.**
+* **Scanning is currently quite slow, due to the long time it takes spyserver_client to connect.** (... however you'll now have a 'virtual SDR' dedicated to scanning continuously, so this isn't really a problem)
 * **The web interface is not set up well for this (SDR listing up the top is a mess)**
 * **It may break in interesting ways.**
 * **There are known issues with SpyServer refusing connections after some time (can be days to weeks of operation... or not happen at all).**
