@@ -56,7 +56,7 @@ git checkout testing
 ## Setup - Airspy SpyServer
 
 ### AirSpy SpyServer
-This guide (in particular Sections 3, 4 and 5) are a good introduction to setting up a SpyServer. If running 64-bit Raspbian (recommended!), use the ARM64 version of SpyServer, available here: https://airspy.com/downloads/spyserver-arm64.tgz
+[This guide](https://reeve.com/Documents/Articles%20Papers/Reeve_RPi_AirSpyServer.pdf) (in particular Sections 3, 4 and 5) are a good introduction to setting up a SpyServer. If running 64-bit Raspbian (recommended!), use the ARM64 version of SpyServer, available here: https://airspy.com/downloads/spyserver-arm64.tgz
 
 The following configuration settings in spyserver.config should be set as per the following notes:
   * `maximum_clients = 20`
