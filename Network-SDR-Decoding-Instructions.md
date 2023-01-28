@@ -56,22 +56,23 @@ git checkout testing
 ## Setup - Airspy SpyServer
 
 ### AirSpy SpyServer
-Get it from here: https://airspy.com/download/
-Use the ARM64 version if you are running 64-bit Raspbian.
+This guide (in particular Sections 3, 4 and 5) are a good introduction to setting up a SpyServer. If running 64-bit Raspbian (recommended!), use the ARM64 version of SpyServer, available here: https://airspy.com/downloads/spyserver-arm64.tgz
 
-Recommended configuration settings:
+The following configuration settings in spyserver.config should be set as per the following notes:
   * `maximum_clients = 20`
-  * `allow_control = 0` (This one is important! If this is set to 1, auto_rx will eventually error out)
+  * `allow_control = 0` (This one is important! If this is set to 1, auto_rx will eventually error out.)
   * `initial_frequency = 403000000` (This will result in coverage from 400.1 to 404.9 MHz with a Airspy Mini)
-  * Set `initial_gain` to something correct. Might need to test with SDR# to get that right. About 17 seems ok with no preamp.
-  * Have tested with the following fft settings (to reduce CPU usage a bit):
+  * `initial_gain` is a difficult one to set correctly without feedback. For an Airspy Mini / R2, start at 17, but test using a SpyServer client and see what gain works best for your situation (note that you will need to set `allow_control` back to 1 for the client to be able to change gains)
+  * The following FFT settings will help reduce CPU usage:
     * fft_fps = 5
     * fft_bin_bits = 14   (Results in ~300 Hz bin bandwidth)
-  * Test SpyServer is working with a client like SDR# or SDR++
+
+Once setup, confirm you can access the SpyServer using a client like SDR# or SDR++.
 
 ### SpyServer Client
 spyserver_client needs to be complied and copied into auto_rx directory.
-If you are using the docker install method, then this doesn't need to be done, as the docker image already includes spyserver_client.
+
+**If you are using the docker install method, then this doesn't need to be done, as the docker image already includes spyserver_client.**
 
 ```
 sudo apt-get install libsamplerate0-dev
