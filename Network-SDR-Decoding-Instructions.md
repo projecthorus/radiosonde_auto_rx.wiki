@@ -58,6 +58,8 @@ git checkout testing
 ### AirSpy SpyServer
 [This guide](https://reeve.com/Documents/Articles%20Papers/Reeve_RPi_AirSpyServer.pdf) (in particular Sections 3, 4 and 5) are a good introduction to setting up a SpyServer. If running 64-bit Raspbian (recommended!), use the ARM64 version of SpyServer, available here: https://airspy.com/downloads/spyserver-arm64.tgz
 
+Note that the SpyServer software does not necessarily need to be run on the same host as radiosonde_auto_rx.
+
 The following configuration settings in spyserver.config should be set as per the following notes:
   * `maximum_clients = 20`
   * `allow_control = 0` (This one is important! If this is set to 1, auto_rx will eventually error out.)
@@ -87,7 +89,7 @@ cp ss_client ~/radiosonde_auto_rx/auto_rx/ss_power
 Use the [station.cfg.example.network](https://github.com/projecthorus/radiosonde_auto_rx/blob/testing/auto_rx/station.cfg.example.network) file as a starting point.
 
 * sdr_type to `SpyServer`
-* sdr_quantity to maybe 5 to start with. 
+* sdr_quantity to maybe 5 to start with. Increase this once you have confidence in you platforms ability to run multiple decoders reliably.
 * Set the Search [min/max frequency](https://github.com/projecthorus/radiosonde_auto_rx/blob/testing/auto_rx/station.cfg.example#L113) to be either the same range as your SpyServer will cover, or narrower. Any peaks detected outside of this range will be discarded.
 
 You can also use the `always_decode` option to start up persistent decoders, if you know the launch site(s) near you are always using the same frequency.
