@@ -77,16 +77,28 @@ docker logs --tail 50 --follow radiosonde_auto_rx
 
 Once running, you can access the Web UI through `http://<docker-host>:5000`. If accessing a auto_rx instance running on a local machine, that address would be `http://localhost:5000`.
 
-### Debian / Raspbian Buster Users - IMPORTANT
+### Debian / Raspbian Buster/Stretch Users - IMPORTANT
 
-If you are running Debian or Raspbian Buster, there is a known library incompatibility issue which will cause our docker images to not run, and may result in errors along the lines of:
+If you are running Debian or Raspbian Buster (or even older), there is a known library incompatibility issue which will cause our docker images to not run, and may result in errors along the lines of:
 ```
 Fatal Python error: init_interp_main: can't initialize time
 Python runtime state: core initialized
 PermissionError: [Errno 1] Operation not permitted
 ```
+You can confirm you are experiencing this by running: `docker logs radiosonde_auto_rx`
 
-If you can't update to a more recent version of Raspbian (recommended!) then the solutions listed here should help resolve the issues: https://docs.linuxserver.io/faq#libseccomp
+If you can't update to a more recent version of Raspbian (please do...) then a quick solution is to log-in to the Raspberry Pi via SSH (or otherwise), and run the commands:
+```
+wget http://ftp.us.debian.org/debian/pool/main/libs/libseccomp/libseccomp-dev_2.5.1-1~bpo10+1_armhf.deb
+sudo dpkg -i libseccomp-dev_2.5.1-1~bpo10+1_armhf.deb
+```
+Note that the above URL is valid for 32-bit Raspbian, running on a RPI 2/3/4 and Zero W2 only. For stations running on an original Zero W, you will probably need to use this link: http://ftp.us.debian.org/debian/pool/main/libs/libseccomp/libseccomp-dev_2.5.1-1~bpo10+1_armel.deb (untested)
+
+Then, re-start the container by running:
+```
+docker stop radiosonde_auto_rx
+docker start radiosonde_auto_rx
+```
 
 ## 2. Other useful commands
 
