@@ -1,6 +1,6 @@
 This page attempts to keep a log of additions / changes to the [station.cfg](https://github.com/projecthorus/radiosonde_auto_rx/blob/master/auto_rx/station.cfg.example) file, so that users can add/modify the relevant settings instead of having to re-do their configuration from scratch.
 
-## Version 1.6.0 (Beta)
+## Version 1.6.0
 * Added Network-SDR Connection Options in `[sdr]` section. Refer the [example networked configuration](https://github.com/projecthorus/radiosonde_auto_rx/blob/testing/auto_rx/station.cfg.example.network#L16) for details.
 
 * Added to `[search_params]` section:
