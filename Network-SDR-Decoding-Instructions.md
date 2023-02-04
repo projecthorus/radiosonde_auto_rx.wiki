@@ -31,7 +31,11 @@ So, this means that a Airspy Mini will *not* be able to cover the entirety of th
 The `min_freq` and `max_freq` configuration settings must be set to either be the same as these band edges, or 'inside' them. While the scan plot on the web interface will show the entire SDR bandwidth, any peaks outside the range `min_freq` to `max_freq` will be dropped.
 
 ## Setup - radiosonde_auto_rx
-The changes to support connections to Network SDRs are currently in the testing branch of radiosonde_auto_rx. If using the [Docker install method](https://github.com/projecthorus/radiosonde_auto_rx/wiki/Docker), replace 'latest' with 'testing' when using the `docker run` command.
+SpyServer support is now available in the main branch of auto_rx (as of v1.6.0).
+
+### Optional - auto_rx testing branch
+If you want to keep up with the absolute latest changes, you can also use the `testing` branch as follows:
+If using the [Docker install method](https://github.com/projecthorus/radiosonde_auto_rx/wiki/Docker), replace 'latest' with 'testing' when using the `docker run` command.
 
 e.g.:
 ```sh
