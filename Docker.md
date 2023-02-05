@@ -89,10 +89,10 @@ You can confirm you are experiencing this by running: `docker logs radiosonde_au
 
 If you can't update to a more recent version of Raspbian (please do...) then a quick solution is to log-in to the Raspberry Pi via SSH (or otherwise), and run the commands:
 ```
-wget http://ftp.us.debian.org/debian/pool/main/libs/libseccomp/libseccomp-dev_2.5.1-1~bpo10+1_armhf.deb
-sudo dpkg -i libseccomp-dev_2.5.1-1~bpo10+1_armhf.deb
+wget http://ftp.us.debian.org/debian/pool/main/libs/libseccomp/libseccomp2_2.5.1-1~bpo10+1_armhf.deb
+sudo dpkg -i libseccomp2_2.5.1-1~bpo10+1_armhf.deb
 ```
-Note that the above URL is valid for 32-bit Raspbian, running on a RPI 2/3/4 and Zero W2 only. For stations running on an original Zero W, you will probably need to use this link: http://ftp.us.debian.org/debian/pool/main/libs/libseccomp/libseccomp-dev_2.5.1-1~bpo10+1_armel.deb (untested)
+Note that the above URL is valid for 32-bit Raspbian, running on a RPI 2/3/4 and Zero W2 only. For stations running on an original Zero W, you will probably need to use this link: http://ftp.us.debian.org/debian/pool/main/libs/libseccomp/libseccomp2_2.5.1-1~bpo10+1_armel.deb (untested)
 
 Then, re-start the container by running:
 ```
