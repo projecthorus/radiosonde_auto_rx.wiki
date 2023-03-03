@@ -58,6 +58,8 @@ MEISEI | Meisei iMS100 / RS11G | meisei100mod | IMS100, RS11G
 MRZ | Meteo-Radiy MRZ | mp3h1mod | 
 
 ## auto_rx 'UDP Mode' Configuration
+**Warning: There have been reports that this functionality is not working correctly in v1.6.0. Fixing this is not a high priority at this time.**
+
 In this mode, auto_rx listens for JSON data in the above described format on UDP port 50000 (one JSON object per UDP packet). This is useful if you want to run the decoders separately, or experiment with running multiple decoders at once. Telemetry from many different radiosondes can be ingested by auto_rx via this interface with no issues.
 
 Entering this mode require a few configuration adjustments, and then adjustments to how auto_rx is started.
