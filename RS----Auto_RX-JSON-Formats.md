@@ -16,6 +16,7 @@ Field | Type | Description | Special Cases
 `lat` | float | Latitude (decimal degrees) |
 `lon` | float | Longitude (decimal degrees) |
 `alt` | float | Altitude (metres) |
+`version`| str | Decoder software version (e.g. '1.6.0') | Used to verify the decoders have been re-built to match the current auto_rx version. 
 
 ### Optional Fields
 
