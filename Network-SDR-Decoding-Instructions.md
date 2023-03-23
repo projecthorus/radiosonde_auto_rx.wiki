@@ -8,15 +8,15 @@ However, some caveats:
 * **The web interface still needs a bit of work to display many receivers nicely.**
 * **There are known issues with SpyServer refusing connections after some time (can be days to weeks of operation... or not happen at all). This may be due to USB bus bandwidth issues, to try and have the AirSpy on its own USB bus, or on a USB 3 port where possible.**
 
-Currently auto_rx only supports connecting to a SpyServer instance. I am not entirely happy about this - SpyServer is closed source, and while there are open source implementations of the protocol, we are still subject to the developers whims, particularly in regard to what SDRs are supported. Phil Karn (KA9Q) has made significant development on a fully open source network SDR server which auto_rx should hopefully support soon.
+Currently auto_rx only supports connecting to a SpyServer instance. I am not entirely happy about this - SpyServer is closed source, and while there are open source implementations of the protocol, we are still subject to the developers whims, particularly in regard to what SDRs are supported. Phil Karn (KA9Q) has made significant development on a fully open source network SDR server which auto_rx should hopefully support eventually.
 
 ## Acknowledgements
 Big thanks to the following people for making this possible:
 * miweber67 for making an open-source command-line [SpyServer Client](https://github.com/miweber67/spyserver_client)
-* Phil Karn KA9Q for developing an open source [network SDR server](https://github.com/ka9q/ka9q-radio) which will be supported soon.
+* Phil Karn KA9Q for developing an open source [network SDR server](https://github.com/ka9q/ka9q-radio) which will be supported eventually.
 
 ## Hardware
-* One Airspy Mini (Airspy R2 may work, but you will probably need a lot more CPU to handle the wider bandwidth). Currently we only support connecting to one backend server, so you need to provide the frequency coverage you need with a single SDR.
+* One Airspy Mini (Airspy R2 is also known to work, though will use more CPU). Currently we only support connecting to one backend server, so you need to provide the frequency coverage you need with a single SDR.
 * An Antenna (and maybe a preamp?) - I'm hoping you've already had a radiosonde_auto_rx station running, so you have some idea on what is required here!
 * At the bare minimum, a Raspberry Pi 4, or similar class of SBC (or a faster Intel machine).
   * I *highly* recommend running the 64-bit version of Raspbian.
@@ -27,6 +27,8 @@ Pretty much all SDRs have a usable receive bandwidth which is smaller than the s
 So, this means that a Airspy Mini will *not* be able to cover the entirety of the 400-406 MHz radiosonde band. You will need to pick a centre frequency such that the frequency range covered is suitable for your area. Some examples:
 * 402.5 MHz Centre = 400.1 - 404.9 MHz centre (Suitable for use in Australia where sondes are generally found in 400-403 MHz)
 * 403 MHz Centre = 400.6 - 405.4 MHz
+
+An Airspy R2, however *will* cover the entire band.
 
 The `min_freq` and `max_freq` configuration settings must be set to either be the same as these band edges, or 'inside' them. While the scan plot on the web interface will show the entire SDR bandwidth, any peaks outside the range `min_freq` to `max_freq` will be dropped.
 
