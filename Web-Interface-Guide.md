@@ -76,7 +76,7 @@ If you wish to save a copy of the log files, you can select radiosonde flights f
 Log files are in comma-separated-values format, with the field names provided in the first line.
 
 ## Advanced Controls
-If [suitably configured](https://github.com/projecthorus/radiosonde_auto_rx/blob/master/auto_rx/station.cfg.example#L396) in the station.cfg file, the web interface allows some limited control over auto_rx's scanning and decode functions. These controls can be accessed from the bottom of the main page's settings pane.
+If [suitably configured](https://github.com/projecthorus/radiosonde_auto_rx/blob/master/auto_rx/station.cfg.example#L473) in the station.cfg file, the web interface allows some limited control over auto_rx's scanning and decode functions. These controls can be accessed from the bottom of the main page's settings pane.
 
 Once the configured password has been entered and submitted, the user is presented with controls enabling the disabling / re-starting of the scanner system, and the stopping/starting of radiosonde decoders.
 
