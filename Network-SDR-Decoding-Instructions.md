@@ -1,9 +1,10 @@
 Ever wanted to decode *all* the sondes your station can see, simultaneously? With the new Network SDR support (Currently SpyServer only, though we plan to add support for the KA9Q server) in radiosonde_auto_rx v1.6.0, this is now possible! 
 
 However, some caveats:
-* **It uses a lot of CPU. You will need to be using a RPi 4 at minimum, running Raspbian 64-bit.**
-  * If using a RPi4, you will need active cooling, else your RPi will overheat and under-clock very quickly, causing things to break. (This is true for a RPi4 in general however...)
-  * If you have an old Intel CPU machine around (i3, i5, etc), then that will probably perform better than any RPi.
+* **It uses a lot of CPU. Known-Working Platforms:**
+  * Raspberry Pi 4 (use Rasbian 64-bit), with active cooling to avoid overheating and under-clocking.
+  * [Zimaboard 432](https://www.zimaboard.com/zimaboard/product) (Intel Celeron N3450)
+  * Most likely any old Intel machine (multi-core Celeron, i3, i5) you have lying around will handle this.
 * **Scanning is currently quite slow, due to the long time it takes spyserver_client to connect.** (... however you'll now have a 'virtual SDR' dedicated to scanning continuously, so this isn't really a problem)
 * **The web interface still needs a bit of work to display many receivers nicely.**
 * **There are known issues with SpyServer refusing connections after some time (can be days to weeks of operation... or not happen at all). This may be due to USB bus bandwidth issues, to try and have the AirSpy on its own USB bus, or on a USB 3 port where possible.**
