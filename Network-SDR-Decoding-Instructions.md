@@ -19,8 +19,7 @@ Big thanks to the following people for making this possible:
 ## Hardware
 * One Airspy Mini (Airspy R2 is also known to work, though will use more CPU). Currently we only support connecting to one backend server, so you need to provide the frequency coverage you need with a single SDR.
 * An Antenna (and maybe a preamp?) - I'm hoping you've already had a radiosonde_auto_rx station running, so you have some idea on what is required here!
-* At the bare minimum, a Raspberry Pi 4, or similar class of SBC (or a faster Intel machine).
-  * I *highly* recommend running the 64-bit version of Raspbian.
+* At the bare minimum, a Raspberry Pi 4, or similar class of SBC. Refer above for known-working platforms.
 
 ### Notes on Receive Bandwidth & Coverage
 Pretty much all SDRs have a usable receive bandwidth which is smaller than the sample rate in use, due to passband filter rolloff. Typically, about 80% of the sample rate is usable. E.g. for a 6 MHz sample rate (the Airspy Mini's maximum), 4.8 MHz is usable. For an Airspy R2, 8 MHz. 
