@@ -7,13 +7,15 @@ However, some caveats:
   * Most likely any old Intel machine (multi-core Celeron, i3, i5) you have lying around will handle this.
 * **Scanning is currently quite slow, due to the long time it takes spyserver_client to connect.** (... however you'll now have a 'virtual SDR' dedicated to scanning continuously, so this isn't really a problem)
 * **The web interface still needs a bit of work to display many receivers nicely.**
-* **There are known issues with SpyServer refusing connections after some time (can be days to weeks of operation... or not happen at all). This may be due to USB bus bandwidth issues, to try and have the AirSpy on its own USB bus, or on a USB 3 port where possible.**
+* **There are known issues with SpyServer refusing connections after some time (can be days to weeks of operation... or not happen at all). This may be due to USB bus bandwidth issues, so try and have the AirSpy on its own USB bus, or on a USB 3 port where possible.**
 
-Currently auto_rx only supports connecting to a SpyServer instance. I am not entirely happy about this - SpyServer is closed source, and while there are open source implementations of the protocol, we are still subject to the developers whims, particularly in regard to what SDRs are supported. Phil Karn (KA9Q) has made significant development on a fully open source network SDR server which auto_rx should hopefully support eventually.
+Currently auto_rx only supports connecting to a SpyServer instance. I am not entirely happy about this - SpyServer is closed source, and while there are open source implementations of the protocol, we are still subject to the developers whims, particularly in regard to what SDRs are supported. The developer is also extremely unhelpful. Phil Karn (KA9Q) has made significant development on a fully open source network SDR server which I hope we can support eventually.
+
+If you have any issues with this setup, please contact me at vk5qi@rfhead.net. Don't try and contact the airspy mailing list, you won't get any useful responses from there, just snide comments.
 
 ## Acknowledgements
 Big thanks to the following people for making this possible:
-* miweber67 for making an open-source command-line [SpyServer Client](https://github.com/miweber67/spyserver_client)
+* Mike Weber (miweber67) for making an open-source command-line [SpyServer Client](https://github.com/miweber67/spyserver_client)
 * Phil Karn KA9Q for developing an open source [network SDR server](https://github.com/ka9q/ka9q-radio) which will be supported eventually.
 
 ## Hardware
