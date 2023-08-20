@@ -6,7 +6,10 @@ A pre-built Docker image is available at https://github.com/orgs/projecthorus/pa
 
 ### 1.1. Docker
 
-It is highly recommended that you use the latest version of Docker, rather than the one available from your systems default package repositories.
+It is highly recommended that you use the latest version of Docker, rather than the one available from your systems default package repositories. If your system has docker installed already (Can you run a 'docker ps' command and get some kind of response?) then you might want to uninstall these packages. On Debian-based system (Debian/Ubuntu/Raspbian), you can do this by running:
+```
+sudo apt-get remove docker-engine docker docker.io docker-ce docker-ce-cli docker-compose-plugin
+```
 
 A quick way to install the latest version of Docker is by using the [convenience script](https://docs.docker.com/engine/install/debian/#install-using-the-convenience-script):
 
