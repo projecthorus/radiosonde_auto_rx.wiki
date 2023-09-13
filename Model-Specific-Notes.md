@@ -6,7 +6,7 @@ Weathex WxR-301D sondes use a very widely spaced FSK modulation which causes aut
 Additionally, the wide signal means the usual radiosonde detection step will be unreliable, and so a special 'wideband sonde' mode has been added.
 
 The suggested configuration for those in areas where WxR-301D sondes are in use is to:
-* Set the [`wideband_sondes` configuration setting](https://github.com/projecthorus/radiosonde_auto_rx/blob/testing/auto_rx/station.cfg.example#L607) to `True`
+* Set the [`wideband_sondes` configuration setting](https://github.com/projecthorus/radiosonde_auto_rx/blob/testing/auto_rx/station.cfg.example#L607) to `True`. Note that this is a new configuration file setting, so you may need to add it if starting from an old configuration file.
 * Put the centre frequency of the launch site's transmit frequency into the [`always_scan` list](https://github.com/projecthorus/radiosonde_auto_rx/blob/testing/auto_rx/station.cfg.example#L131).
 
 Other notes:
