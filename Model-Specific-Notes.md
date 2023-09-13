@@ -6,8 +6,12 @@ Weathex WxR-301D sondes use a very widely spaced FSK modulation which causes aut
 Additionally, the wide signal means the usual radiosonde detection step will be unreliable, and so a special 'wideband sonde' mode has been added.
 
 The suggested configuration for those in areas where WxR-301D sondes are in use is to:
-- Set the [`wideband_sondes` configuration setting](https://github.com/projecthorus/radiosonde_auto_rx/blob/testing/auto_rx/station.cfg.example#L607) to `True`
-- Put the centre frequency of the launch site's transmit frequency into the [`always_scan` list](https://github.com/projecthorus/radiosonde_auto_rx/blob/testing/auto_rx/station.cfg.example#L131).
+* Set the [`wideband_sondes` configuration setting](https://github.com/projecthorus/radiosonde_auto_rx/blob/testing/auto_rx/station.cfg.example#L607) to `True`
+* Put the centre frequency of the launch site's transmit frequency into the [`always_scan` list](https://github.com/projecthorus/radiosonde_auto_rx/blob/testing/auto_rx/station.cfg.example#L131).
+
+Other notes:
+* The telemetry format does not seem to have a sign-bit for latitude. As a result, positions south of the equator are reported as being above the equator.
+* There is no support for extraction of satellite lock status, temperature, or humidity data.
 
 
 ## Intermet iMet-1 / iMet-4
