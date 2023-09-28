@@ -65,7 +65,7 @@ docker run \
   -v ~/radiosonde_auto_rx/log/:/opt/auto_rx/log/ \
   ghcr.io/projecthorus/radiosonde_auto_rx:latest
 ```
-Note that the above is one single command spread across multiple lines. Copy and paste it into your terminal.
+Note that the above is one single command spread across multiple lines. Copy and paste it into your terminal. If you want to use the testing branch, then replace `latest` with `testing` in the above command.
 
 Once this is run, the auto_rx Docker image will automatically start on system boot.
 
