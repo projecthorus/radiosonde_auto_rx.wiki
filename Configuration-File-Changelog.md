@@ -1,6 +1,6 @@
 This page attempts to keep a log of additions / changes to the [station.cfg](https://github.com/projecthorus/radiosonde_auto_rx/blob/master/auto_rx/station.cfg.example) file, so that users can add/modify the relevant settings instead of having to re-do their configuration from scratch.
 
-## Version 1.6.3 (in beta)
+## Version 1.7.0 (in beta, was 1.6.3-beta)
 * Added `wideband_sondes` option in `[advanced]` section. This is intended for situations where an auto_rx user is expecting to only see 'wideband' radiosondes, such as the Weathex WxR-301D, and the wideband version of the iMet-1/4 radiosondes. The following behavioural changes occur when enabling this:
   * Decoding is performed with a 64 kHz detection bandwidth instead of the usual 20 kHz. This should assist in detecting wideband iMet-1/4 and Weathex WxR-301D radiosondes, however the scanners peak detection algorithm will likely have some issues. I recommend adding always_scan frequencies for your known launch sites.
   * iMet-1/4 radiosondes will be decoded using a 96 kHz sample rate instead of the usual 48 kHz. Narrowband iMet sondes may still be decoded with this setting, but I expect receive performance to be degraded. 
