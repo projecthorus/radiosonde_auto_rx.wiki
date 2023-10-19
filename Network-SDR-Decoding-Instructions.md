@@ -71,6 +71,7 @@ The following configuration settings in spyserver.config should be set as per th
   * `list_in_directory = 0`
   * `maximum_clients = 20`
   * `allow_control = 0` (This one is important! If this is set to 1, auto_rx will eventually error out.)
+  * `maximum_bandwidth` - This must be commented out! (Should have a `#` at the start of the line)
   * `initial_frequency = 403000000` (This will result in coverage from 400.1 to 404.9 MHz with a Airspy Mini)
   * `initial_gain` is a difficult one to set correctly without feedback. For an Airspy Mini / R2, start at 17, but test using a SpyServer client and see what gain works best for your situation (note that you will need to set `allow_control` back to 1 for the client to be able to change gains, and you will need to disable auto_rx before doing this, as spyserver will lock the gain control if more than 1 client is connected.)
   * The following FFT settings will help reduce CPU usage and are highly recommended:
