@@ -87,6 +87,8 @@ If you want to run auto_rx 'natively', then continue on with the guide below.
 ## 4. Setup & Configuration - 'Native'
 This section is intended to assist with setup under a fresh Raspbian installation (Raspbian Buster or newer). The instructions should be usable on other Debian-based systems, noting that we require at least Python 3.6.
 
+**WARNING - These instructions will have some issues on Raspbian/Debian Bookworm, due to new policies on installing system-wide Python packages. An updated version of this document is in the works...(2023-10-23)**
+
 For a good guide on setting up a 'headless' (no display) Raspberry Pi, [look here](https://www.tomshardware.com/reviews/raspberry-pi-headless-setup-how-to,6028.html).
 
 ### 4.1. Software Dependencies
