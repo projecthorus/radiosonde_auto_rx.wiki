@@ -192,6 +192,8 @@ $ sudo pip3 install -r requirements.txt
 ```
 A few errors may be shown while pip does it's thing. The packages we need should still be installed however.
 
+**WARNING: This command is not going to work on Debian/Raspbian Bookworm. We are looking into the best alternative for this.**
+
 ### 4.4. Initial Testing
 To check everything is operational, start up the automatic receiver script using:
 ```
