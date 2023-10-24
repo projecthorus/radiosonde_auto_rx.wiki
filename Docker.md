@@ -53,6 +53,7 @@ curl -o ~/radiosonde_auto_rx/station.cfg https://raw.githubusercontent.com/proje
 Make sure to edit `~/radiosonde_auto_rx/station.cfg` to your requirements. e.g. if operating from a terminal, run `nano ~/radiosonde_auto_rx/station.cfg` to edit the file. It running from a GUI version of Raspbian, you can just open this file in a text editor.
 
 ### 1.4. Running the container
+**Make sure you have created the log directory and station.cfg file as per the above steps before running this command!**
 
 ```sh
 docker run \
