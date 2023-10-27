@@ -1,4 +1,4 @@
-Last Updated: 2023-10-27
+**Last Updated: 2023-10-27**
 
 Ever wanted to decode *all* the sondes your station can see, simultaneously? With the new Network SDR support (Currently SpyServer only, though we plan to add support for the KA9Q server) in radiosonde_auto_rx v1.6.0 and newer, this is now possible! 
 
