@@ -5,6 +5,7 @@ However, some caveats:
   * Raspberry Pi 4 (use Rasbian 64-bit), with active cooling to avoid overheating and under-clocking.
   * [Zimaboard 432](https://www.zimaboard.com/zimaboard/product) (Intel Celeron N3450)
   * Most likely any old Intel machine (multi-core Celeron, i3, i5) you have lying around will handle this.
+* Some users have reported packet loss issues that are likely related to dropped samples. This might be to too much CPU usage, network issues, or something else. (Fairly difficult to diagnose!)
 * **Scanning is currently quite slow, due to the long time it takes spyserver_client to connect.** (... however you'll now have a 'virtual SDR' dedicated to scanning continuously, so this isn't really a problem)
 * **There are known issues with SpyServer refusing connections after some time (can be days to weeks of operation... or not happen at all). This may be due to USB bus bandwidth issues, so try and have the AirSpy on its own USB bus, or on a USB 3 port where possible.**
 
@@ -34,7 +35,7 @@ An Airspy R2, however *will* cover the entire band.
 The `min_freq` and `max_freq` configuration settings must be set to either be the same as these band edges, or 'inside' them. While the scan plot on the web interface will show the entire SDR bandwidth, any peaks outside the range `min_freq` to `max_freq` will be dropped.
 
 ## Setup - radiosonde_auto_rx
-SpyServer support is now available in the main branch of auto_rx (as of v1.6.0).
+SpyServer support is now available in the main branch of auto_rx (as of v1.6.0). Follow the main installation instructions at https://github.com/projecthorus/radiosonde_auto_rx/wiki
 
 ### Optional - auto_rx testing branch
 If you want to keep up with the absolute latest changes, you can also use the `testing` branch as follows:
@@ -62,23 +63,140 @@ git checkout testing
 
 ## Setup - Airspy SpyServer
 
-### AirSpy SpyServer
-[This guide](https://reeve.com/Documents/Articles%20Papers/Reeve_RPi_AirSpyServer.pdf) (in particular Sections 3, 4 and 5) are a good introduction to setting up a SpyServer. If running 64-bit Raspbian (recommended!), use the ARM64 version of SpyServer, available here: https://airspy.com/downloads/spyserver-arm64.tgz
+Before running this section, I recommend you have either [SDR#](https://airspy.com/download/) or [SDR++](https://github.com/AlexandreRouma/SDRPlusPlus/releases) available for use, we'll be connecting into the newly setup SpyServer using one of these to adjust gain settings.
 
-Note that the SpyServer software does not necessarily need to be run on the same host as radiosonde_auto_rx.
+### Downloading the latest AirSpy Library
+Install dependencies (If you've already setup auto_rx, then most/all of these should be installed already):
+```
+$ sudo apt-get install build-essential cmake libusb-1.0-0-dev pkg-config
+```
 
-The following configuration settings in spyserver.config should be set as per the following notes:
-  * `list_in_directory = 0`
-  * `maximum_clients = 20`
-  * `allow_control = 0` (This one is important! If this is set to 1, auto_rx will eventually error out.)
-  * `maximum_bandwidth` - This must be commented out! (Should have a `#` at the start of the line)
-  * `initial_frequency = 403000000` (This will result in coverage from 400.1 to 404.9 MHz with a Airspy Mini)
-  * `initial_gain` is a difficult one to set correctly without feedback. For an Airspy Mini / R2, start at 17, but test using a SpyServer client and see what gain works best for your situation (note that you will need to set `allow_control` back to 1 for the client to be able to change gains, and you will need to disable auto_rx before doing this, as spyserver will lock the gain control if more than 1 client is connected.)
-  * The following FFT settings will help reduce CPU usage and are highly recommended:
-    * fft_fps = 5
-    * fft_bin_bits = 14   (Results in ~300 Hz bin bandwidth)
+Now download and install the AirSpy libraries:
+```
+$ wget https://github.com/airspy/airspyone_host/archive/master.zip
+$ unzip master.zip
+$ cd airspyone_host-master
+$ mkdir build
+$ cd build
+$ cmake ../ -DINSTALL_UDEV_RULES=ON
+$ make
+$ sudo make install
+$ sudo ldconfig
+```
 
-Once setup, confirm you can access the SpyServer using a client like SDR# or SDR++.
+If you disconnect and re-connect your AirSpy unit, you should now be able to test it by running:
+```
+$ airspy_info 
+airspy_lib_version: 1.0.11
+
+Found AirSpy board 1
+Board ID Number: 0 (AIRSPY)
+Firmware Version: AirSpy MINI v1.0.0-rc10-6-g4008185 2020-05-08
+Part ID Number: 0x6906002B 0x00000030
+Serial Number: 0xB58069DC3959B713
+Supported sample rates:
+	6.000000 MSPS
+	3.000000 MSPS
+Close board 1
+```
+
+If you get an error along the lines of `AIRSPY_ERROR_NOT_FOUND` then you may not have permissions to access the device. For this, you need to be in the `plugdev` group, which you can do by running:
+```
+$ sudo usermod -aG plugdev $(whoami)
+```
+Once you log out and back in again, you should be able to access your AirSpy device.
+
+### Downloading and Setting up SpyServer
+Create a spyserver directory in your home directory:
+```
+$ cd
+$ mkdir spyserver
+$ cd spyserver
+```
+
+Download the SpyServer version relevant to your platform:
+* 64-bit ARM (e.g. RPi 4 running Raspbian 64-bit) - `wget https://airspy.com/downloads/spyserver-arm64.tgz`
+* 32-bit ARM (however note that this may not have enough performance!) - `wget https://airspy.com/downloads/spyserver-arm32.tgz`
+* 64-bit Intel/AMD - `wget https://airspy.com/downloads/spyserver-linux-x64.tgz`
+
+Extract the bundle using:
+```
+$ tar -xzf spyserver-arm64.tgz     (or whatever file you downloaded)
+```
+
+Now download an autorx-specific configuration file by running:
+```
+$ wget https://gist.github.com/darksidelemm/239eebef0d44bf331a3a89c68e068a8a/raw/fec98356167a15365029c4d61cce3a29352fb349/spyserver_autorx.config
+```
+
+Edit this file (e.g. `nano spyserver_autorx.config`) and adjust the `initial_frequency` and `device_sample_rate` settings as appropriate to your device and area.
+
+#### Initial Startup and Gain Adjustments
+Now, start up the spyserver manually with:
+```
+$ ./spyserver spyserver_autorx.config
+SPY Server v2.0.1700
+Copyright (C) 2016-2018 Youssef Touil - https://airspy.com
+Reading the configuration file: spyserver_autorx.config
+Listening for connections on 0.0.0.0:5555
+```
+
+If you get an error like `Unable to bind 0.0.0.0 to 5555`, you will need to wait a while. This is a long-standing bug with SpyServer, where it doesn't seem to release its hold on TCP sockets correctly.
+
+Using either SDR# or SDR++, connect into your SpyServer. Do this from a separate machine on the same network as your RPi.
+
+* In SDR#, you will need to select a Source type of 'AIRSPY Server Network', set the address to `sdr://<yourRPiIPhere>:5555`, and click the 'Play' button to connect and start.
+* In SDR++, select a Source type of 'SpyServer', and enter the RPI IP address in the left entry box, and port 5555 in the right box. Click Connect, then the Play button at the top of the window to start receiving. Enabling FFT smoothing will help with the next steps.
+
+Once connected, you should now be able to adjust the gain of the AirSpy. Some general rules for adjusting the gain:
+* Start from 0 gain, then slowly increase the gain while watching the noise floor level. At the lower levels you may not see much movement, but at some point the noise floor will start to increase quite quickly (as much as 4 dB per gain step). Set your gain to the point *just after* this noise floor rise starts to happen. As you continue to increase gain, all you are really doing is reducing your available dynamic range, potentially leading to distortion issues if you end up with strong signals.
+* If you receive while there is a radiosonde in the air, you can try and adjust the gain to optimize SNR. Try not to have too much gain set, as this can lead to intermodulation distortion issues.
+
+As an example, here's how my local noise-floor rises (in this case, connected to a monopole on my roof without any LNA). In this case I'd probably want to set the gain to around 14 or 15.
+
+<img width="687" alt="airspy_gain_example" src="https://github.com/projecthorus/radiosonde_auto_rx/assets/1040275/00315e75-f01f-4a4c-95b9-fc1aa40e79b0">
+
+
+Once you're happy with the gain settings, disconnect your client, then shutdown the spyserver with Ctrl-C. 
+
+Edit the configuration file again (e.g. `nano spyserver_autorx.config`) and set `initial_gain` to the gain setting you decided on, then set `allow_control = 0`. If you don't do this, auto_rx will behave eratically and may eventually crash out. Save the config file.
+
+
+#### Starting up SpyServer Automatically with systemd
+Download an example SpyServer systemd service file by running:
+```
+$ wget https://gist.githubusercontent.com/darksidelemm/ba3b3025ffc1b19fb5d0b0fbdc7efc7c/raw/ba861f3c99eedfd47fb415b4021423f7b050eed2/spyserver.service
+```
+Assuming you have setup spyserver at `/home/pi/spyserver` and are using the `spyserver_autorx.config` configuration file, you shouldn't need to make any changes to the file. Otherwise, you may need to adjust paths in it.
+
+Copy the service file to the right location and start it up with:
+```
+$ sudo cp spyserver.service /etc/systemd/system/
+$ sudo systemctl enable spyserver.service
+$ sudo systemctl start spyserver.service
+```
+
+You can check that it has started by running:
+```
+$ sudo systemctl status spyserver
+● spyserver.service - spyserver
+     Loaded: loaded (/etc/systemd/system/spyserver.service; enabled; preset: enabled)
+     Active: active (running) since Fri 2023-10-27 06:33:51 BST; 4s ago
+   Main PID: 3807 (spyserver)
+      Tasks: 2 (limit: 1585)
+        CPU: 12ms
+     CGroup: /system.slice/spyserver.service
+             └─3807 /home/pi/spyserver/spyserver /home/pi/spyserver/spyserver_autorx.config
+
+Oct 27 06:33:51 airspy2 systemd[1]: Started spyserver.service - spyserver.
+```
+
+You may experience the `Unable to bind 0.0.0.0 to 5555` error described earlier, if this happens just wait - systemd will restart spyserver every 15 seconds until it works again.
+
+Congratulations, you should now have spyserver starting automatically on boot! It's probably worth testing this by restarting your system and checking it starts up with the `sudo systemctl status spyserver` command.
+
+If you need to adjust configuration settings, you can restart the spyserver by running `sudo systemctl restart spyserver` after making the required changes.
+
 
 ### SpyServer Client
 spyserver_client needs to be complied and copied into auto_rx directory.
@@ -94,7 +212,7 @@ cp ss_client ~/radiosonde_auto_rx/auto_rx/ss_iq
 cp ss_client ~/radiosonde_auto_rx/auto_rx/ss_power
 ```
 
-### Configuration
+### radiosonde_auto_rx Configuration
 Use the [station.cfg.example.network](https://github.com/projecthorus/radiosonde_auto_rx/blob/testing/auto_rx/station.cfg.example.network) file as a starting point.
 
 * sdr_type to `SpyServer`
