@@ -1,6 +1,7 @@
 ![auto_rx logo](https://github.com/projecthorus/radiosonde_auto_rx/raw/master/autorx.png)
 
 # radiosonde_auto_rx - Automatic Radiosonde Receiver Utilities
+**Last Updated: 2023-10-27**
 
 This project is built around [rs1279's RS](https://github.com/rs1729/RS) demodulators, and provides a set of utilities ('auto_rx') to allow automatic reception and uploading of [Radiosonde](https://en.wikipedia.org/wiki/Radiosonde) positions to multiple services, including:
 
