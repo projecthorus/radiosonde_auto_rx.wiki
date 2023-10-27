@@ -1,4 +1,6 @@
-Ever wanted to decode *all* the sondes your station can see, simultaneously? With the new Network SDR support (Currently SpyServer only, though we plan to add support for the KA9Q server) in radiosonde_auto_rx v1.6.0, this is now possible! 
+Last Updated: 2023-10-27
+
+Ever wanted to decode *all* the sondes your station can see, simultaneously? With the new Network SDR support (Currently SpyServer only, though we plan to add support for the KA9Q server) in radiosonde_auto_rx v1.6.0 and newer, this is now possible! 
 
 However, some caveats:
 * **It uses a lot of CPU. Known-Working Platforms:**
@@ -7,7 +9,7 @@ However, some caveats:
   * Most likely any old Intel machine (multi-core Celeron, i3, i5) you have lying around will handle this.
 * Some users have reported packet loss issues that are likely related to dropped samples. This might be to too much CPU usage, network issues, or something else. (Fairly difficult to diagnose!)
 * **Scanning is currently quite slow, due to the long time it takes spyserver_client to connect.** (... however you'll now have a 'virtual SDR' dedicated to scanning continuously, so this isn't really a problem)
-* **There are known issues with SpyServer refusing connections after some time (can be days to weeks of operation... or not happen at all). This may be due to USB bus bandwidth issues, so try and have the AirSpy on its own USB bus, or on a USB 3 port where possible.**
+* **There are known issues with SpyServer refusing connections after some time (can be days to weeks of operation... or not happen at all). This may be due to USB bandwidth issues, so try and have the AirSpy on its own USB bus, or on a USB 3 port where possible.**
 
 Currently auto_rx only supports connecting to a SpyServer instance. I am not entirely happy about this - SpyServer is closed source, and while there are open source implementations of the protocol, we are still subject to the developers whims, particularly in regard to what SDRs are supported. The developer is also extremely unhelpful. Phil Karn (KA9Q) has made significant development on a fully open source network SDR server which I hope we can support eventually.
 
