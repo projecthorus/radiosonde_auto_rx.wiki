@@ -6,7 +6,7 @@ A pre-built Docker image is available at https://github.com/orgs/projecthorus/pa
 
 ### 1.1. Docker
 
-It is highly recommended that you use the latest version of Docker, rather than the one available from your systems default package repositories. If your system has docker installed already (Can you run a 'docker ps' command and get some kind of response?) then you might want to uninstall these packages. On Debian-based system (Debian/Ubuntu/Raspbian), you can do this by running:
+It is highly recommended that you use the latest version of Docker, rather than the one available from your systems default package repositories. If your system has docker installed already (Can you run a `docker ps` command and get some kind of response?) then you might want to uninstall these packages. On Debian-based system (Debian/Ubuntu/Raspbian), you can do this by running:
 ```
 sudo apt-get remove docker-engine docker docker.io docker-ce docker-ce-cli docker-compose-plugin
 ```
@@ -18,7 +18,7 @@ curl -fsSL https://get.docker.com -o get-docker.sh
 sudo sh get-docker.sh
 ```
 
-To be able to run `docker` commands as your non-root user (recommended), run:
+To be able to run `docker` commands as your non-root user (recommended!!), run:
 
 ```sh 
 sudo usermod -aG docker $(whoami)
@@ -129,7 +129,7 @@ docker run \
   ghcr.io/projecthorus/radiosonde_auto_rx:latest
 ```
 
-You can also switch to the testing branch of auto_rx by replacing `latest` with `testing` above.
+You can also switch to the testing branch of auto_rx by replacing `latest` with `testing` in the above commands.
 
 Make sure to check the [Configuration File Changelog](https://github.com/projecthorus/radiosonde_auto_rx/wiki/Configuration-File-Changelog) for changes you may need to make to your station.cfg file.
 
