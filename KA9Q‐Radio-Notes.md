@@ -3,7 +3,7 @@ Just some notes to myself while working on KA9Q-Radio support in auto_rx
 ## Installation
 
 ```
-$ sudo apt install build-essential make gcc libairspy-dev libairspyhf-dev libavahi-client-dev libbsd-dev libfftw3-dev libhackrf-dev libiniparser-dev libncurses5-dev libopus-dev librtlsdr-dev libusb-1.0-0-dev libusb-dev portaudio19-dev libasound2-dev uuid-dev rsync time
+sudo apt install build-essential make gcc libairspy-dev libairspyhf-dev libavahi-client-dev libbsd-dev libfftw3-dev libhackrf-dev libiniparser-dev libncurses5-dev libopus-dev librtlsdr-dev libusb-1.0-0-dev libusb-dev portaudio19-dev libasound2-dev uuid-dev rsync time
 ```
 
 - git clone
@@ -11,7 +11,7 @@ $ sudo apt install build-essential make gcc libairspy-dev libairspyhf-dev libava
 
 ### Add your user to the `radio` group
 ```
-$ sudo usermod -aG radio $(whoami)
+sudo usermod -aG radio $(whoami)
 ```
 
 ### FFTW Wisdom file generation
@@ -21,12 +21,13 @@ This needs to be run to ensure the FFT calculations used in ka9q-radio are run a
 
 This can take many hours to run, so set the fftwf-wisdom command going and come back in a few hours. On a RPi 4 this took TBD hours to run.
 
+TODO: Add plan entry for Airspy Mini
 ```
-$ cd /etc/fftw/
-$ sudo time fftwf-wisdom -v -T 1 -o nwisdom rof500000 cob2400 cob1250 cob1202 cob1200
-$ ls -l nwisdom wisdomf 
+cd /etc/fftw/
+sudo time fftwf-wisdom -v -T 1 -o nwisdom rof500000 cob2400 cob1250 cob1202 cob1200
+ls -l nwisdom wisdomf 
 # check that nwisdom is larger than wisdomf
-$ cp -i nwisdom wisdomf
+cp -i nwisdom wisdomf
 ```
 
 
