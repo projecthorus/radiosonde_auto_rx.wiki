@@ -23,7 +23,7 @@ This can take many hours to run, so set the fftwf-wisdom command going and come 
 
 ```
 $ cd /etc/fftw/
-$ sudo time fftwf-wisdom -v -T 1 -o nwisdom rof500000 cof36480 cob1920 cob1200 cob960 cob800 cob600 cob480 cob320 cob300 cob200 cob160 cob150
+$ sudo time fftwf-wisdom -v -T 1 -o nwisdom rof500000 cob2400 cob1250 cob1202 cob1200
 $ ls -l nwisdom wisdomf 
 # check that nwisdom is larger than wisdomf
 $ cp -i nwisdom wisdomf
