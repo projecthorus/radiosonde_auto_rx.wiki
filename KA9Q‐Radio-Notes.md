@@ -1,5 +1,35 @@
 Just some notes to myself while working on KA9Q-Radio support in auto_rx
 
+## Installation
+
+```
+$ sudo apt install build-essential make gcc libairspy-dev libairspyhf-dev libavahi-client-dev libbsd-dev libfftw3-dev libhackrf-dev libiniparser-dev libncurses5-dev libopus-dev librtlsdr-dev libusb-1.0-0-dev libusb-dev portaudio19-dev libasound2-dev uuid-dev rsync
+```
+
+- git clone
+- build
+
+### Add your user to the `radio` group
+```
+$ sudo usermod -aG radio $(whoami)
+```
+
+### FFTW Wisdom file generation
+(Reference: [ka9q-radio/docs/FFTW3.md](https://github.com/ka9q/ka9q-radio/blob/main/docs/FFTW3.md))
+
+This needs to be run to ensure the FFT calculations used in ka9q-radio are run as optimally as possible. 
+
+This can take many hours to run, so set the fftwf-wisdom command going and come back in a few hours. On a RPi 4 this took TBD hours to run.
+
+```
+$ cd /etc/fftw/
+$ sudo time fftwf-wisdom -v -T 1 -o nwisdom rof500000 cof36480 cob1920 cob1200 cob960 cob800 cob600 cob480 cob320 cob300 cob200 cob160 cob150
+$ ls -l nwisdom wisdomf 
+# check that nwisdom is larger than wisdomf
+$ cp -i nwisdom wisdomf
+```
+
+
 ## Config file for Airspy R2
 
 ```
