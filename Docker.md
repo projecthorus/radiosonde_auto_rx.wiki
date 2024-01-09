@@ -1,10 +1,8 @@
 [![Container Images](https://github.com/projecthorus/radiosonde_auto_rx/actions/workflows/container.yml/badge.svg?branch=testing)](https://github.com/projecthorus/radiosonde_auto_rx/actions/workflows/container.yml)
 
-A pre-built Docker image is available at https://github.com/orgs/projecthorus/packages/container/package/radiosonde_auto_rx. **To install this, follow the instructions below.**
-
-Noe that these instructions assume you are starting from a 'fresh' Raspbian or Debian-like system installation. If you're using a Raspberry Pi there are plenty of good guides online on how to get setup, such as [this one].
-
 ## 1. Installation
+
+Note that these instructions assume you are starting from a 'fresh' Raspbian or Debian-like system installation. If you're using a Raspberry Pi there are plenty of good guides online on how to get setup, such as [this one from the Raspberry Pi Foundation].
 
 ### 1.1. Docker
 
