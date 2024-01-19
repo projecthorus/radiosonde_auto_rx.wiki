@@ -2,7 +2,7 @@
 
 ## 1. Installation
 
-Note that these instructions assume you are starting from a 'fresh' Raspbian or Debian-like system installation. If you're using a Raspberry Pi there are plenty of good guides online on how to get setup, such as [this one from the Raspberry Pi Foundation].
+Note that these instructions assume you are starting from a 'fresh' Raspbian or Debian-like system installation. If you're using a Raspberry Pi there are plenty of good guides online on how to get setup, such as [this one from the Raspberry Pi Foundation](https://www.raspberrypi.com/documentation/computers/getting-started.html).
 
 ### 1.1. Docker
 
