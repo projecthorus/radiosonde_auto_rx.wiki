@@ -1,7 +1,7 @@
 ![auto_rx logo](https://github.com/projecthorus/radiosonde_auto_rx/raw/master/autorx.png)
 
 # radiosonde_auto_rx - Automatic Radiosonde Receiver Utilities
-**Last Updated: 2023-10-27**
+**Last Updated: 2024-01-31**
 
 This project is built around [rs1279's RS](https://github.com/rs1729/RS) demodulators, and provides a set of utilities ('auto_rx') to allow automatic reception and uploading of [Radiosonde](https://en.wikipedia.org/wiki/Radiosonde) positions to multiple services, including:
 
@@ -89,7 +89,7 @@ If you want to run auto_rx 'natively', then continue on with the guide below.
 ## 4. Setup & Configuration - 'Native'
 This section is intended to assist with setup under a fresh Raspbian installation (Raspbian Bullseye or newer). The instructions should be usable on other Debian-based systems, noting that we require at least Python 3.6.
 
-For an excellent guide on setting up a 'headless' (no display) Raspberry Pi, [look here](https://www.tomshardware.com/reviews/raspberry-pi-headless-setup-how-to,6028.html). The [Raspberry Pi Foundation's Guide']([this one from the Raspberry Pi Foundation](https://www.raspberrypi.com/documentation/computers/getting-started.html)) is also very good.
+For an excellent guide on setting up a 'headless' (no display) Raspberry Pi, [look here](https://www.tomshardware.com/reviews/raspberry-pi-headless-setup-how-to,6028.html). The [Raspberry Pi Foundation's Guide](https://www.raspberrypi.com/documentation/computers/getting-started.html) is also very good.
 
 ### 4.1. Software Dependencies
 Update your system, then install the required dependencies using:
