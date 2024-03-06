@@ -39,7 +39,7 @@ hardware = airspy
 mode = fm
 status = sonde.local
 iface = enp3s0 # Should be whatever your ethernet interface is - or could it just be set to lo?
-ttl = 1            # set to 0 in receiver sections
+ttl = 0        # This needs to be 0 else traffic will 'escape' into your network, potentially causing issues.
 data = sonde-pcm.local
 
 [airspy]
