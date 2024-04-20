@@ -6,7 +6,7 @@ However, some caveats:
 * **It uses a lot of CPU. Known-Working Platforms:**
   * Raspberry Pi 4 (use Raspbian 64-bit), with active cooling to avoid overheating and under-clocking.
     * It seems that an Airspy R2 running 10 MHz is a bit much for a RPi 4, with sample drops observed. Airspy Mini at 6 MHz is fine.
-  * [Zimaboard 432](https://www.zimaboard.com/zimaboard/product) (Intel Celeron N3450)
+  * [Zimaboard 432](https://www.zimaboard.com/zimaboard/product) (Intel Celeron N3450) is known to work fine with an Airspy Mini.
   * Most likely any old Intel machine (multi-core Celeron, i3, i5) you have lying around will handle this.
 * Some users have reported packet loss issues that are likely related to dropped samples. This might be to too much CPU usage, network issues, or something else. (Fairly difficult to diagnose!)
 * **Scanning is currently quite slow, due to the long time it takes spyserver_client to connect.** (... however you'll now have a 'virtual SDR' dedicated to scanning continuously, so this isn't really a problem)
