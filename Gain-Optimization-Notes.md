@@ -3,7 +3,7 @@ Optimizing the RF side of a radiosonde receiving station can be a bit tricky, bu
 In an ideal world, our receive systems would only be limited by thermal noise, and so we'd be targeting the best noise figure we can on our receive chain. Noise figure is directly related to receive sensitivity, so the lower our noise figure the better our sensitivity.
 
 In the real world, we are often limited by other factors, such as:
-* Intermodulation Distortion (IMD) issues: Other strong signals (which could be inside or outside your receiver's passband) mixing and resulting in unwanted IMD products in the frequency range we are interested in.
+* Intermodulation Distortion (IMD) issues: Other strong signals (which could be inside or outside your receiver's passband) mixing and resulting in unwanted IMD products in the frequency range we are interested in. This may set an upper limit on your receiver gain.
 * Local Noise Floor problems: A higher-than-thermal noise floor due to interference (this could be broadband, narrowband, or anything in-between) created by electronic devices in the vicinity or your receive antenna. Pretty much anything with a switching power supply produces RF noise to some degree, as do ethernet cables.
 
 ## SDR Only
