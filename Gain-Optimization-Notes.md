@@ -15,9 +15,9 @@ If you were using only a SDR, then the best noise figure is achieved at essentia
 Unfortunately at this gain you'll often be limited by other factors like receiver intermodulation distortion (IMD), so it's sometimes best to back the gain off a bit from maximum. If you use AGC the SDR will generally wind the gain up pretty close to maximum. In many cases this is 'good enough', so often there isn't much point in doing much more optimization unless there's obvious IMD issues occurring (lots of spurs in your spectrum plot).
 
 ## SDR + Preamplifier
-For the case where you have a preamp (and ideally a filter!) near your antenna, the system noise figure (again... in an ideal world where we are limited by thermal noise) is almost entirely set by the noise figure of that preamplifier. In the case of an [Uputronics filtered preamp](https://store.uputronics.com/index.php?route=product/product&path=59&product_id=54), that's about 1 dB. 
+For the case where you have a preamp (and ideally a filter!) near your antenna, the system noise figure (again... in an ideal world where we are limited by thermal noise) is [almost entirely](https://en.wikipedia.org/wiki/Noise_figure#Noise_factor_of_cascaded_devices) set by the noise figure of that preamplifier. In the case of an [Uputronics filtered preamp](https://store.uputronics.com/index.php?route=product/product&path=59&product_id=54), that's about 1 dB. 
 
-There are of course contributions to the noise figure from other devices in the receive chain, but realistically unless you are using up all the gain (~21 dB for the Uputronics unit) of that preamplifier in losses (be it cable loss, or poor noise figure devices) then you are probably not going to degrade the overall system noise figure too badly.
+There are of course contributions to the noise figure from other devices in the receive chain, but realistically unless you are using up all the gain (~21 dB for the Uputronics unit) of that preamplifier in subsequent losses (be it cable loss, or poor noise figure devices) then you are probably not going to degrade the overall system noise figure too badly.
 
 So how do we pick a suitable gain setting in this situation? 
 
