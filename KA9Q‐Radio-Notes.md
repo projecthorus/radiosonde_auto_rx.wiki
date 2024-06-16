@@ -1,7 +1,10 @@
 # Using KA9Q-Radio with radiosonde_auto_rx
 Last updated: 2024-06-16
 
-**Note: ka9q-radio is changing rapidly, and updates may break compatability with auto_rx. The latest known-working commit is: 26a8015 **
+[ka9q-radio](https://github.com/ka9q/ka9q-radio) is a very high performance multi-channel SDR server and demodulator, written by Phil Karn, KA9Q. Use of ka9q-radio allows auto_rx to monitor the entire available bandwidth of a SDR, and decode all radiosonde signals detected within that bandwidth. It's much more efficient than SpyServer, allowing a RPi4 to monitor the entire available bandwidth (8 MHz) of an Airspy R2!
+
+**Note: The ka9q-radio repository is changing rapidly, and updates may break compatibility with auto_rx.** 
+**The latest known-working commit is: 26a8015**
 
 
 ## Installation
@@ -46,13 +49,15 @@ cp -i nwisdom wisdomf
 
 
 ## Config file for Airspy R2
+Made a new file: /etc/radio/radiod@airspy-sonde-vk5qi.conf
 
+Containing:
 ```
 [global]
 hardware = airspy
 mode = fm
 status = sonde.local
-iface = enp3s0 # Should be whatever your ethernet interface is - or could it just be set to lo?
+iface = eth0 # Should be whatever your ethernet interface is. Unfortunately lo doesn't seem to work?
 ttl = 0        # This needs to be 0 else traffic will 'escape' into your network, potentially causing issues.
 data = sonde-pcm.local
 
@@ -87,6 +92,22 @@ freq = "401m50"
 freq = 0
 ttl = 0
 ```
+
+Questions to be answered:
+* How can we make this just use the loopback interface?
+* Is the `[telemetry]` block required? It seems to be starting up a decoder that we probably don't need.
+* How to set a fixed sample rate.
+* Optimal gain settings and AGC
+* How to use an Airspy Mini (6 MHz sample rate)
+
+
+Enabled using:
+```
+sudo systemctl enable radiod@airspy-sonde-vk5qi
+sudo systemctl start radiod@airspy-sonde-vk5qi
+```
+
+
 
 ## Testing SDR
 * Tune seems to continue trying to resolve a hostname if it doesnt exist. Need a faster way of telling if a server exists. 
