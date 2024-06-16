@@ -3,6 +3,8 @@ Last updated: 2024-06-16
 
 [ka9q-radio](https://github.com/ka9q/ka9q-radio) is a very high performance multi-channel SDR server and demodulator, written by Phil Karn, KA9Q. Use of ka9q-radio allows auto_rx to monitor the entire available bandwidth of a SDR, and decode all radiosonde signals detected within that bandwidth. It's much more efficient than SpyServer, allowing a RPi4 to monitor the entire available bandwidth (8 MHz) of an Airspy R2!
 
+**ka9q-radio support in auto_rx is not complete!** Currently there is no ability to do spectrum scans with ka9q-radio, and until this is implemented we can only received fixed frequencies (e.g. using the [always_decode](https://github.com/projecthorus/radiosonde_auto_rx/blob/master/auto_rx/station.cfg.example#L133) setting).
+
 **Note: The ka9q-radio repository is changing rapidly, and updates may break compatibility with auto_rx.** 
 **The latest known-working commit is: 26a8015**
 
