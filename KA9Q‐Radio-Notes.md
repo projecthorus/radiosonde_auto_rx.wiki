@@ -5,6 +5,8 @@ Last updated: 2024-06-16
 
 **ka9q-radio support in auto_rx is not complete!** Currently there is no ability to do spectrum scans with ka9q-radio, and until this is implemented we can only received fixed frequencies (e.g. using the [always_decode](https://github.com/projecthorus/radiosonde_auto_rx/blob/master/auto_rx/station.cfg.example#L133) setting).
 
+**There is also no support for ka9q-radio in the Docker builds (yet).** If you want to experiment with this functionality then you will need to run a 'native' build.
+
 **Note: The ka9q-radio repository is changing rapidly, and updates may break compatibility with auto_rx.** 
 **The latest known-working commit is: 26a8015**
 
