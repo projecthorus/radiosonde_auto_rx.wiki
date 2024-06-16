@@ -80,7 +80,8 @@ If [suitably configured](https://github.com/projecthorus/radiosonde_auto_rx/blob
 
 Once the configured password has been entered and submitted, the user is presented with controls enabling the disabling / re-starting of the scanner system, and the stopping/starting of radiosonde decoders.
 
-![Controls](https://rfhead.net/sondes/autorx/main_controls.png)
+<img width="200" alt="Screen Shot 2024-06-16 at 13 57 23" src="https://github.com/projecthorus/radiosonde_auto_rx/assets/1040275/7072e143-cc17-4e8e-b286-e189d61081cf">
+
 
 These controls insert events into auto_rx's main scanning system, and it may take some time for the requested action to be performed. 
 
