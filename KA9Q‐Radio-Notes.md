@@ -13,7 +13,7 @@ These instructions are based on: https://github.com/ka9q/ka9q-radio/blob/main/do
 I've tried to summaries the minimum that was required as follows:
 
 ```
-sudo apt install build-essential make gcc libairspy-dev libairspyhf-dev libavahi-client-dev libbsd-dev libfftw3-dev libhackrf-dev libiniparser-dev libncurses5-dev libopus-dev librtlsdr-dev libusb-1.0-0-dev libusb-dev portaudio19-dev libasound2-dev uuid-dev rsync time
+sudo apt install avahi-utils build-essential make gcc libairspy-dev libairspyhf-dev libavahi-client-dev libbsd-dev libfftw3-dev libhackrf-dev libiniparser-dev libncurses5-dev libopus-dev librtlsdr-dev libusb-1.0-0-dev libusb-dev portaudio19-dev libasound2-dev uuid-dev rsync time
 ```
 
 Clone the ka9q-radio repository, and checkout the latest known-working commit:
@@ -57,7 +57,7 @@ Containing:
 hardware = airspy
 mode = fm
 status = sonde.local
-iface = eth0 # Should be whatever your ethernet interface is. Unfortunately lo doesn't seem to work?
+iface = lo # Using the loopback interface for this application.
 ttl = 0        # This needs to be 0 else traffic will 'escape' into your network, potentially causing issues.
 data = sonde-pcm.local
 
@@ -107,6 +107,11 @@ sudo systemctl enable radiod@airspy-sonde-vk5qi
 sudo systemctl start radiod@airspy-sonde-vk5qi
 ```
 
+It should be possible to check if it's running using:
+```
+control sonde.local
+```
+It'll probably ask you for a SSRC (channel ID).
 
 
 ## Testing SDR
