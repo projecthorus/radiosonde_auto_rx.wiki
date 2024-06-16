@@ -96,10 +96,9 @@ ttl = 0
 ```
 
 Questions to be answered:
-* How can we make this just use the loopback interface?
 * Is the `[telemetry]` block required? It seems to be starting up a decoder that we probably don't need.
 * How to set a fixed sample rate.
-* Optimal gain settings and AGC
+* Optimal gain settings and AGC (The inbuilt AGC in ka9q-radio is probably the best option here)
 * How to use an Airspy Mini (6 MHz sample rate)
 
 
