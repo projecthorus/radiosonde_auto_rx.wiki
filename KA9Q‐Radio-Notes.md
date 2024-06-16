@@ -1,13 +1,27 @@
-Just some notes to myself while working on KA9Q-Radio support in auto_rx
+# Using KA9Q-Radio with radiosonde_auto_rx
+Last updated: 2024-06-16
+
+**Note: ka9q-radio is changing rapidly, and updates may break compatability with auto_rx. The latest known-working commit is: 26a8015 **
+
 
 ## Installation
+These instructions are based on: https://github.com/ka9q/ka9q-radio/blob/main/docs/INSTALL.md
+
+I've tried to summaries the minimum that was required as follows:
 
 ```
 sudo apt install build-essential make gcc libairspy-dev libairspyhf-dev libavahi-client-dev libbsd-dev libfftw3-dev libhackrf-dev libiniparser-dev libncurses5-dev libopus-dev librtlsdr-dev libusb-1.0-0-dev libusb-dev portaudio19-dev libasound2-dev uuid-dev rsync time
 ```
 
-- git clone
-- build
+Clone the ka9q-radio repository, and checkout the latest known-working commit:
+
+```console
+git clone https://github.com/ka9q/ka9q-radio.git
+cd ka9q-radio
+git checkout 26a8015
+make -f Makefile.linux 
+sudo make -f Makefile.linux install
+```
 
 ### Add your user to the `radio` group
 ```
@@ -89,12 +103,12 @@ tune --samprate 48000 --frequency 404m09 --mode iq --ssrc 404090000 --radio sond
 ### Getting IQ
 
 ```
-pcmcat -2 -s 404090000 sonde-pcm.local
+pcmcat -s 404090000 sonde-pcm.local
 ```
 
 e.g. feeding data into RS41 decode chain.
 ```
-pcmcat -2 -s 404090000 sonde-pcm.local | ./iq_dec --bo 16 - 48000 16 2>/dev/null |./fsk_demod --cs16 -b -10000 -u 10000 -s 2 48000 4800 - - | ./rs41mod --ptu2 --json --jsnsubfrm1 --softin -i
+pcmcat -s 404090000 sonde-pcm.local | ./iq_dec --bo 16 - 48000 16 2>/dev/null |./fsk_demod --cs16 -b -10000 -u 10000 -s 2 48000 4800 - - | ./rs41mod --ptu2 --json --jsnsubfrm1 --softin -i
 ```
 
 ### Closing a channel
@@ -105,4 +119,4 @@ tune --samprate 48000 --frequency 0 --mode iq --ssrc 404090000 --radio sonde.loc
 
 
 ## Spectrum data
-todo
+**Not yet supported! Waiting for this to be added into ka9q-radio...**
