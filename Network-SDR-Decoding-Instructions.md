@@ -2,6 +2,8 @@
 
 Ever wanted to decode *all* the sondes your station can see, simultaneously? With the new Network SDR support (Currently SpyServer only, though we plan to add support for the KA9Q server) in radiosonde_auto_rx v1.6.0 and newer, this is now possible! 
 
+**WARNING: I've received reports of sample drops when using the latest SpyServer version (v2.0.1920) on a RPi5. If you are seeing high (>15dB) SNR signals but aren't getting any decodes, this might be why. Please contact me for a copy of an older version of spyserver to try.**
+
 However, some caveats:
 * **It uses a lot of CPU. Known-Working Platforms:**
   * Raspberry Pi 4 (use Raspbian 64-bit), with active cooling to avoid overheating and under-clocking.
