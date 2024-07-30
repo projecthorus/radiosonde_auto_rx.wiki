@@ -132,7 +132,7 @@ $ tar -xzf spyserver-arm64.tgz     (or whatever file you downloaded)
 
 Now download an autorx-specific configuration file by running:
 ```
-$ wget https://gist.github.com/darksidelemm/239eebef0d44bf331a3a89c68e068a8a/raw/fec98356167a15365029c4d61cce3a29352fb349/spyserver_autorx.config
+$ wget https://gist.githubusercontent.com/darksidelemm/239eebef0d44bf331a3a89c68e068a8a/raw/0984a87f9897b35cb4082087c0a105b23dd5bcd3/spyserver_autorx.config
 ```
 
 Edit this file (e.g. `nano spyserver_autorx.config`) and adjust the `initial_frequency` and `device_sample_rate` settings as appropriate to your device and area.
