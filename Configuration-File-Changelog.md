@@ -1,5 +1,8 @@
 This page attempts to keep a log of additions / changes to the [station.cfg](https://github.com/projecthorus/radiosonde_auto_rx/blob/master/auto_rx/station.cfg.example) file, so that users can add/modify the relevant settings instead of having to re-do their configuration from scratch.
 
+## Version 1.7.5
+* Added an `azimuth_only` option in the `[rotator]` section, defaulted to `False`. If set to `True`, all elevation data will be clamped to 0 before commanding a rotator. Hopefully useful for azimuth-only rotators.
+
 ## Version 1.7.1
 * Added `save_cal_data` option in `[logging]` section, defaulted to `False`. If set to `True`, this enables saving out Vaisala RS41 ['subframe'](https://github.com/bazjo/RS41_Decoding/tree/master/RS41-SGP#subframe) (calibration) data to the log directory, as a binary file. Currently we don't make use of this within auto_rx, but it may be useful for those interested in looking into RS41 calibration parameters, or figuring out what mainboard version is in use.
 
