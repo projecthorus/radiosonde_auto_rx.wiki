@@ -25,7 +25,7 @@ Clone the ka9q-radio repository, and checkout the latest known-working commit:
 ```console
 git clone https://github.com/ka9q/ka9q-radio.git
 cd ka9q-radio
-git checkout 26a8015
+git checkout 770f988955a0dfb380b71d4cf58529cc6f824e67
 make -f Makefile.linux 
 sudo make -f Makefile.linux install
 ```
