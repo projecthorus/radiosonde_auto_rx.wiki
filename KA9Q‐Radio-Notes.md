@@ -10,11 +10,12 @@ Last updated: 2024-11-03
 **Note: The ka9q-radio repository is changing rapidly, and updates may break compatibility with auto_rx.** 
 **The latest known-working commit is: 770f988955a0dfb380b71d4cf58529cc6f824e67**
 
+**Note: These instructions assume you already have some familiarity with configuring radiosonde_auto_rx. We recommend you start off with a basic single-RTLSDR setup as per the [regular guide](https://github.com/projecthorus/radiosonde_auto_rx/wiki) before trying this.**
 
-## Installation
+## Installation of ka9q-radio
 These instructions are based on: https://github.com/ka9q/ka9q-radio/blob/main/docs/INSTALL.md
 
-I've tried to summaries the minimum that was required as follows:
+I've tried to summarise the minimum that was required as follows:
 
 ```
 sudo apt install avahi-utils build-essential make gcc libairspy-dev libairspyhf-dev libavahi-client-dev libbsd-dev libfftw3-dev libhackrf-dev libiniparser-dev libncurses5-dev libopus-dev librtlsdr-dev libusb-1.0-0-dev libusb-dev portaudio19-dev libasound2-dev uuid-dev rsync time
@@ -42,7 +43,6 @@ This needs to be run to ensure the FFT calculations used in ka9q-radio are run a
 
 This can take many hours to run, so set the fftwf-wisdom command going and come back in a few hours. Best to run this overnight.
 
-TODO: Add plan entry for Airspy Mini
 ```
 cd /etc/fftw/
 # For Airspy R2, run:
@@ -56,78 +56,13 @@ ls -l nwisdom wisdomf
 cp -i nwisdom wisdomf
 ```
 
+## Configuration
+Refer the sections below for configuration settings for a range of known-working setups.
 
-## Config file for Airspy R2
-Made a new file: /etc/radio/radiod@airspy-sonde-vk5qi.conf
+### Airspy R2
 
-Containing:
-```
-[global]
-hardware = airspy
-mode = fm
-status = sonde.local
-iface = lo # Using the loopback interface for this application.
-ttl = 0        # This needs to be 0 else traffic will 'escape' into your network, potentially causing issues.
-data = sonde-pcm.local
-
-[airspy]
-device = airspy
-description = "Radiosonde RX"
-# Need to check what settings below we need.
-#serial =
-#samprate = 20000000
-#converter = 0
-#calibrate = 0
-#linearity = false
-#lna-agc = false
-#mixer-agc = false
-#lna-gain =
-#mixer-gain =
-#vga-gain =
-#gainstep =
-#bias = false
-#agc-high-threshold = -10
-#agc-low-threshold = -40
-#frequency = 149000000
-# Frequency should be set ~600 kHz higher than the highest frequency you want to receive.
-# For an Airspy R2 running at full sample rate, set this to 407m0 to cover 400-406 MHz.
-frequency = 407m0 ; lock to radio sonde band (front end is a downmixer)
-
-[telemetry]
-# probably dont need any of this?
-freq = "401m50"
-
-[manual-400]
-freq = 0
-ttl = 0
-```
-
-Questions to be answered:
-* Is the `[telemetry]` block required? It seems to be starting up a decoder that we probably don't need.
-* How to set a fixed sample rate.
-* Optimal gain settings and AGC (The inbuilt AGC in ka9q-radio is probably the best option here)
-* How to use an Airspy Mini (6 MHz sample rate)
-
-
-Enabled using:
-```
-sudo systemctl enable radiod@airspy-sonde-vk5qi
-sudo systemctl start radiod@airspy-sonde-vk5qi
-```
-
-It should be possible to check if it's running using:
-```
-control sonde.local
-```
-It'll probably ask you for a SSRC (channel ID).
-
-
-# Recommended Configurations
-The below sections describe configuration settings that are 'known working'. If you have a mismatch between auto_rx and ka9q-radio settings, then things can break, so we recommend using these instead.
-
-## Airspy R2
-### radiosonde_auto_rx - station.cfg
-Note - this is just a list of configuration parameters, you will need to find these within station.cfg and update accordingly
+**radiosonde_auto_rx - station.cfg**
+Note - this is just a list of configuration parameters, you will need to find these within your station.cfg and update accordingly
 ```
 [sdr]
 sdr_type = KA9Q
@@ -140,7 +75,7 @@ min_freq = 400.05
 max_freq = 406.0
 ```
 
-### ka9q-radio - /etc/radio/radiod@airspy-autorx.conf
+**ka9q-radio - /etc/radio/radiod@airspy-autorx.conf**
 ```
 [global]
 hardware = airspy
@@ -163,13 +98,31 @@ freq = 0
 ttl = 0
 ```
 
-## Airspy Mini
+
+Enable using:
+```
+sudo systemctl enable radiod@airspy-autorx
+sudo systemctl start radiod@airspy-autorx
+```
+
+### Airspy Mini
 TODO
 
-## SDRPlay
+### SDRPlay
 TODO
 
-# Development Notes
+## Testing ka9q-radio
+It should be possible to check ka9q-radio is running using:
+```
+control sonde.local
+```
+It'll probably ask you for a SSRC (channel ID).
+(Is this the best way? It would be good to just see some IF stats?)
+
+## Final Setup
+You should now be able to startup radiosonde_auto_rx as normal (either using systemd or docker).
+
+## Development Notes
 Just some notes used while developing this support... disregard.
 
 ## IQ Capture
