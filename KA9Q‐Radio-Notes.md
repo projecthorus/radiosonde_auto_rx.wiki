@@ -59,8 +59,6 @@ cp -i nwisdom wisdomf
 ## Configuration
 Refer the sections below for configuration settings for a range of known-working setups.
 
-### Airspy R2
-
 **radiosonde_auto_rx - station.cfg**
 Note - this is just a list of configuration parameters, you will need to find these within your station.cfg and update accordingly
 ```
@@ -74,6 +72,8 @@ sdr_port = 5555
 min_freq = 400.05
 max_freq = 406.0
 ```
+
+### Airspy R2
 
 **ka9q-radio - /etc/radio/radiod@airspy-autorx.conf**
 ```
@@ -111,6 +111,8 @@ TODO
 ### SDRPlay
 
 The SDRPlay implementation uses Franco Venturi's [fork](https://github.com/fventuri/ka9q-radio/tree/sdrplay) of KA9Q-Radio. This has been tested on a Pi 5 with an RSP1B. 
+
+**ka9q-radio - /etc/radio/radiod@sdrplay-autorx.conf**
 
 ```
 [global]
@@ -150,6 +152,11 @@ if-agc-decay-threshold-db = 5
 frequency = 402440000
 ```
 
+Enable using:
+```
+sudo systemctl enable radiod@sdrplay-autorx
+sudo systemctl start radiod@sdrplay-autorx
+```
 
 ## Testing ka9q-radio
 It should be possible to check ka9q-radio is running using:
@@ -158,6 +165,12 @@ control sonde.local
 ```
 It'll probably ask you for a SSRC (channel ID).
 (Is this the best way? It would be good to just see some IF stats?)
+
+ka9q-radio may also suggest that you run certain optimizations for the FFT library depending on sample rates that are unique to your configuration. Check the logs using journalctl and follow any `fftw` instructions mentioned.
+```
+journalctl -f -n 100 -u radiod@{your instance}
+```
+
 
 ## Final Setup
 You should now be able to startup radiosonde_auto_rx as normal (either using systemd or docker).
