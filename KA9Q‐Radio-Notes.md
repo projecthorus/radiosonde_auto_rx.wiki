@@ -1,14 +1,14 @@
 # Using KA9Q-Radio with radiosonde_auto_rx
-Last updated: 2024-06-16
+Last updated: 2024-11-03
 
 [ka9q-radio](https://github.com/ka9q/ka9q-radio) is a very high performance multi-channel SDR server and demodulator, written by Phil Karn, KA9Q. Use of ka9q-radio allows auto_rx to monitor the entire available bandwidth of a SDR, and decode all radiosonde signals detected within that bandwidth. It's much more efficient than SpyServer, allowing a RPi4 to monitor the entire available bandwidth (8 MHz) of an Airspy R2!
 
-**ka9q-radio support in auto_rx is not complete!** Currently there is no ability to do spectrum scans with ka9q-radio, and until this is implemented we can only received fixed frequencies (e.g. using the [always_decode](https://github.com/projecthorus/radiosonde_auto_rx/blob/master/auto_rx/station.cfg.example#L133) setting).
+**ka9q-radio support in auto_rx is not fully tested or documented!** Scanning support has been added as of November 2024, however more work is needed to properly document how to configure auto_rx and ka9q-radio for typical use-cases. 
 
 **There is also no support for ka9q-radio in the Docker builds (yet).** If you want to experiment with this functionality then you will need to run a 'native' build.
 
 **Note: The ka9q-radio repository is changing rapidly, and updates may break compatibility with auto_rx.** 
-**The latest known-working commit is: 26a8015**
+**The latest known-working commit is: 770f988955a0dfb380b71d4cf58529cc6f824e67**
 
 
 ## Installation
@@ -40,14 +40,19 @@ sudo usermod -aG radio $(whoami)
 
 This needs to be run to ensure the FFT calculations used in ka9q-radio are run as optimally as possible. 
 
-This can take many hours to run, so set the fftwf-wisdom command going and come back in a few hours. On a RPi 4 this took TBD hours to run.
+This can take many hours to run, so set the fftwf-wisdom command going and come back in a few hours. Best to run this overnight.
 
 TODO: Add plan entry for Airspy Mini
 ```
 cd /etc/fftw/
+# For Airspy R2, run:
 sudo time fftwf-wisdom -v -T 1 -o nwisdom rof500000 cob2400 cob1250 cob1202 cob1200
+# For Airspy Mini, run:
+# TODO!!!!!!!
+# For SDRPlay, run:
+# TODO!!!!!!
 ls -l nwisdom wisdomf 
-# check that nwisdom is larger than wisdomf
+# check that nwisdom is larger than wisdomf, then...
 cp -i nwisdom wisdomf
 ```
 
@@ -117,8 +122,55 @@ control sonde.local
 It'll probably ask you for a SSRC (channel ID).
 
 
-## Testing SDR
-* Tune seems to continue trying to resolve a hostname if it doesnt exist. Need a faster way of telling if a server exists. 
+# Recommended Configurations
+The below sections describe configuration settings that are 'known working'. If you have a mismatch between auto_rx and ka9q-radio settings, then things can break, so we recommend using these instead.
+
+## Airspy R2
+### radiosonde_auto_rx - station.cfg
+Note - this is just a list of configuration parameters, you will need to find these within station.cfg and update accordingly
+```
+[sdr]
+sdr_type = KA9Q
+sdr_quantity = 10
+sdr_hostname = sonde.local
+sdr_port = 5555
+
+[search_params]
+min_freq = 400.05
+max_freq = 406.0
+```
+
+### ka9q-radio - /etc/radio/radiod@airspy-autorx.conf
+```
+[global]
+hardware = airspy
+mode = fm
+status = sonde.local
+iface = lo
+ttl = 0  
+data = sonde-pcm.local
+
+[airspy]
+device = airspy
+description = "auto_rx"
+frequency = 407m0 ; lock to radio sonde band (front end is a downmixer)
+
+[telemetry]
+freq = "401m50"
+
+[manual-400]
+freq = 0
+ttl = 0
+```
+
+## Airspy Mini
+TODO
+
+## SDRPlay
+TODO
+
+# Development Notes
+Just some notes used while developing this support... disregard.
 
 ## IQ Capture
 
@@ -145,7 +197,3 @@ pcmcat -s 404090000 sonde-pcm.local | ./iq_dec --bo 16 - 48000 16 2>/dev/null |.
 ```
 tune --samprate 48000 --frequency 0 --mode iq --ssrc 404090000 --radio sonde.local
 ```
-
-
-## Spectrum data
-**Not yet supported! Waiting for this to be added into ka9q-radio...**
