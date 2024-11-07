@@ -60,20 +60,6 @@ cp -i nwisdom wisdomf
 ## Configuration
 Refer the sections below for configuration settings for a range of known-working setups.
 
-**radiosonde_auto_rx - station.cfg**
-Note - this is just a list of configuration parameters, you will need to find these within your station.cfg and update accordingly
-```
-[sdr]
-sdr_type = KA9Q
-sdr_quantity = 10
-sdr_hostname = sonde.local
-sdr_port = 5555
-
-[search_params]
-min_freq = 400.05
-max_freq = 406.0
-```
-
 ### Airspy R2
 
 **ka9q-radio - /etc/radio/radiod@airspy-autorx.conf**
@@ -89,7 +75,10 @@ data = sonde-pcm.local
 [airspy]
 device = airspy
 description = "auto_rx"
-frequency = 407m0 ; lock to radio sonde band (front end is a downmixer)
+# The airspy frequency must be set at least 600 kHz above the highest frequency we wish to observe.
+# Since the Airspy R2 can easily cover 8 MHz, we can just set this to 407 MHz to cover the 400-406 MHz
+# radiosonde band.
+frequency = 407m0
 
 [telemetry]
 freq = "401m50"
@@ -99,6 +88,21 @@ freq = 0
 ttl = 0
 ```
 
+**radiosonde_auto_rx - station.cfg**
+Note - this is just a list of configuration parameters, you will need to find these within your station.cfg and update accordingly
+```
+[sdr]
+sdr_type = KA9Q
+sdr_quantity = 10
+sdr_hostname = sonde.local
+sdr_port = 5555
+
+[search_params]
+# NOTE: These frequencies must not exceed the available range of the KA9Q server's SDR, otherwise odd behaviour may occur.
+# With an Airspy R2 we can safely cover the entire radiosonde band.
+min_freq = 400.05
+max_freq = 406.0
+```
 
 Enable using:
 ```
@@ -107,11 +111,61 @@ sudo systemctl start radiod@airspy-autorx
 ```
 
 ### Airspy Mini
-TODO
+An Airspy Mini can provide approximately 5 MHz of usable receive bandwidth, and with KA9Q is operated in 'real' mode at 12 MHz. 
+
+As with the Airspy R2, we need to set the frequency in the ka9q-radio configuration to ~600 kHz above the highest frequency of interest. E.g. to observe 400-405 MHz, set the frequency to 405.6 MHz. 
+
+**ka9q-radio - /etc/radio/radiod@airspymini-autorx.conf**
+```
+[global]
+hardware = airspy
+mode = fm
+status = sonde.local
+iface = lo
+ttl = 0  
+data = sonde-pcm.local
+
+[airspy]
+device = airspy
+description = "auto_rx"
+# The airspy frequency must be set at least 600 kHz above the highest frequency we wish to observe.
+# As the Airspy Mini can only observe ~5 MHz of spectrum at once, we can set this to either
+# 405.6 MHz (405m6, to cover 400-405 MHz) or 406.6 MHz (406m6, to cover 401-405 MHz) depending on where sondes are prevalent in your local area.
+frequency = 405m6
+
+[telemetry]
+freq = "401m50"
+
+[manual-400]
+freq = 0
+ttl = 0
+```
+
+**radiosonde_auto_rx - station.cfg**
+Note - this is just a list of configuration parameters, you will need to find these within your station.cfg and update accordingly
+```
+[sdr]
+sdr_type = KA9Q
+sdr_quantity = 10
+sdr_hostname = sonde.local
+sdr_port = 5555
+
+[search_params]
+# NOTE: These frequencies must not exceed the available range of the KA9Q server's SDR, otherwise odd behaviour may occur.
+# With an Airspy Mini we can only cover 5 MHz, so we need to ensure the min/max range matches what we have set in the KA9Q config.
+min_freq = 400.05
+max_freq = 405.0
+```
+
+Enable using:
+```
+sudo systemctl enable radiod@airspymini-autorx
+sudo systemctl start radiod@airspymini-autorx
+```
 
 ### SDRPlay
 
-The SDRPlay implementation uses Franco Venturi's [fork](https://github.com/fventuri/ka9q-radio/tree/sdrplay) of KA9Q-Radio. This has been tested on a Pi 5 with an RSP1B. 
+The SDRPlay implementation uses Franco Venturi's [fork](https://github.com/fventuri/ka9q-radio/tree/sdrplay) of KA9Q-Radio. This has been tested on a Pi 5 with an RSP1B. Note that SDRPlay support is not present in the main KA9Q-Radio repository, and will likely not be.
 
 **ka9q-radio - /etc/radio/radiod@sdrplay-autorx.conf**
 
