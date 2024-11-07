@@ -176,6 +176,22 @@ journalctl -f -n 100 -u radiod@{your instance}
 ## Final Setup
 You should now be able to startup radiosonde_auto_rx as normal (either using systemd or docker).
 
+
+Note that if you are using docker, some lines (the dbus and ahavi lines) need to be added to the docker start command:
+```
+docker run \
+  -d \
+  --name radiosonde_auto_rx \
+  --restart="always" \
+  --device=/dev/bus/usb \
+  --network=host \
+  -v ~/radiosonde_auto_rx/station.cfg:/opt/auto_rx/station.cfg:ro \
+  -v ~/radiosonde_auto_rx/log/:/opt/auto_rx/log/ \
+  -v /var/run/dbus:/var/run/dbus \
+  -v /var/run/avahi-daemon/socket:/var/run/avahi-daemon/socket \
+  ghcr.io/projecthorus/radiosonde_auto_rx:testing
+```
+
 ## Development Notes
 Just some notes used while developing this support... disregard.
 
