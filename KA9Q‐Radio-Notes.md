@@ -46,11 +46,12 @@ This can take many hours to run, so set the fftwf-wisdom command going and come 
 ```
 cd /etc/fftw/
 # For Airspy R2, run:
-sudo time fftwf-wisdom -v -T 1 -o nwisdom rof500000 cob2400 cob1250 cob1202 cob1200
+time sudo fftwf-wisdom -v -T 1 -o nwisdom rof500000 cob2400 cob1250 cob1202 cob1200
 # For Airspy Mini, run:
-# TODO!!!!!!!
+time sudo fftwf-wisdom -v -T 1 -o nwisdom rof300000 cob2400 cob1250 cob1202 cob1200
 # For SDRPlay, run:
 # TODO!!!!!!
+# Then, run:
 ls -l nwisdom wisdomf 
 # check that nwisdom is larger than wisdomf, then...
 cp -i nwisdom wisdomf
