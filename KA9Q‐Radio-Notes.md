@@ -165,7 +165,7 @@ sudo systemctl start radiod@airspymini-autorx
 
 ### SDRPlay
 
-The SDRPlay implementation uses Franco Venturi's [fork](https://github.com/fventuri/ka9q-radio/tree/sdrplay) of KA9Q-Radio. This has been tested on a Pi 5 with an RSP1B. Note that SDRPlay support is not present in the main KA9Q-Radio repository, and will likely not be.
+The SDRPlay implementation uses Franco Venturi's [fork](https://github.com/fventuri/ka9q-radio/tree/sdrplay) of KA9Q-Radio. This has been tested on a Pi 5 with an RSP1B. Note that SDRPlay support is not present in the main KA9Q-Radio repository, and will likely never be due to the closed-source driver.
 
 **ka9q-radio - /etc/radio/radiod@sdrplay-autorx.conf**
 
