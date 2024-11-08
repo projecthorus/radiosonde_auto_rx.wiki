@@ -95,6 +95,7 @@ Note - this is just a list of configuration parameters, you will need to find th
 sdr_type = KA9Q
 sdr_quantity = 10
 sdr_hostname = sonde.local
+# Note - port is unused here.
 sdr_port = 5555
 
 [search_params]
@@ -148,6 +149,7 @@ Note - this is just a list of configuration parameters, you will need to find th
 sdr_type = KA9Q
 sdr_quantity = 10
 sdr_hostname = sonde.local
+# Note - port is unused here.
 sdr_port = 5555
 
 [search_params]
