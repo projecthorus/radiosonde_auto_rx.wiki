@@ -78,7 +78,14 @@ cp -i nwisdom wisdomf
 ## 2.2. KA9Q-Radio Configuration
 Refer the sections below for configuration settings for a range of known-working setups.
 
+Create a file at the path specified (e.g. /etc/radio/radiod@airspy-autorx.conf ) and add in the content below.
+
 ### Airspy R2
+An Airspy R2 can provide approximately 8 MHz of usable receive bandwidth, and with KA9Q is operated in 'real' mode at 20 MHz. 
+
+We need to set the frequency in the ka9q-radio configuration to at least 600 kHz above the highest frequency of interest. E.g. to observe 400-406 MHz, set the frequency to 407 MHz.
+
+Refer to the [ka9q-radio documentation](https://github.com/ka9q/ka9q-radio/blob/main/docs/airspy.md#airspy-r2-only-options) for details on Airspy-specific configuration options.
 
 **ka9q-radio - /etc/radio/radiod@airspy-autorx.conf**
 ```
@@ -97,6 +104,12 @@ description = "auto_rx"
 # Since the Airspy R2 can easily cover 8 MHz, we can just set this to 407 MHz to cover the 400-406 MHz
 # radiosonde band.
 frequency = 407m0
+# If required, you can enable a bias-tee output to power a preamplifier.
+#bias = true
+# By default, KA9Q-Radio will use its own AGC to optimize the SDRs gain settings. If you want to set a 
+# fixed gain setting, you can do so by uncommenting the line below, and setting a gain value between 0 and 21,
+# which corresponds to the Airspy's 'linearity' gain settings.
+#gainstep = 17
 
 [telemetry]
 freq = "401m50"
@@ -104,23 +117,6 @@ freq = "401m50"
 [manual-400]
 freq = 0
 ttl = 0
-```
-
-**radiosonde_auto_rx - station.cfg**
-Note - this is just a list of configuration parameters, you will need to find these within your station.cfg and update accordingly
-```
-[sdr]
-sdr_type = KA9Q
-sdr_quantity = 10
-sdr_hostname = sonde.local
-# Note - port is unused here.
-sdr_port = 5555
-
-[search_params]
-# NOTE: These frequencies must not exceed the available range of the KA9Q server's SDR, otherwise odd behaviour may occur.
-# With an Airspy R2 we can safely cover the entire radiosonde band.
-min_freq = 400.05
-max_freq = 406.0
 ```
 
 Enable using:
@@ -133,6 +129,8 @@ sudo systemctl start radiod@airspy-autorx
 An Airspy Mini can provide approximately 5 MHz of usable receive bandwidth, and with KA9Q is operated in 'real' mode at 12 MHz. 
 
 As with the Airspy R2, we need to set the frequency in the ka9q-radio configuration to ~600 kHz above the highest frequency of interest. E.g. to observe 400-405 MHz, set the frequency to 405.6 MHz. 
+
+Refer to the [ka9q-radio documentation](https://github.com/ka9q/ka9q-radio/blob/main/docs/airspy.md#airspy-r2-only-options) for details on Airspy-specific configuration options.
 
 **ka9q-radio - /etc/radio/radiod@airspymini-autorx.conf**
 ```
@@ -151,6 +149,12 @@ description = "auto_rx"
 # As the Airspy Mini can only observe ~5 MHz of spectrum at once, we can set this to either
 # 405.6 MHz (405m6, to cover 400-405 MHz) or 406.6 MHz (406m6, to cover 401-405 MHz) depending on where sondes are prevalent in your local area.
 frequency = 405m6
+# If required, you can enable a bias-tee output to power a preamplifier.
+#bias = true
+# By default, KA9Q-Radio will use its own AGC to optimize the SDRs gain settings. If you want to set a 
+# fixed gain setting, you can do so by uncommenting the line below, and setting a gain value between 0 and 21,
+# which corresponds to the Airspy's 'linearity' gain settings.
+#gainstep = 17
 
 [telemetry]
 freq = "401m50"
@@ -158,23 +162,6 @@ freq = "401m50"
 [manual-400]
 freq = 0
 ttl = 0
-```
-
-**radiosonde_auto_rx - station.cfg**
-Note - this is just a list of configuration parameters, you will need to find these within your station.cfg and update accordingly
-```
-[sdr]
-sdr_type = KA9Q
-sdr_quantity = 10
-sdr_hostname = sonde.local
-# Note - port is unused here.
-sdr_port = 5555
-
-[search_params]
-# NOTE: These frequencies must not exceed the available range of the KA9Q server's SDR, otherwise odd behaviour may occur.
-# With an Airspy Mini we can only cover 5 MHz, so we need to ensure the min/max range matches what we have set in the KA9Q config.
-min_freq = 400.05
-max_freq = 405.0
 ```
 
 Enable using:
@@ -233,7 +220,7 @@ sudo systemctl enable radiod@sdrplay-autorx
 sudo systemctl start radiod@sdrplay-autorx
 ```
 
-## Testing ka9q-radio
+### Testing ka9q-radio
 It should be possible to check ka9q-radio is running using:
 ```
 control sonde.local
@@ -246,11 +233,30 @@ ka9q-radio may also suggest that you run certain optimizations for the FFT libra
 journalctl -f -n 100 -u radiod@{your instance}
 ```
 
+## 2.3. radiosonde_auto_rx Setup and Configuration
+radiosonde_auto_rx can be setup as per the usual setup guides, either using ['native'](https://github.com/projecthorus/radiosonde_auto_rx/wiki#4-setup--configuration---native) or ['docker'](https://github.com/projecthorus/radiosonde_auto_rx/wiki/Docker) approaches. Note that when running via docker some additional arguments must be used when starting up the container (see further below)
 
-## Final Setup
-You should now be able to startup radiosonde_auto_rx as normal (either using systemd or docker).
+radiosonde_auto_rx's station.cfg file must be configured to communicate with the KA9Q-radio server - see below for a list of parameters to modify. Find these within your station.cfg file and update accordingly.
 
+```
+[sdr]
+sdr_type = KA9Q
+# Note - More than 10 channels should be quite achievable, but is pretty unlikely to be required in practice. 
+sdr_quantity = 10
+sdr_hostname = sonde.local
+# Note - port is unused for ka9q-radio.
+sdr_port = 5555
 
+[search_params]
+# NOTE: These frequencies must not exceed the available range of the KA9Q server's SDR, otherwise odd behaviour may occur.
+# For an Airspy R2, we can cover the entire radiosonde band, so using a min of 400.05 and a max of 406.0 is fine.
+# For an Airspy Mini, you will need to adjust these values to fit within the available range you have configured in ka9q-radio
+#  e.g. 400.05 to 405.0 MHz
+min_freq = 400.05
+max_freq = 406.0
+```
+
+### radiosonde_auto_rx docker startup
 Note that if you are using docker, some lines (the dbus and ahavi lines) need to be added to the docker start command:
 ```
 docker run \
@@ -265,6 +271,9 @@ docker run \
   -v /var/run/avahi-daemon/socket:/var/run/avahi-daemon/socket \
   ghcr.io/projecthorus/radiosonde_auto_rx:testing
 ```
+
+
+
 
 ## Development Notes
 Just some notes used while developing this support... disregard.
