@@ -1,24 +1,42 @@
-# Using KA9Q-Radio with radiosonde_auto_rx
-Last updated: 2024-11-03
+Last updated: 2024-11-09
 
-[ka9q-radio](https://github.com/ka9q/ka9q-radio) is a very high performance multi-channel SDR server and demodulator, written by Phil Karn, KA9Q. Use of ka9q-radio allows auto_rx to monitor the entire available bandwidth of a SDR, and decode all radiosonde signals detected within that bandwidth. It's much more efficient than SpyServer, allowing a RPi4 to monitor the entire available bandwidth (8 MHz) of an Airspy R2!
+[ka9q-radio](https://github.com/ka9q/ka9q-radio) is a very high performance multi-channel SDR server and demodulator, written by Phil Karn, KA9Q. Use of ka9q-radio allows auto_rx to monitor the entire available bandwidth of a SDR, and decode all radiosonde signals detected within that bandwidth. It uses much less CPU than [SpyServer](https://github.com/projecthorus/radiosonde_auto_rx/wiki/Spyserver-Setup-Instructions), allowing a RPi4 to monitor the entire available bandwidth (8 MHz) of an Airspy R2!
 
-**ka9q-radio support in auto_rx is not fully tested or documented!** Scanning support has been added as of November 2024, however more work is needed to properly document how to configure auto_rx and ka9q-radio for typical use-cases. 
-
-**There is also no support for ka9q-radio in the Docker builds (yet).** If you want to experiment with this functionality then you will need to run a 'native' build.
-
-**Note: The ka9q-radio repository is changing rapidly, and updates may break compatibility with auto_rx.** 
-**The latest known-working commit is: 770f988955a0dfb380b71d4cf58529cc6f824e67**
+**Note: The ka9q-radio repository is changing rapidly, and updates may break compatibility with auto_rx. The latest known-working ka9q-radio commit is: 770f988955a0dfb380b71d4cf58529cc6f824e67 Please ensure you follow the setup instructions below carefully to obtain the correct commit.**
 
 **Note: These instructions assume you already have some familiarity with configuring radiosonde_auto_rx. We recommend you start off with a basic single-RTLSDR setup as per the [regular guide](https://github.com/projecthorus/radiosonde_auto_rx/wiki) before trying this.**
 
-## Installation of ka9q-radio
+### Acknowledgements
+Big thanks to the following people for making this possible:
+* Phil Karn KA9Q for developing this marvellous [software](https://github.com/ka9q/ka9q-radio), enabling a high performance, open source networked SDR server.
+* [Andrew Koenig](https://github.com/ke5gdb) and [Clayton Smith](https://github.com/argilo) for adding spectrum support, doing lots of small fixes, and helping test everything!
+
+# 1. Hardware Requirements
+At this stage, we're assuming you've probably already got an auto_rx station, and are looking to upgrade to a more capable receive system. If not, go check out the [main guide](https://github.com/projecthorus/radiosonde_auto_rx/wiki) for information on antennas, filtering, etc... 
+
+## Host Computer
+Known-working platforms include:
+ * Raspberry Pi 4 (use Raspbian 64-bit)
+ * Raspberry Pi 5 (use Raspbian 64-bit)
+ * [Zimaboard 432](https://www.zimaboard.com/zimaboard/product) (Intel Celeron N3450)
+ * Most likely any old Intel machine (multi-core Celeron, i3, i5) you have lying around will handle this.
+
+## Receiver Hardware
+We currently only support connecting to a single ka9q-radio server, so you need to be able to cover your entire frequency range of interest with a single SDR.
+
+* Airspy R2 - will cover the entire 400-406 MHz radiosonde band with one SDR. Suitable for use in Europe or countries where the entire 400-406 MHz range is utilised.
+* Airspy Mini - will cover 5 MHz of the band (so close!) with one SDR. Suitable for use in areas where only a portion of the band is used (e.g. Australia, where only 400-403 MHz is used).
+* SDRPlay RSP1A - not officially supported in ka9q-radio, but available in a fork. Will cover the entire 400-406 MHz band with one SDR.
+
+# 2. Software Installation
+For this section, we assume you've already got a Raspbian or Debian-based system ready to go. 
+
+## 2.1. Installation of ka9q-radio
 These instructions are based on: https://github.com/ka9q/ka9q-radio/blob/main/docs/INSTALL.md
 
-I've tried to summarise the minimum that was required as follows:
-
+Install package dependencies using:
 ```
-sudo apt install avahi-utils build-essential make gcc libairspy-dev libairspyhf-dev libavahi-client-dev libbsd-dev libfftw3-dev libhackrf-dev libiniparser-dev libncurses5-dev libopus-dev librtlsdr-dev libusb-1.0-0-dev libusb-dev portaudio19-dev libasound2-dev uuid-dev rsync time
+sudo apt install avahi-utils build-essential make gcc libairspy-dev libairspyhf-dev libavahi-client-dev libbsd-dev libfftw3-dev libhackrf-dev libiniparser-dev libncurses5-dev libopus-dev librtlsdr-dev libusb-1.0-0-dev libusb-dev portaudio19-dev libasound2-dev uuid-dev rsync time git
 ```
 
 Clone the ka9q-radio repository, and checkout the latest known-working commit:
@@ -31,12 +49,12 @@ make -f Makefile.linux
 sudo make -f Makefile.linux install
 ```
 
-### Add your user to the `radio` group
+Add your user to the `radio` group. This allows you to edit the contents of /etc/radio (where the ka9q-radio configuration files will live) without root.
 ```
 sudo usermod -aG radio $(whoami)
 ```
 
-### FFTW Wisdom file generation
+**FFTW Wisdom file generation**
 (Reference: [ka9q-radio/docs/FFTW3.md](https://github.com/ka9q/ka9q-radio/blob/main/docs/FFTW3.md))
 
 This needs to be run to ensure the FFT calculations used in ka9q-radio are run as optimally as possible. 
@@ -57,7 +75,7 @@ ls -l nwisdom wisdomf
 cp -i nwisdom wisdomf
 ```
 
-## Configuration
+## 2.2. KA9Q-Radio Configuration
 Refer the sections below for configuration settings for a range of known-working setups.
 
 ### Airspy R2
