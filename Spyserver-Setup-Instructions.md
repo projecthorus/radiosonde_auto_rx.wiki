@@ -1,8 +1,8 @@
-**Last Updated: 2023-10-27**
+**Last Updated: 2023-11-09**
 
-Ever wanted to decode *all* the sondes your station can see, simultaneously? With the new Network SDR support (Currently SpyServer only, though we plan to add support for the KA9Q server) in radiosonde_auto_rx v1.6.0 and newer, this is now possible! 
+**As of November 2024, we now recommend using [KA9Q-Radio](https://github.com/projecthorus/radiosonde_auto_rx/wiki/KA9Q%E2%80%90Radio-Setup-Notes) for decoding the entire radiosonde band at once! KA9Q-Radio uses less CPU, and is completely open source unlike Spyserver. **
 
-**WARNING: I've received reports of sample drops when using the latest SpyServer version (v2.0.1920) on a RPi5. If you are seeing high (>15dB) SNR signals but aren't getting any decodes, this might be why. Please contact me for a copy of an older version of spyserver to try.**
+
 
 However, some caveats:
 * **It uses a lot of CPU. Known-Working Platforms:**
@@ -14,15 +14,12 @@ However, some caveats:
 * **Scanning is currently quite slow, due to the long time it takes spyserver_client to connect.** (... however you'll now have a 'virtual SDR' dedicated to scanning continuously, so this isn't really a problem)
 * **There are known issues with SpyServer refusing connections after some time (can be days to weeks of operation... or not happen at all). This may be due to USB bandwidth issues, so try and have the AirSpy on its own USB bus, or on a USB 3 port where possible.**
 
-
-Currently auto_rx only supports connecting to a SpyServer instance. I am not entirely happy about this - SpyServer is closed source, and while there are open source implementations of the protocol, we are still subject to the developers whims, particularly in regard to what SDRs are supported. The developer is also extremely unhelpful. Phil Karn (KA9Q) has made significant development on a fully open source network SDR server which I hope we can support eventually.
-
 If you have any issues with this setup, please contact me at vk5qi@rfhead.net. Don't try and contact the airspy mailing list, you won't get any useful responses from there, just snide comments.
 
 ## Acknowledgements
 Big thanks to the following people for making this possible:
 * Mike Weber (miweber67) for making an open-source command-line [SpyServer Client](https://github.com/miweber67/spyserver_client)
-* Phil Karn KA9Q for developing an open source [network SDR server](https://github.com/ka9q/ka9q-radio) which will be supported eventually.
+* Phil Karn KA9Q for developing an open source [network SDR server](https://github.com/ka9q/ka9q-radio) **[which is now supported](https://github.com/projecthorus/radiosonde_auto_rx/wiki/KA9Q%E2%80%90Radio-Setup-Notes) too**!
 
 ## Hardware
 * One Airspy Mini (Airspy R2 is also known to work, though will use more CPU). Currently we only support connecting to one backend server, so you need to provide the frequency coverage you need with a single SDR.
