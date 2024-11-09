@@ -272,34 +272,3 @@ docker run \
   ghcr.io/projecthorus/radiosonde_auto_rx:testing
 ```
 
-
-
-
-## Development Notes
-Just some notes used while developing this support... disregard.
-
-## IQ Capture
-
-Use convention of ssrc = frequency in hz
-
-### Setting up a channel
-```
-tune --samprate 48000 --frequency 404m09 --mode iq --ssrc 404090000 --radio sonde.local
-```
-
-### Getting IQ
-
-```
-pcmcat -s 404090000 sonde-pcm.local
-```
-
-e.g. feeding data into RS41 decode chain.
-```
-pcmcat -s 404090000 sonde-pcm.local | ./iq_dec --bo 16 - 48000 16 2>/dev/null |./fsk_demod --cs16 -b -10000 -u 10000 -s 2 48000 4800 - - | ./rs41mod --ptu2 --json --jsnsubfrm1 --softin -i
-```
-
-### Closing a channel
-
-```
-tune --samprate 48000 --frequency 0 --mode iq --ssrc 404090000 --radio sonde.local
-```
