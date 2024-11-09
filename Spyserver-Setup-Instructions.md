@@ -2,7 +2,7 @@
 
 **As of November 2024, we now recommend using [KA9Q-Radio](https://github.com/projecthorus/radiosonde_auto_rx/wiki/KA9Q%E2%80%90Radio-Setup-Notes) for decoding the entire radiosonde band at once! KA9Q-Radio uses less CPU, and is completely open source unlike Spyserver.**
 
-
+Ever wanted to decode *all* the sondes your station can see, simultaneously? With the new Network SDR support (Spyserver and KA9Q-Radio are supported) in radiosonde_auto_rx v1.6.0 and newer, this is now possible!
 
 However, some caveats:
 * **It uses a lot of CPU. Known-Working Platforms:**
