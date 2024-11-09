@@ -2,6 +2,7 @@ This page attempts to keep a log of additions / changes to the [station.cfg](htt
 
 ## Version 1.8.0
 * Added an `azimuth_only` option in the `[rotator]` section, defaulted to `False`. If set to `True`, all elevation data will be clamped to 0 before commanding a rotator. Hopefully useful for azimuth-only rotators.
+* Added the `ozi_host` and `payload_summary_host` options in the `[oziplotter]` section, defaulting to `<broadcast>`. These allow directing the UDP payload summary and ozimux packets to a specific host, if required by a particular network configuration.
 
 ## Version 1.7.1
 * Added `save_cal_data` option in `[logging]` section, defaulted to `False`. If set to `True`, this enables saving out Vaisala RS41 ['subframe'](https://github.com/bazjo/RS41_Decoding/tree/master/RS41-SGP#subframe) (calibration) data to the log directory, as a binary file. Currently we don't make use of this within auto_rx, but it may be useful for those interested in looking into RS41 calibration parameters, or figuring out what mainboard version is in use.
