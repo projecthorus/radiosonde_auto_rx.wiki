@@ -1,6 +1,6 @@
 **Last Updated: 2023-11-09**
 
-**As of November 2024, we now recommend using [KA9Q-Radio](https://github.com/projecthorus/radiosonde_auto_rx/wiki/KA9Q%E2%80%90Radio-Setup-Notes) for decoding the entire radiosonde band at once! KA9Q-Radio uses less CPU, and is completely open source unlike Spyserver. **
+**As of November 2024, we now recommend using [KA9Q-Radio](https://github.com/projecthorus/radiosonde_auto_rx/wiki/KA9Q%E2%80%90Radio-Setup-Notes) for decoding the entire radiosonde band at once! KA9Q-Radio uses less CPU, and is completely open source unlike Spyserver.**
 
 
 
