@@ -71,7 +71,7 @@ time sudo fftwf-wisdom -v -T 1 -o nwisdom rof300000 cob2400 cob1250 cob1202 cob1
 # TODO!!!!!!
 # Then, run:
 ls -l nwisdom wisdomf 
-# check that nwisdom is larger than wisdomf, then...
+# If wisdomf doesn't exists, then just copy nwisdom to it. If wisdomf exists, check that nwisdom is larger than it before copying over it.
 cp -i nwisdom wisdomf
 ```
 
