@@ -272,3 +272,5 @@ docker run \
   ghcr.io/projecthorus/radiosonde_auto_rx:testing
 ```
 
+**Warning - we have had reports that this startup approach doesn't work on Debian 12, with connections to ka9q-server timing out. It has been confirmed to work under Ubuntu 22.04 and Raspbian bookworm.**
+
