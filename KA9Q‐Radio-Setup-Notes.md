@@ -28,6 +28,8 @@ We currently only support connecting to a single ka9q-radio server, so you need 
 * Airspy Mini - will cover 5 MHz of the band (so close!) with one SDR. Suitable for use in areas where only a portion of the band is used (e.g. Australia, where only 400-403 MHz is used).
 * SDRPlay RSP1A - not officially supported in ka9q-radio, but available in a fork. Will cover the entire 400-406 MHz band with one SDR.
 
+Note that RTLSDR support is currently somewhat broken in ka9q-radio.
+
 # 2. Software Installation
 For this section, we assume you've already got a Raspbian or Debian-based system ready to go. 
 
