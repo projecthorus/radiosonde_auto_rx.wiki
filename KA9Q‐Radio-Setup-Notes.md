@@ -1,8 +1,8 @@
-Last updated: 2024-11-09
+Last updated: 2024-12-07
 
 [ka9q-radio](https://github.com/ka9q/ka9q-radio) is a very high performance multi-channel SDR server and demodulator, written by Phil Karn, KA9Q. Use of ka9q-radio allows auto_rx to monitor the entire available bandwidth of a SDR, and decode all radiosonde signals detected within that bandwidth. It uses much less CPU than [SpyServer](https://github.com/projecthorus/radiosonde_auto_rx/wiki/Spyserver-Setup-Instructions), allowing a RPi4 to monitor the entire available bandwidth (8 MHz) of an Airspy R2!
 
-**Note: The ka9q-radio repository is changing rapidly, and updates may break compatibility with auto_rx. The latest known-working ka9q-radio commit is: 770f988955a0dfb380b71d4cf58529cc6f824e67 Please ensure you follow the setup instructions below carefully to obtain the correct commit.**
+**Note: The ka9q-radio repository is changing rapidly, and updates may break compatibility with auto_rx. The latest known-working ka9q-radio commit is: 541c15849cbe59694770ca1b2bbad1835ad3667f Please ensure you follow the setup instructions below carefully to obtain the correct commit.**
 
 **Note: These instructions assume you already have some familiarity with configuring radiosonde_auto_rx. We recommend you start off with a basic single-RTLSDR setup as per the [regular guide](https://github.com/projecthorus/radiosonde_auto_rx/wiki) before trying this.**
 
@@ -46,7 +46,18 @@ Clone the ka9q-radio repository, and checkout the latest known-working commit:
 ```console
 git clone https://github.com/ka9q/ka9q-radio.git
 cd ka9q-radio
-git checkout 770f988955a0dfb380b71d4cf58529cc6f824e67
+git checkout 541c15849cbe59694770ca1b2bbad1835ad3667f
+make -f Makefile.linux 
+sudo make -f Makefile.linux install
+```
+
+**If you already have ka9q-radio installed and need to update to the most recent working commit**, you can do so by running:
+```
+cd ka9q-radio
+git checkout main
+git pull
+git checkout 541c15849cbe59694770ca1b2bbad1835ad3667f
+make clean
 make -f Makefile.linux 
 sudo make -f Makefile.linux install
 ```
