@@ -59,7 +59,7 @@ cd ka9q-radio
 git checkout main
 git pull
 git checkout 541c15849cbe59694770ca1b2bbad1835ad3667f
-make clean
+make -f Makefile.linux clean
 make -f Makefile.linux 
 sudo make -f Makefile.linux install
 ```
