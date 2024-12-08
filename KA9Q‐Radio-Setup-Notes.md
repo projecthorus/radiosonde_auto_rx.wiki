@@ -119,12 +119,17 @@ description = "auto_rx"
 # Since the Airspy R2 can easily cover 8 MHz, we can just set this to 407 MHz to cover the 400-406 MHz
 # radiosonde band.
 frequency = 407m0
+#
 # If required, you can enable a bias-tee output to power a preamplifier.
 #bias = true
+#
 # By default, KA9Q-Radio will use its own AGC to optimize the SDRs gain settings. If you want to set a 
 # fixed gain setting, you can do so by uncommenting the line below, and setting a gain value between 0 and 21,
 # which corresponds to the Airspy's 'linearity' gain settings.
 #gainstep = 17
+#
+# You can also specify a calibration factor for your SDR, specified as a fractional value.
+#calibrate = -1e-6
 
 [telemetry]
 freq = "401m50"
@@ -164,12 +169,17 @@ description = "auto_rx"
 # As the Airspy Mini can only observe ~5 MHz of spectrum at once, we can set this to either
 # 405.6 MHz (405m6, to cover 400-405 MHz) or 406.6 MHz (406m6, to cover 401-405 MHz) depending on where sondes are prevalent in your local area.
 frequency = 405m6
+#
 # If required, you can enable a bias-tee output to power a preamplifier.
 #bias = true
+#
 # By default, KA9Q-Radio will use its own AGC to optimize the SDRs gain settings. If you want to set a 
 # fixed gain setting, you can do so by uncommenting the line below, and setting a gain value between 0 and 21,
 # which corresponds to the Airspy's 'linearity' gain settings.
 #gainstep = 17
+#
+# You can also specify a calibration factor for your SDR, specified as a fractional value.
+#calibrate = -1e-6
 
 [telemetry]
 freq = "401m50"
