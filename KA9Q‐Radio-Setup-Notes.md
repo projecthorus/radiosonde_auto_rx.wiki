@@ -2,7 +2,7 @@ Last updated: 2024-12-12
 
 [ka9q-radio](https://github.com/ka9q/ka9q-radio) is a very high performance multi-channel SDR server and demodulator, written by Phil Karn, KA9Q. Use of ka9q-radio allows auto_rx to monitor the entire available bandwidth of a SDR, and decode all radiosonde signals detected within that bandwidth. It uses much less CPU than [SpyServer](https://github.com/projecthorus/radiosonde_auto_rx/wiki/Spyserver-Setup-Instructions), allowing a RPi4 to monitor the entire available bandwidth (8 MHz) of an Airspy R2!
 
-**Note: The ka9q-radio repository is changing rapidly, and updates may break compatibility with auto_rx. The latest known-working ka9q-radio commit is: ff7fe26a12909317b26bdb24a0576db87c15baf2** 
+**Note: The ka9q-radio repository is changing rapidly, and updates may break compatibility with auto_rx. The latest known-working ka9q-radio commit is ff7fe26a12909317b26bdb24a0576db87c15baf2 - anything newer may not work!** 
 
 **Please ensure you follow the setup instructions below carefully to obtain the correct commit.**
 
@@ -30,7 +30,7 @@ We currently only support connecting to a single ka9q-radio server, so you need 
 * Airspy Mini - will cover 5 MHz of the band (so close!) with one SDR. Suitable for use in areas where only a portion of the band is used (e.g. Australia, where only 400-403 MHz is used).
 * SDRPlay RSP1A - not officially supported in ka9q-radio, but available in a fork. Will cover the entire 400-406 MHz band with one SDR.
 
-Note that RTLSDR support is currently somewhat broken in ka9q-radio.
+We do not support using RTLSDRs with ka9q-radio.
 
 # 2. Software Installation
 For this section, we assume you've already got a Raspbian or Debian-based system ready to go. 
@@ -301,5 +301,5 @@ docker run \
   ghcr.io/projecthorus/radiosonde_auto_rx:testing
 ```
 
-**Warning - we have had reports that this startup approach doesn't work on Debian 12, with connections to ka9q-server timing out. It has been confirmed to work under Ubuntu 22.04 and Raspbian bookworm.**
+**Warning - we have had reports that this startup approach doesn't work on Debian 12, with connections to ka9q-server timing out. It has been confirmed to work under Ubuntu 22.04 and Raspbian bookworm. User on Debian 12 will likely need to run a 'native' install of auto_rx.**
 
