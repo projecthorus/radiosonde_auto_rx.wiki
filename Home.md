@@ -1,7 +1,7 @@
 ![auto_rx logo](https://github.com/projecthorus/radiosonde_auto_rx/raw/master/autorx.png)
 
 # radiosonde_auto_rx - Automatic Radiosonde Receiver Utilities
-**Last Updated: 2024-01-31**
+**Last Updated: 2024-12-15**
 
 This project is built around [rs1279's RS](https://github.com/rs1729/RS) demodulators, and provides a set of utilities ('auto_rx') to allow automatic reception and uploading of [Radiosonde](https://en.wikipedia.org/wiki/Radiosonde) positions to multiple services, including:
 
@@ -56,30 +56,27 @@ All software within this repository is licensed under the GNU General Public Lic
 Radiosonde telemetry data captured via this software and uploaded into the [Sondehub](https://sondehub.org/) Database system is licensed under [Creative Commons BY-SA v2.0](https://creativecommons.org/licenses/by-sa/2.0/). 
 Telemetry data uploaded into the APRS-IS network is generally considered to be released into the public domain. 
 
-By uploading data into these systems (by enabling the relevant uploaders within the `station.cfg` file) you as the user agree for your data to be made available under these licenses. Note that uploading to Sondehub is enabled by default. 
+By uploading data into these systems (by enabling the relevant uploaders within the `station.cfg` file) you as the user agree for your data to be made available under these licenses. Note that uploading to SondeHub is enabled by default. 
 
 # Setup Guide
 
 ## 1. General Theory of Operation
 This software performs the following steps:
-1. Use rtl_power to scan across a user-defined frequency range, and detect peaks in the spectrum.
-2. For each detected peak frequency, run the rs_detect utility, which determines if a radiosonde signal is present, and what type it is. This detection is performed using correlation, and will detect a sonde many dB below the threshold where a decode is possible.
+1. Obtains a spectrum capture (using rtl_power or other utilities) across a user-defined frequency range, and detect peaks in the spectrum.
+2. For each detected peak frequency, compare the received signal with known radiosonde 'signatures', to determine if a radiosonde is present and what kind it is. This will detect a sonde many dB below the threshold where a decode is possible.
 3. If a radiosonde signal is found, start demodulating it, and upload data to various internet services.
 4. If no peaks are found, or if no packets are heard from the radiosonde in a given amount of time (3 minutes by default), go back to step 1.
 
-The latest versions can make use of multiple RTLSDRs to allow for tracking of many radiosondes simultaneously. The number of simultaneous radiosondes you can track is limited only by the number of RTLSDRs you have setup!
+auto_rx can operate using one or more RTLSDRs (where each RTLSDR provides decoding support for one radiosonde), or can also make use of an Airspy (R2 or Mini) to watch the [entire radiosonde band simultaneously](https://github.com/projecthorus/radiosonde_auto_rx/wiki/KA9Q%E2%80%90Radio-Setup-Notes)!
 
-It is also possible to connect auto_rx to an AirSpy SpyServer, allowing decoding of all radiosonde within the SpyServer's reception bandwidth. [Refer here](https://github.com/projecthorus/radiosonde_auto_rx/wiki/Network-SDR-Decoding-Instructions) for more information.
-
-By running auto_rx continuously, not just at known radiosonde launch times, you may see other radiosonde launches (military or otherwise) that would otherwise go un-noticed. Here in Australia, we discovered the Bureau of Meteorology's Ozone sounding schedule this way (which was later confirmed by the Bureau - thanks guys!).
+auto_rx is intended to be run continuously, to monitor for any radiosondes that might be launched in your area. By running auto_rx continuously, not just at known radiosonde launch times, you may see other radiosonde launches (military or otherwise) that would otherwise go un-noticed.
 
 ## 2. Hardware Requirements
-* Ideally, a standalone single-board computer (Raspberry Pi 3 or newer, ODroid, etc...) to run the software. Other Linux machines will also work. It has been reported to work under WSL, though I cannot provide any support for this.
-* A RTLSDR receiver, or the SpyServer software connected to an AirSpy Mini/R2.
+* Ideally, a standalone single-board computer (Raspberry Pi 3 or newer, ODroid, etc...) to run the software. Other Linux machines will also work.
+* A RTLSDR receiver, or the KA9Q-Radio software connected to an AirSpy Mini/R2.
   * A receiver with a TCXO is *mandatory*, and you must make sure the PPM offset value is set correctly ([see here](https://github.com/projecthorus/radiosonde_auto_rx/wiki/Configuration-Settings#important-settings)). The demodulators are quite sensitive to frequency offsets, and the warm-up drift of the non-TCXO RTLSDRs is enough to throw it off. I've had great success with the [RTL-SDR.com 'v3' dongles](https://www.rtl-sdr.com/buy-rtl-sdr-dvb-t-dongles/). The [NooElec SMArt](https://www.nooelec.com/store/sdr/sdr-receivers/nesdr/nesdr-smart-sdr.html) dongles (with the TCXO option) are also good.
 * An antenna suitable for receiving on 400-406 MHz (a basic [1/4 wave monopole](https://m0ukd.com/calculators/quarter-wave-ground-plane-antenna-calculator/) is usually good enough). If you have an 70cm amateur-band antenna, that will probably work fine too.
 * For optimal receive performance, a preamplifier and a band-pass filter, like [this one](https://store.uputronics.com/index.php?route=product/product&path=59&product_id=54). You can still achieve pretty good results without one.
-* For those in the US trying to receive 1680 MHz LMS6 sondes, a higher gain antenna (short helical) and a [preamp](https://www.nooelec.com/store/sawbird-plus-goes.html) is required.
 
 ## 3. Setup & Configuration - Docker
 Probably the easiest way to get auto_rx going is using Docker - A guide on setting up using Docker is available here: https://github.com/projecthorus/radiosonde_auto_rx/wiki/Docker
