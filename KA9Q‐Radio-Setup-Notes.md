@@ -169,7 +169,7 @@ device = airspy
 description = "auto_rx"
 # The airspy frequency must be set at least 600 kHz above the highest frequency we wish to observe.
 # As the Airspy Mini can only observe ~5 MHz of spectrum at once, we can set this to either
-# 405.6 MHz (405m6, to cover 400-405 MHz) or 406.6 MHz (406m6, to cover 401-405 MHz) depending on where sondes are prevalent in your local area.
+# 405.6 MHz (405m6, to cover 400-405 MHz) or 406.6 MHz (406m6, to cover 401-406 MHz) depending on where sondes are prevalent in your local area.
 frequency = 405m6
 #
 # If required, you can enable a bias-tee output to power a preamplifier.
