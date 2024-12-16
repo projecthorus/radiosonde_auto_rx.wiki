@@ -154,6 +154,8 @@ As with the Airspy R2, we need to set the frequency in the ka9q-radio configurat
 
 Refer to the [ka9q-radio documentation](https://github.com/ka9q/ka9q-radio/blob/main/docs/airspy.md#airspy-r2-only-options) for details on Airspy-specific configuration options.
 
+**_Note: It is possible to run the Airspy Mini at 20 MHz (real) sample rate, like the Airspy R2. However, this is not supported by the manufacturer and can result in overheating if additional thermal transfer material and heatsinking is not added._**
+
 **ka9q-radio - /etc/radio/radiod@airspymini-autorx.conf**
 ```
 [global]
@@ -182,6 +184,10 @@ frequency = 405m6
 #
 # You can also specify a calibration factor for your SDR, specified as a fractional value.
 #calibrate = -1e-6
+#
+# Uncomment this to run your Airspy Mini at 20 MHz sample rate (same at the Airspy R2)
+# NOTE - This can result in your Airspy Mini overheating if you do not add additional thermal material inside it, and heatsink the case!
+#samprate = 20000000
 
 [telemetry]
 freq = "401m50"
