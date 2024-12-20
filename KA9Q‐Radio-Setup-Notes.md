@@ -26,9 +26,11 @@ Known-working platforms include:
 ## Receiver Hardware
 We currently only support connecting to a single ka9q-radio server, so you need to be able to cover your entire frequency range of interest with a single SDR.
 
-* Airspy R2 - will cover the entire 400-406 MHz radiosonde band with one SDR. Suitable for use in Europe or countries where the entire 400-406 MHz range is utilised.
-* Airspy Mini - will cover 5 MHz of the band (so close!) with one SDR. Suitable for use in areas where only a portion of the band is used (e.g. Australia, where only 400-403 MHz is used).
-* SDRPlay RSP1A - not officially supported in ka9q-radio, but available in a fork. Will cover the entire 400-406 MHz band with one SDR.
+* Airspy R2 / Airspy Mini - Both the Airspy R2 and Mini can cover the entire radiosonde band, when run at their maximum sample rate (20 MHz real sampling - yes, the Mini can do this too!). However, some notes:
+  * KA9Q-Radio uses the real-valued samples from the Airspy receivers, which are normally converted to IQ by the Airspy drivers. So, 20 MHz sample rate means ~8 MHz usable bandwidth, 12 MHz sample rate means ~5 MHz usable bandwidth.
+  * While the Airspy Mini *can* run at 20 MHz sample rate, it has more spurs than the R2 due to its cheaper build. Depending on your situation, this may or may not impact you. [See here for some comparisons](https://github.com/projecthorus/radiosonde_auto_rx/wiki/Airspy-Mini-vs-R2-Notes)
+
+There is also now support for the SDRPlay RSP1A. This will cover the entire 400-406 MHz band with one SDR.
 
 We do not support using RTLSDRs with ka9q-radio.
 
@@ -80,9 +82,9 @@ This can take many hours to run, so set the fftwf-wisdom command going and come 
 
 ```
 cd /etc/fftw/
-# For Airspy R2, run:
+# For Airspy R2 (or Airspy Mini running at 20 MHz sample rate), run:
 time sudo fftwf-wisdom -v -T 1 -o nwisdom rof500000 cob2400 cob1250 cob1202 cob1200
-# For Airspy Mini, run:
+# For Airspy Mini running at 12 MHz sample rate, run:
 time sudo fftwf-wisdom -v -T 1 -o nwisdom rof300000 cob2400 cob1250 cob1202 cob1200
 # For SDRPlay, run:
 # TODO!!!!!!
@@ -148,13 +150,14 @@ sudo systemctl start radiod@airspy-autorx
 ```
 
 ### Airspy Mini
-An Airspy Mini can provide approximately 5 MHz of usable receive bandwidth, and with KA9Q is operated in 'real' mode at 12 MHz. 
+An Airspy Mini can provide approximately 5 MHz of usable receive bandwidth, and with KA9Q is operated in 'real' mode at 12 MHz by default. 
 
 As with the Airspy R2, we need to set the frequency in the ka9q-radio configuration to ~600 kHz above the highest frequency of interest. E.g. to observe 400-405 MHz, set the frequency to 405.6 MHz. 
 
+You can also run the Airspy Mini at 20 MHz real sample rate, giving it the same coverage as an Airspy R2 (8 MHz), with [some performance caveats](https://github.com/projecthorus/radiosonde_auto_rx/wiki/Airspy-Mini-vs-R2-Notes), by uncommenting the `samprate = 20000000` line in the config below.
+
 Refer to the [ka9q-radio documentation](https://github.com/ka9q/ka9q-radio/blob/main/docs/airspy.md#airspy-r2-only-options) for details on Airspy-specific configuration options.
 
-**_Note: It is possible to run the Airspy Mini at 20 MHz (real) sample rate, like the Airspy R2. However, this is not supported by the manufacturer and can result in overheating if additional thermal transfer material and heatsinking is not added._**
 
 **ka9q-radio - /etc/radio/radiod@airspymini-autorx.conf**
 ```
@@ -186,7 +189,7 @@ frequency = 405m6
 #calibrate = -1e-6
 #
 # Uncomment this to run your Airspy Mini at 20 MHz sample rate (same at the Airspy R2)
-# NOTE - This can result in your Airspy Mini overheating if you do not add additional thermal material inside it, and heatsink the case!
+# Note that the Mini has more spurs when operating at this rate.
 #samprate = 20000000
 
 [telemetry]
@@ -285,7 +288,7 @@ sdr_port = 5555
 [search_params]
 # NOTE: These frequencies must not exceed the available range of the KA9Q server's SDR, otherwise odd behaviour may occur.
 # For an Airspy R2, we can cover the entire radiosonde band, so using a min of 400.05 and a max of 406.0 is fine.
-# For an Airspy Mini, you will need to adjust these values to fit within the available range you have configured in ka9q-radio
+# For an Airspy Mini running at 12 MHz, you will need to adjust these values to fit within the available range you have configured in ka9q-radio
 #  e.g. 400.05 to 405.0 MHz
 min_freq = 400.05
 max_freq = 406.0
