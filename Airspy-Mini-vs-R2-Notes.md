@@ -14,4 +14,5 @@ I'm already limited by my local noise, so that slightly higher terminated noise 
 
 So... what to make of all this? 
 * In most situations, the Airspy Mini is *probably* fine for covering the entire radiosonde band.
+* If the spurs end up over where a radiosonde is, you can try adjusting the VFO frequency a little, as the spurs should remain fixed relative to the VFO frequency. e.g. change `frequency = 407m0` to `frequency = 407m1` to shift the spurs by 100 kHz.
 * If you want to try and optimise out the very last dBs of performance, then consider an Airspy R2.
