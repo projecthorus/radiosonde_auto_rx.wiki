@@ -86,8 +86,8 @@ cd /etc/fftw/
 time sudo fftwf-wisdom -v -T 1 -o nwisdom rof500000 cob2400 cob1250 cob1202 cob1200
 # For Airspy Mini running at 12 MHz sample rate, run:
 time sudo fftwf-wisdom -v -T 1 -o nwisdom rof300000 cob2400 cob1250 cob1202 cob1200
-# For SDRPlay, run:
-# TODO!!!!!!
+# For SDRPlay (@ 10MS/s), run:
+time sudo fftwf-wisdom -v -T 1 -o nwisdom cof250000 cob2400 cob1250 cob1202 cob1200
 # Then, run:
 ls -l nwisdom wisdomf 
 # If wisdomf doesn't exists, then just copy nwisdom to it. If wisdomf exists, check that nwisdom is larger than it before copying over it.
@@ -207,9 +207,7 @@ sudo systemctl start radiod@airspymini-autorx
 ```
 
 ### SDRPlay
-The SDRPlay implementation uses Franco Venturi's [fork](https://github.com/fventuri/ka9q-radio/tree/sdrplay) of KA9Q-Radio. This has been tested on a Pi 5 with an RSP1B. Note that SDRPlay support is not present in the main KA9Q-Radio repository, and will likely never be due to the closed-source driver.
-
-**WARNING: This fork is now quite dated, and may not longer be compatible with auto_rx.**
+The SDRPlay RSP1-series radios can provide approximately 8MHz of usable bandwidth when configured for 10MS/s. It is recommended to use a preamplifier with the RSP1 series receivers to provide the best noise figure. 
 
 
 **ka9q-radio - /etc/radio/radiod@sdrplay-autorx.conf**
@@ -241,7 +239,7 @@ rf-gr = 0
 # Use this OR if-att
 if-agc = 1
 if-agc-rate = 0
-if-agc-setpoint-dbfs = -10
+if-agc-setpoint-dbfs = -20
 if-agc-attack-ms = 10
 if-agc-decay-ms = 500
 if-agc-decay-delay-ms = 200
@@ -311,4 +309,3 @@ docker run \
 ```
 
 **Warning - we have had reports that this startup approach doesn't work on Debian 12, with connections to ka9q-server timing out. It has been confirmed to work under Ubuntu 22.04 and Raspbian bookworm. User on Debian 12 will likely need to run a 'native' install of auto_rx.**
-
