@@ -1,4 +1,4 @@
-Last updated: 2024-12-12
+Last updated: 2024-12-20
 
 [ka9q-radio](https://github.com/ka9q/ka9q-radio) is a very high performance multi-channel SDR server and demodulator, written by Phil Karn, KA9Q. Use of ka9q-radio allows auto_rx to monitor the entire available bandwidth of a SDR, and decode all radiosonde signals detected within that bandwidth. It uses much less CPU than [SpyServer](https://github.com/projecthorus/radiosonde_auto_rx/wiki/Spyserver-Setup-Instructions), allowing a RPi4 to monitor the entire available bandwidth (8 MHz) of an Airspy R2!
 
@@ -207,8 +207,17 @@ sudo systemctl start radiod@airspymini-autorx
 ```
 
 ### SDRPlay
-The SDRPlay RSP1-series radios can provide approximately 8MHz of usable bandwidth when configured for 10MS/s. It is recommended to use a preamplifier with the RSP1 series receivers to provide the best noise figure. 
+The SDRPlay RSP1-series radios can provide approximately 8MHz of usable bandwidth when configured for 10MS/s. It is recommended to use a preamplifier with the RSP1 series radios to provide the best noise figure. 
 
+ka9q-radio requires the [SDRPlay API](https://www.sdrplay.com/api/) (tested on v3.15) to be used with the SDRPlay radios. 
+
+Additionally, ka9q-radio must be compiled with a different makefile that includes the SDRPlay API linker option:
+
+```console
+make -f Makefile.sdrplay
+```
+
+NOTE: Due to the closed-source nature of the SDRPlay API, support from the ka9q-radio and auto_rx developers is minimal. The settings listed below are known to work with ka9q-radio commit `c211b11e190934bfee18e77dc535d24efe70e326`. 
 
 **ka9q-radio - /etc/radio/radiod@sdrplay-autorx.conf**
 
