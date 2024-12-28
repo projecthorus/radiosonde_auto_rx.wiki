@@ -314,7 +314,7 @@ docker run \
   -v ~/radiosonde_auto_rx/log/:/opt/auto_rx/log/ \
   -v /var/run/dbus:/var/run/dbus \
   -v /var/run/avahi-daemon/socket:/var/run/avahi-daemon/socket \
-  ghcr.io/projecthorus/radiosonde_auto_rx:testing
+  ghcr.io/projecthorus/radiosonde_auto_rx:latest
 ```
 
 **Warning - we have had reports that this startup approach doesn't work on Debian 12, with connections to ka9q-server timing out. It has been confirmed to work under Ubuntu 22.04 and Raspbian bookworm. User on Debian 12 will likely need to run a 'native' install of auto_rx.**
