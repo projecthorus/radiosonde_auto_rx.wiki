@@ -70,3 +70,20 @@ Note that you'll need an internet connection going for the next few steps, as th
 ## 3. Booting up for the first time
 * Plug your microSD card into your Raspberry Pi, hook up an ethernet cable if not connecting via WiFi, and power it up!
 * On first boot a few actions are run to expand the SD card filesystem and do a few other things, so it can take a little while before the RPi shows up on your network.
+
+### 3.1 Finding your RPi on the network and connecting via SSH
+We now need to connect to your RPi via SSH. Depending on your OS, SSH might already be available via a terminal or command prompt. If not, you may need to install some other software (e.g. on Windows, [PuTTY](https://www.putty.org/))
+
+Depending on how your network is configured, you may be able to connect to your Pi using the hostname we set earlier, with `.local` on the end, e.g. `sondevk5qi.local` 
+From a terminal you would run:
+```console
+ssh pi@sondevk5qi.local
+```
+(Replacing `pi` with your username, if you changed it.)
+
+You should then get a password prompt, and once entered, you should be in!
+
+If this doesn't work, you may need to find the IP address of your RPi. You might be able to find this from a page on your router ('DHCP Leases' or similar), or there are other apps like [Fing](https://www.fing.com/app/) that can help here. 
+
+## 4. Next Steps
+From here, you can now start to setup radiosonde_auto_rx - we recommend using the [Docker-based installation guide](https://github.com/projecthorus/radiosonde_auto_rx/wiki/Docker).
