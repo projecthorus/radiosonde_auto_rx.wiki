@@ -91,20 +91,10 @@ PermissionError: [Errno 1] Operation not permitted
 ```
 You can confirm you are experiencing this by running: `docker logs radiosonde_auto_rx`
 
-If you can't update to a more recent version of Raspbian (please do...) then a quick solution is to log-in to the Raspberry Pi via SSH (or otherwise), and run the commands:
-```
-wget http://ftp.us.debian.org/debian/pool/main/libs/libseccomp/libseccomp2_2.5.1-1~bpo10+1_armhf.deb
-sudo dpkg -i libseccomp2_2.5.1-1~bpo10+1_armhf.deb
-```
-Note that the above URL is valid for 32-bit Raspbian, running on a RPI 2/3/4 and Zero W2 only. For stations running on an original Zero W, you will probably need to use this link: http://ftp.us.debian.org/debian/pool/main/libs/libseccomp/libseccomp2_2.5.1-1~bpo10+1_armel.deb (untested)
-
-Then, re-start the container by running:
-```
-docker stop radiosonde_auto_rx
-docker start radiosonde_auto_rx
-```
+At this stage we can no longer support radiosonde_auto_rx on these older versions of Raspbian. Please update!
 
 ## 2. Other useful commands
+These commands may be useful when performing maintenance on your system.
 
 ### 2.1. Pulling the latest version of the container (Updating)
 
