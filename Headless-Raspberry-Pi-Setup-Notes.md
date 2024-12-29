@@ -27,7 +27,7 @@ Note that you'll need an internet connection going for the next few steps, as th
 <img width="683" alt="Screen Shot 2024-12-29 at 17 13 01" src="https://github.com/user-attachments/assets/d4dce792-03a1-41f0-9a7d-9c52bded334f" />
 
 
-* Depending on your Raspberry Pi model, select either "Raspberry Pi OS Lite (64-bit)" or "Raspberry Pi OS Lite (64-bit)"
+* Depending on your Raspberry Pi model, select either "Raspberry Pi OS Lite (64-bit)" or "Raspberry Pi OS Lite (32-bit)"
  * For RPi 3B+, RPi 4 and RPi 5, use the 64-bit version. For everything else use 32-bit.
 
 <img width="682" alt="Screen Shot 2024-12-29 at 17 13 06" src="https://github.com/user-attachments/assets/3c9cb250-ea61-438b-a571-21d66b832735" />
