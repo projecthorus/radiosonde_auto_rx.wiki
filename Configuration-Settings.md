@@ -27,7 +27,7 @@ Note that the serial number can use any ASCII characters!
 
 Once you have set the serial numbers on your RTLSDRs, set the `[sdr]->sdr_quantity` field as appropriate, and set the `[sdr_1]/[sdr_2]/etc->device_idx` fields to the serial numbers. The ppm, gain and bias settings are set individually for each configured RTLSDR.
 
-WARNING: If running multiple RTLSDRs, do not use serial numbers 0, 1, or '00000001'. The rtl utilities will sometimes try and interpret the serial as an index. This can lead to rtl_test getting confused and trying to test incorrect SDRs, leading to odd behaviour. It is strongly suggested you use serial numbers with non-numerical characters 'SDR00002', 'SDR00003', etc, to ensure the serial numbers are truly unique.
+WARNING: If running multiple RTLSDRs, do not use serial numbers 0, 1, or '00000001'. The rtl utilities will sometimes try and interpret the serial as an index. This can lead to rtl_test getting confused and trying to test incorrect SDRs, leading to odd behaviour. It is strongly suggested you use serial numbers with non-numerical characters 'SDR00002', 'SDR00004', etc, to ensure the serial numbers are truly unique.
 
 WARNING: Running multiple RTLSDRs directly off a Raspberry Pi's USB ports can lead to serious instability of the Pi's USB bus due to brownouts. Use an external powered USB hub if you're going to run multiple RTLSDRs.
 
