@@ -25,6 +25,8 @@ There are a few commercial antenna options for the 400-406 MHz radiosonde band. 
 ### Coaxial Cable
 What coaxial cable to buy depends on your installation situation. If your receiver and antenna are going to be more than 20m apart, we would recommend using lower-loss coax like Times Microwave LMR400, otherwise thinner coax like Times Microwave LMR240 or similar will be sufficient.
 
+Custom-made coaxial cable patch leads are available from a range of RF supplies around the world.
+
 Other things to consider for your installation:
 * If using a preamplifier, mounting this in an enclosure near the antenna can allow you to maintain receive system performance, and let you use thinner coaxial cable from the antenna & preamplifier to the receiver.
 * If in a lightning-prone area, use a gas-discharge lightning arrestor connected to a good earth at the location your coax enters the building your receiver is housed. 
