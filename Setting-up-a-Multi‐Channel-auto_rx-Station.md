@@ -22,6 +22,8 @@ There are a few commercial antenna options for the 400-406 MHz radiosonde band. 
 * [Sirio CX 395](https://sirio.store/index.php?main_page=product_info&products_id=87)
 * [Vinnant FE-403P](https://vinnant.sk/store/product/fe403-p)
 
+The antenna will need to be mounted to a mast, ideally above surrounding obstructions.
+
 ### Coaxial Cable
 What coaxial cable to buy depends on your installation situation. If your receiver and antenna are going to be more than 20m apart, we would recommend using lower-loss coax like Times Microwave LMR400, otherwise thinner coax like Times Microwave LMR240 or similar will be sufficient.
 
