@@ -7,6 +7,8 @@ Last updated: 2025-03-10
 * For use with auto_rx master/main branch: 82e3f73f3bddb81740d0e4b22a1cb30dba46309e
 * For use with auto_rx testing branch: 82e3f73f3bddb81740d0e4b22a1cb30dba46309e
 
+** WARNING WARNING - There are known issues with this commit on Debian 13 / Ubuntu 25. We are working on a fix.**
+
 **Please ensure you follow the setup instructions below carefully to obtain the correct commit.**
 
 **Note: These instructions assume you already have some familiarity with configuring radiosonde_auto_rx. We recommend you start off with a basic single-RTLSDR setup as per the [regular guide](https://github.com/projecthorus/radiosonde_auto_rx/wiki) before trying this.**
