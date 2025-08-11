@@ -7,7 +7,7 @@ Last updated: 2025-03-10
 * For use with auto_rx master/main branch: 82e3f73f3bddb81740d0e4b22a1cb30dba46309e
 * For use with auto_rx testing branch: 82e3f73f3bddb81740d0e4b22a1cb30dba46309e
 
-** WARNING WARNING - There are known issues with this commit on Debian 13 / Ubuntu 25. We are working on a fix.**
+**WARNING WARNING - There are known issues with this commit on Debian 13 / Ubuntu 25. We are investigating a fix for this.**
 
 **Please ensure you follow the setup instructions below carefully to obtain the correct commit.**
 
