@@ -24,6 +24,12 @@ $ git checkout testing
 $ git pull
 ```
 
+If you are on the testing branch and want to switch back to master, then you need to run:
+```
+$ git checkout master
+$ git pull
+```
+
 Then you should re-build the decoder binaries by running:
 ```
 $ cd auto_rx
