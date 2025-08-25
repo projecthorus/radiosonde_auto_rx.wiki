@@ -18,6 +18,12 @@ $ git pull
 
 If you are given a warning along the lines of `your local changes to the following files would be overwritten`, then you've made some kind of change to the version-controlled parts of auto_rx. If you wish to keep the changes, then copy out the listed files somewhere else. Then, to revert the auto_rx files back to their version-controlled versions, run `git stash`, and then re-run `git pull`.
 
+If you want to switch to the testing branch of auto_rx, then you need to run:
+```
+$ git checkout testing
+$ git pull
+```
+
 Then you should re-build the decoder binaries by running:
 ```
 $ cd auto_rx
