@@ -1,13 +1,10 @@
-Last updated: 2025-03-10
+Last updated: 2025-11-15
 
 [ka9q-radio](https://github.com/ka9q/ka9q-radio) is a very high performance multi-channel SDR server and demodulator, written by Phil Karn, KA9Q. Use of ka9q-radio allows auto_rx to monitor the entire available bandwidth of a SDR, and decode all radiosonde signals detected within that bandwidth. It uses much less CPU than [SpyServer](https://github.com/projecthorus/radiosonde_auto_rx/wiki/Spyserver-Setup-Instructions), allowing a RPi4 to monitor the entire available bandwidth (8 MHz) of an Airspy R2!
 
-**Note: The ka9q-radio repository is changing rapidly, and updates may break compatibility with auto_rx. The latest known-working ka9q-radio commits are:**
+**Note: The ka9q-radio repository is changing rapidly, and updates may break compatibility with auto_rx. We highly recommend using the auto_rx testing branch if using ka9q-radio The latest known-working ka9q-radio commits are:**
 
-* For use with auto_rx master/main branch: 82e3f73f3bddb81740d0e4b22a1cb30dba46309e
 * For use with auto_rx testing branch: e1224dcd1991637ba8e1caa68cd802e1b22933de
-
-**WARNING WARNING - There are known issues with this commit on Debian 13 / Ubuntu 25. We are investigating a fix for this.**
 
 **Please ensure you follow the setup instructions below carefully to obtain the correct commit.**
 
@@ -34,8 +31,8 @@ We currently only support connecting to a single ka9q-radio server, so you need 
 * Airspy R2 / Airspy Mini - Both the Airspy R2 and Mini can cover the entire radiosonde band, when run at their maximum sample rate (20 MHz real sampling - yes, the Mini can do this too!). However, some notes:
   * KA9Q-Radio uses the real-valued samples from the Airspy receivers, which are normally converted to IQ by the Airspy drivers. So, 20 MHz sample rate means ~8 MHz usable bandwidth, 12 MHz sample rate means ~5 MHz usable bandwidth.
   * While the Airspy Mini *can* run at 20 MHz sample rate, it has more spurs than the R2 due to its cheaper build. Depending on your situation, this may or may not impact you. [See here for some comparisons](https://github.com/projecthorus/radiosonde_auto_rx/wiki/Airspy-Mini-vs-R2-Notes)
-
-There is also now support for the SDRPlay RSP1A. This will cover the entire 400-406 MHz band with one SDR.
+* HydraSDR - Same settings and performance as for the Airspy R2.
+* SDRPlay RSP1A (limited support)
 
 We do not support using RTLSDRs with ka9q-radio.
 
@@ -56,8 +53,8 @@ Clone the ka9q-radio repository, and checkout the latest known-working commit:
 git clone https://github.com/ka9q/ka9q-radio.git
 cd ka9q-radio
 git checkout e1224dcd1991637ba8e1caa68cd802e1b22933de
-make -f Makefile.linux 
-sudo make -f Makefile.linux install
+make
+sudo make install
 ```
 
 **If you already have ka9q-radio installed and need to update to the most recent working commit**, you can do so by running:
@@ -66,9 +63,9 @@ cd ka9q-radio
 git checkout main
 git pull
 git checkout e1224dcd1991637ba8e1caa68cd802e1b22933de
-make -f Makefile.linux clean
-make -f Makefile.linux 
-sudo make -f Makefile.linux install
+make clean
+make
+sudo make install
 ```
 If you hit errors when building, you may be missing new package dependencies. Look further up in this guide for the `apt install` command and re-run this to ensure you have everything needed.
 
@@ -87,7 +84,7 @@ This can take many hours to run, so set the fftwf-wisdom command going and come 
 
 ```
 cd /etc/fftw/
-# For Airspy R2 (or Airspy Mini running at 20 MHz sample rate), run:
+# For Airspy R2 / HydraSDR (or Airspy Mini running at 20 MHz sample rate), run:
 time sudo fftwf-wisdom -v -T 1 -o nwisdom rof500000 cob2400 cob1250 cob1202 cob1200
 # For Airspy Mini running at 12 MHz sample rate, run:
 time sudo fftwf-wisdom -v -T 1 -o nwisdom rof300000 cob2400 cob1250 cob1202 cob1200
@@ -104,8 +101,8 @@ Refer the sections below for configuration settings for a range of known-working
 
 Create a file at the path specified (e.g. /etc/radio/radiod@airspy-autorx.conf ) and add in the content below.
 
-### Airspy R2
-An Airspy R2 can provide approximately 8 MHz of usable receive bandwidth, and with KA9Q is operated in 'real' mode at 20 MHz. 
+### Airspy R2 / HydraSDR
+An Airspy R2 / HydraSDR can provide approximately 8 MHz of usable receive bandwidth, and with KA9Q is operated in 'real' mode at 20 MHz. 
 
 We need to set the frequency in the ka9q-radio configuration to at least 600 kHz above the highest frequency of interest. E.g. to observe 400-406 MHz, set the frequency to 407 MHz.
 
@@ -216,7 +213,7 @@ The SDRPlay RSP1-series radios can provide approximately 8MHz of usable bandwidt
 
 ka9q-radio requires the [SDRPlay API](https://www.sdrplay.com/api/) (tested on v3.15.2) to be used with the SDRPlay radios. This must be installed before building ka9q-radio.
 
-NOTE: Due to the closed-source nature of the SDRPlay API, support from the ka9q-radio and auto_rx developers is minimal. The settings listed below are known to work with ka9q-radio commit `37bc78643100d7dcb6d33a03274584e067ef9e7b`. 
+NOTE: Due to the closed-source nature of the SDRPlay API, support from the ka9q-radio and auto_rx developers is minimal. The settings listed below are known to work with ka9q-radio commit `37bc78643100d7dcb6d33a03274584e067ef9e7b`, but have not yet been tested on anything newer. 
 
 **ka9q-radio - /etc/radio/radiod@sdrplay-autorx.conf**
 
@@ -316,4 +313,4 @@ docker run \
   ghcr.io/projecthorus/radiosonde_auto_rx:latest
 ```
 
-**Warning - we have had reports that this startup approach doesn't work on Debian 12, with connections to ka9q-server timing out. It has been confirmed to work under Ubuntu 22.04 and Raspbian bookworm. User on Debian 12 will likely need to run a 'native' install of auto_rx.**
+**Warning - we have had reports that this startup approach doesn't work on Debian 12, with connections to ka9q-server timing out. It has been confirmed to work under Ubuntu 22.04 and Raspbian bookworm. User on Debian 12 may need to run a 'native' install of auto_rx.**
