@@ -90,10 +90,9 @@ time sudo fftwf-wisdom -v -T 1 -o nwisdom rof500000 cob2400 cob1250 cob1202 cob1
 time sudo fftwf-wisdom -v -T 1 -o nwisdom rof300000 cob2400 cob1250 cob1202 cob1200
 # For SDRPlay (@ 10MS/s), run:
 time sudo fftwf-wisdom -v -T 1 -o nwisdom cof250000 cob2400 cob1250 cob1202 cob1200
-# Then, run:
-ls -l nwisdom wisdomf 
-# If wisdomf doesn't exists, then just copy nwisdom to it. If wisdomf exists, check that nwisdom is larger than it before copying over it.
-cp -i nwisdom wisdomf
+
+# Once your chosen command has finished, run:
+sudo cp -i nwisdom wisdomf
 ```
 
 ## 2.2. KA9Q-Radio Configuration
