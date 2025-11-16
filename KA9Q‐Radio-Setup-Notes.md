@@ -75,6 +75,8 @@ Add your user to the `radio` group. This allows you to edit the contents of /etc
 sudo usermod -aG radio $(whoami)
 ```
 
+For this to take effect, you will probably need to log out and log back in (or just restart).
+
 **FFTW Wisdom file generation**
 (Reference: [ka9q-radio/docs/FFTW3.md](https://github.com/ka9q/ka9q-radio/blob/main/docs/FFTW3.md))
 
