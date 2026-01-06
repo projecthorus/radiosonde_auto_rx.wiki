@@ -1,5 +1,11 @@
 This page attempts to keep a log of additions / changes to the [station.cfg](https://github.com/projecthorus/radiosonde_auto_rx/blob/master/auto_rx/station.cfg.example) file, so that users can add/modify the relevant settings instead of having to re-do their configuration from scratch.
 
+## Version 1.8.2 (in beta)
+* Added a `close_on_encrypted` option in the 'Demodulator / Decoder Tweaks' section, defaulted to `True`. If set to `False`, decoders will continue to receive encrypted radiosondes, though no data will be uploaded to sondehub or anywhere else.
+* Added a `max_async_scan_workers` setting in the 'Advanced' section, defaulted to 4. This applies only to stations using ka9q-radio, and sets how many concurrent detection tasks to run.
+* Added `enable_realtime_filter` (defaults to `True`) and `max_velocity` (defaults to 300 m/s) settings in the 'Position Filtering' section, which controls settings for a DFM position filtering. These defaults should be sufficient to help filter out corrupted DFM17 positions.
+
+
 ## Version 1.8.0
 * Added an `azimuth_only` option in the `[rotator]` section, defaulted to `False`. If set to `True`, all elevation data will be clamped to 0 before commanding a rotator. Hopefully useful for azimuth-only rotators.
 * Added the `ozi_host` and `payload_summary_host` options in the `[oziplotter]` section, defaulting to `<broadcast>`. These allow directing the UDP payload summary and ozimux packets to a specific host, if required by a particular network configuration.
