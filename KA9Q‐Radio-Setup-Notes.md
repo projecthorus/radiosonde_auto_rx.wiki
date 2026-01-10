@@ -107,7 +107,7 @@ An Airspy R2 / HydraSDR can provide approximately 8 MHz of usable receive bandwi
 
 We need to set the frequency in the ka9q-radio configuration to at least 600 kHz above the highest frequency of interest. E.g. to observe 400-406 MHz, set the frequency to 407 MHz.
 
-Refer to the [ka9q-radio documentation](https://github.com/ka9q/ka9q-radio/blob/main/docs/airspy.md#airspy-r2-only-options) for details on Airspy-specific configuration options.
+Refer to the [ka9q-radio documentation](https://github.com/ka9q/ka9q-radio/blob/main/docs/SDR/airspy.md) for details on Airspy-specific configuration options.
 
 **ka9q-radio - /etc/radio/radiod@airspy-autorx.conf**
 ```
