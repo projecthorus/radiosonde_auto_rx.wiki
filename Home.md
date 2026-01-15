@@ -1,7 +1,7 @@
 ![auto_rx logo](https://github.com/projecthorus/radiosonde_auto_rx/raw/master/autorx.png)
 
 # radiosonde_auto_rx - Automatic Radiosonde Receiver Utilities
-**Last Updated: 2024-12-15**
+**Last Updated: 2026-01-15**
 
 This project is built around [rs1279's RS](https://github.com/rs1729/RS) demodulators, and provides a set of utilities ('auto_rx') to allow automatic reception and uploading of [Radiosonde](https://en.wikipedia.org/wiki/Radiosonde) positions to multiple services, including:
 
@@ -95,35 +95,21 @@ Update your system, then install the required dependencies using:
 ```
 $ sudo apt-get update
 $ sudo apt-get upgrade
-$ sudo apt-get install python3 python3-venv sox git build-essential libtool cmake usbutils libusb-1.0-0-dev rng-tools libsamplerate-dev libatlas3-base libgfortran5 libopenblas-dev
+$ sudo apt-get install python3 python3-venv sox git build-essential libtool cmake usbutils libusb-1.0-0-dev rng-tools libsamplerate-dev libatlas3-base libgfortran5 libopenblas-dev rtl-sdr
 ```
 
-If you are running Raspbian Bookworm, you may be affected by [a known bug](https://www.rtl-sdr.com/raspberry-pi-4-usb-bug-experienced-with-rtl-sdrs-now-fixed-with-kernel-update/) with the Linux v6.1 kernel which will cause RTLSDR issues. You can get around this problem by updating the kernel, then rebooting:
-```
-$ sudo apt install rpi-update
-$ sudo rpi-update
-```
 
-### 4.2. RTL-SDR Utilities
-As we may we wish to use the bias-tee option in the newer v3 RTLSDRs, we need a fairly recent version of the rtl-sdr software. Recent ubuntu distributions provide this support in the rtl-sdr package (package version 0.5.3-12 or newer), and as of 2020, Raspbian supports it too! 
+### 4.2. RTL-SDR Permissions
 
-**WARNING: For RTLSDR v4 support you will likely need to compile the RTL-SDR drivers from source. Refer below.**
-
-**WARNING: There is a known issue with Raspbian running Kernel version 5.10, and the latest Raspbian-supplied rtl-sdr package (v0.6-1), where rtl_fm uses far more CPU than it should. This can be identified by running 'top' while auto_rx is running. If this affects your station, you should compile rtl_sdr from source using the instructions below.**
-
-This means that you can probably just install the rtl-sdr utilities by running:
-```
-$ sudo apt-get install rtl-sdr
-```
-
-If you install via the system package manager, then most likely the required udev rules (which enable the pi user to access the RTLSDR) will not NOT have been installed (... sigh). To install these, run:
+When rtl-sdr is installed via the system package manager, then most likely the required udev rules (which enable the pi user to access the RTLSDR) will not NOT have been installed (... sigh). To install these, run:
 ```
 $ sudo wget -O /etc/udev/rules.d/20-rtlsdr.rules https://raw.githubusercontent.com/osmocom/rtl-sdr/master/rtl-sdr.rules
 ```
 Then, reboot the RPi.
 
 ### 4.2.1 Installing rtl-sdr from source (if required)
-If your package manager's version of rtl-sdr *does not* provide bias-tee support (no -T option), then you will need to compile from source.
+If your package manager's version of rtl-sdr *does not* provide support for the RTLSDR v4, then you will need to compile from source.
+If you don't know what I'm talking about, then just skip to the next section :-)
 
 **IMPORTANT NOTE: Make sure to remove any installations of rtl-sdr already on your system before compiling/installing from source.** (i.e. `sudo apt-get remove rtl-sdr librtlsdr0 librtlsdr-dev`
 
@@ -136,7 +122,6 @@ $ cmake -DINSTALL_UDEV_RULES=ON -DDETACH_KERNEL_DRIVER=ON ../
 $ sudo make install
 $ sudo ldconfig
 ```
-
 
 ### 4.2.2 RTL-DVB Kernel Module Blacklisting
 Because the kernel rtl_dvb driver (yes, these SDRs *can* be used to watch TV after all) will inhibit our intended use, we need to blacklist a few kernel modules.
@@ -226,7 +211,7 @@ Depending on how you have configured the software, you should see output similar
 2023-10-27 03:55:21,019 INFO:Telemetry Logger - Started Telemetry Logger Thread.
 2023-10-27 03:55:21,020 INFO:OziMux - Started OziMux / Payload Summary Exporter
 2023-10-27 03:55:21,021 INFO:Sondehub Uploader - Started Sondehub Uploader Thread.
-2023-10-27 03:55:22,227 INFO:Version - Local Version: 1.7.1 - Up to date!
+2023-10-27 03:55:22,227 INFO:Version - Local Version: 1.8.1 - Up to date!
 2023-10-27 03:55:22,228 INFO:Task Manager - SDR #0 has been allocated to Scanner.
 2023-10-27 03:55:22,317 INFO:Sondehub Uploader - Uploaded station information to Sondehub.
 2023-10-27 03:55:24,080 INFO:Scanner (RTLSDR 0) - Starting Scanner Thread
