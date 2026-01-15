@@ -5,15 +5,15 @@
 Note that these instructions assume you are starting from a 'fresh' Raspbian or Debian-like system installation. If you're using a Raspberry Pi there are plenty of good guides online on how to get setup, such as [this one from the Raspberry Pi Foundation](https://www.raspberrypi.com/documentation/computers/getting-started.html).
 
 ### 1.1. Docker
-
-It is highly recommended that you use the latest version of Docker, rather than the one available from your systems default package repositories. If your system has docker installed already (Can you run a `docker ps` command and get some kind of response?) then you might want to uninstall these packages. On Debian-based system (Debian/Ubuntu/Raspbian), you can do this by running:
+If you are running Raspbian/Debian Trixie, the Raspbian-provided version of docker works fine, and you can install this with:
 ```
-sudo apt-get remove docker-engine docker docker.io docker-ce docker-ce-cli docker-compose-plugin
+sudo apt-get install docker.io
 ```
 
-A quick way to install the latest version of Docker is by using the [convenience script](https://docs.docker.com/engine/install/debian/#install-using-the-convenience-script):
+If running an older distribution (Debian/Raspbian bookworm or older), we recommend installing the latest version of docker using their  [convenience script](https://docs.docker.com/engine/install/debian/#install-using-the-convenience-script):
 
 ```sh
+sudo apt-get remove docker-engine docker docker.io docker-ce docker-ce-cli docker-compose-plugin
 curl -fsSL https://get.docker.com -o get-docker.sh
 sudo sh get-docker.sh
 ```
