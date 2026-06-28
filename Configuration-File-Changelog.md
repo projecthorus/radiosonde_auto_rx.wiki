@@ -1,5 +1,19 @@
 This page attempts to keep a log of additions / changes to the [station.cfg](https://github.com/projecthorus/radiosonde_auto_rx/blob/master/auto_rx/station.cfg.example) file, so that users can add/modify the relevant settings instead of having to re-do their configuration from scratch.
 
+## Version 1.9.0
+* Added a `exclude_types` option in the 'Demodulator / Decoder Tweaks' section, defaulted to `["IMET1AB","C34C50"]`. The C34C50 entry may be removed if false positives of this sonde type can be reduced.
+
+```
+# Exclude Specific Radiosonde types from detection:
+# Allows excluding particular radiosonde types from the detection stage.
+# Only modify this if you know what you're doing!
+# Valid type names that can be used in this list are:
+# DFM9,RS41,RS92,LMS6,IMET5,MK2LMS,M10,MEISEI,RD94RD41,MRZ,MTS01,CF6GTH,C34C50,WXR301,WXRPN9,IMET1AB,IMETafsk,IMET1RS,IMET4
+# Note that 'DFM9' covers all DFM sondes, and 'M10' covers M10 and M20 sondes.
+# Each entry must be wrapped in double-quotes (e.g. "C34C50")
+exclude_types = ["IMET1AB","C34C50"]
+```
+
 ## Version 1.8.2
 * Added a `close_on_encrypted` option in the 'Demodulator / Decoder Tweaks' section, defaulted to `True`. If set to `False`, decoders will continue to receive encrypted radiosondes, though no data will be uploaded to sondehub or anywhere else.
 * Added a `max_async_scan_workers` setting in the 'Advanced' section, defaulted to 4. This applies only to stations using ka9q-radio, and sets how many concurrent detection tasks to run.
