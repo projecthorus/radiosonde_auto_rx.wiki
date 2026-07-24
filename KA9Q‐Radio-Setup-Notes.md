@@ -4,7 +4,8 @@ Last updated: 2025-11-15
 
 **Note: The ka9q-radio repository is changing rapidly, and updates may break compatibility with auto_rx. We highly recommend using the auto_rx testing branch if using ka9q-radio. The latest known-working ka9q-radio commits are:**
 
-* For use with auto_rx testing branch: e1224dcd1991637ba8e1caa68cd802e1b22933de
+* For use with auto_rx master/main branch: e1224dcd1991637ba8e1caa68cd802e1b22933de
+* For use with auto_rx **testing** branch: 802174e9adb241bd311d7006925cbed92cd2abc1
 
 **Please ensure you follow the setup instructions below carefully to obtain the correct commit.**
 
@@ -42,12 +43,23 @@ For this section, we assume you've already got a Raspbian or Debian-based system
 ## 2.1. Installation of ka9q-radio
 These instructions are based on: https://github.com/ka9q/ka9q-radio/blob/main/docs/INSTALL.md
 
+Add KA9Q's Debian package repository using:
+```
+cd /etc/apt/sources.list.d
+sudo wget http://www.ka9q.net/debian/ka9q-sources.list
+cd /usr/share/keyrings
+sudo wget http://www.ka9q.net/debian/ka9q-radio.asc
+```
+
 Install package dependencies using:
 ```
-sudo apt install avahi-utils build-essential make gcc libairspy-dev libairspyhf-dev libavahi-client-dev libbsd-dev libfftw3-dev libhackrf-dev libiniparser-dev libncurses5-dev libopus-dev librtlsdr-dev libusb-1.0-0-dev libusb-dev portaudio19-dev libasound2-dev libogg-dev uuid-dev rsync time git libsamplerate-dev
+sudo apt install git avahi-utils build-essential make gcc libairspy-dev libairspyhf-dev libavahi-client-dev libbsd-dev libfftw3-dev libhackrf-dev libiniparser-dev libncurses5-dev libopus-dev librtlsdr-dev libusb-1.0-0-dev libusb-dev portaudio19-dev libasound2-dev uuid-dev rsync libogg-dev libsamplerate-dev libliquid-dev libncursesw5-dev libhackrf-dev libbladerf-dev libhydrasdr-dev libfobos-dev
+
 ```
 
 Clone the ka9q-radio repository, and checkout the latest known-working commit:
+
+NOTE: For the testing branch, replace the commit hash in the git checkout commands with `802174e9adb241bd311d7006925cbed92cd2abc1`
 
 ```console
 git clone https://github.com/ka9q/ka9q-radio.git
@@ -67,6 +79,7 @@ make clean
 make
 sudo make install
 ```
+
 If you hit errors when building, you may be missing new package dependencies. Look further up in this guide for the `apt install` command and re-run this to ensure you have everything needed.
 
 
