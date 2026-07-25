@@ -4,7 +4,6 @@ Last updated: 2026-07-24
 
 **Note: The ka9q-radio repository is changing rapidly, and updates may break compatibility with auto_rx. We highly recommend using the auto_rx testing branch if using ka9q-radio. The latest known-working ka9q-radio commits are:**
 
-* For use with auto_rx master/main branch: e1224dcd1991637ba8e1caa68cd802e1b22933de
 * For use with auto_rx **testing** branch: 4b472b2420ce60bb34ecc76e803fcb38dc45e81a
 
 **Please ensure you follow the setup instructions below carefully to obtain the correct commit.**
@@ -64,7 +63,7 @@ NOTE: For the testing branch, replace the commit hash in the git checkout comman
 ```console
 git clone https://github.com/ka9q/ka9q-radio.git
 cd ka9q-radio
-git checkout e1224dcd1991637ba8e1caa68cd802e1b22933de
+git checkout 4b472b2420ce60bb34ecc76e803fcb38dc45e81a
 make
 sudo make install
 ```
@@ -74,7 +73,7 @@ sudo make install
 cd ka9q-radio
 git checkout main
 git pull
-git checkout e1224dcd1991637ba8e1caa68cd802e1b22933de
+git checkout 4b472b2420ce60bb34ecc76e803fcb38dc45e81a
 make clean
 make
 sudo make install
@@ -93,21 +92,18 @@ For this to take effect, you will probably need to log out and log back in (or j
 **FFTW Wisdom file generation**
 (Reference: [ka9q-radio/docs/FFTW3.md](https://github.com/ka9q/ka9q-radio/blob/main/docs/FFTW3.md))
 
-This needs to be run to ensure the FFT calculations used in ka9q-radio are run as optimally as possible. 
+This needs to be run to ensure the FFT calculations used in ka9q-radio are run as optimally as possible. If you don't run this, expect odd behaviour, timeouts, and other instabilities.
 
-This can take many hours to run, so set the fftwf-wisdom command going and come back in a few hours. Best to run this overnight.
+This can take many hours to run, so set the fft0gen command going and come back in a few hours. Best to run this overnight.
 
 ```
-cd /etc/fftw/
 # For Airspy R2 / HydraSDR (or Airspy Mini running at 20 MHz sample rate), run:
-time sudo fftwf-wisdom -v -T 1 -o nwisdom rof500000 cob2400 cob1250 cob1202 cob1200
+time fft-gen -v rof500000 cob6000 cob2500 cob2400 cob1250 cob1200 cob600
 # For Airspy Mini running at 12 MHz sample rate, run:
-time sudo fftwf-wisdom -v -T 1 -o nwisdom rof300000 cob2400 cob1250 cob1202 cob1200
+time fft-gen -v rof300000 cob6000 cob2500 cob2400 cob1250 cob1200 cob600 
 # For SDRPlay (@ 10MS/s), run:
-time sudo fftwf-wisdom -v -T 1 -o nwisdom cof250000 cob2400 cob1250 cob1202 cob1200
+time fft-gen -v cof250000 cob6000 cob2500 cob2400 cob1250 cob1200 cob600 
 
-# Once your chosen command has finished, run:
-sudo cp -i nwisdom wisdomf
 ```
 
 ## 2.2. KA9Q-Radio Configuration
@@ -115,8 +111,8 @@ Refer the sections below for configuration settings for a range of known-working
 
 Create a file at the path specified (e.g. /etc/radio/radiod@airspy-autorx.conf ) and add in the content below.
 
-### Airspy R2 / HydraSDR
-An Airspy R2 / HydraSDR can provide approximately 8 MHz of usable receive bandwidth, and with KA9Q is operated in 'real' mode at 20 MHz. 
+### Airspy R2
+An Airspy R2 can provide approximately 8 MHz of usable receive bandwidth, and with KA9Q is operated in 'real' mode at 20 MHz. 
 
 We need to set the frequency in the ka9q-radio configuration to at least 600 kHz above the highest frequency of interest. E.g. to observe 400-406 MHz, set the frequency to 407 MHz.
 
@@ -324,7 +320,7 @@ docker run \
   -v ~/radiosonde_auto_rx/log/:/opt/auto_rx/log/ \
   -v /var/run/dbus:/var/run/dbus \
   -v /var/run/avahi-daemon/socket:/var/run/avahi-daemon/socket \
-  ghcr.io/projecthorus/radiosonde_auto_rx:latest
+  ghcr.io/projecthorus/radiosonde_auto_rx:testing
 ```
 
 **Warning - we have had reports that this startup approach doesn't work on Debian 12, with connections to ka9q-server timing out. It has been confirmed to work under Ubuntu 22.04 and Raspbian bookworm. User on Debian 12 may need to run a 'native' install of auto_rx.**
