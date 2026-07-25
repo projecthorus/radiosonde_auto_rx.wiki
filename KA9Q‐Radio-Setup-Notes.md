@@ -5,7 +5,7 @@ Last updated: 2026-07-24
 **Note: The ka9q-radio repository is changing rapidly, and updates may break compatibility with auto_rx. We highly recommend using the auto_rx testing branch if using ka9q-radio. The latest known-working ka9q-radio commits are:**
 
 * For use with auto_rx master/main branch: e1224dcd1991637ba8e1caa68cd802e1b22933de
-* For use with auto_rx **testing** branch: 802174e9adb241bd311d7006925cbed92cd2abc1
+* For use with auto_rx **testing** branch: 4b472b2420ce60bb34ecc76e803fcb38dc45e81a
 
 **Please ensure you follow the setup instructions below carefully to obtain the correct commit.**
 
