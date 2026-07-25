@@ -48,6 +48,8 @@ cd /etc/apt/sources.list.d
 sudo wget http://www.ka9q.net/debian/ka9q-sources.list
 cd /usr/share/keyrings
 sudo wget http://www.ka9q.net/debian/ka9q-radio.asc
+cd ~/
+sudo apt update
 ```
 
 Install package dependencies using:
