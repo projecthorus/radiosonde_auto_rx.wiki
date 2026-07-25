@@ -220,6 +220,56 @@ sudo systemctl enable radiod@airspymini-autorx
 sudo systemctl start radiod@airspymini-autorx
 ```
 
+### HydraSDR
+An Airspy R2 can provide approximately 8 MHz of usable receive bandwidth, and with KA9Q is operated in 'real' mode at 20 MHz. 
+
+We need to set the frequency in the ka9q-radio configuration to at least 600 kHz above the highest frequency of interest. E.g. to observe 400-406 MHz, set the frequency to 407 MHz.
+
+Refer to the [ka9q-radio documentation](https://github.com/ka9q/ka9q-radio/blob/main/docs/SDR/hydrasdr.md) for details on HydraSDR-specific configuration options.
+
+**ka9q-radio - /etc/radio/radiod@hydrasdr-autorx.conf**
+```
+[global]
+hardware = hydrasdr
+mode = fm
+status = sonde.local
+iface = lo
+ttl = 0  
+data = sonde-pcm.local
+
+[hydrasdr]
+device = hydrasdr
+description = "auto_rx"
+# The hydrasdr frequency must be set at least 600 kHz above the highest frequency we wish to observe.
+# Since the HydraSDR can easily cover 8 MHz, we can just set this to 407 MHz to cover the 400-406 MHz
+# radiosonde band.
+frequency = 407m0
+#
+# If required, you can enable a bias-tee output to power a preamplifier.
+#bias = true
+#
+# By default, KA9Q-Radio will use its own AGC to optimize the SDRs gain settings. If you want to set a 
+# fixed gain setting, you can do so by uncommenting the line below, and setting a gain value between 0 and 21,
+# which corresponds to the HydraSDR's 'linearity' gain settings.
+#gainstep = 17
+#
+# You can also specify a calibration factor for your SDR, specified as a fractional value.
+#calibrate = -1e-6
+
+[telemetry]
+freq = "401m50"
+
+[manual-400]
+freq = 0
+ttl = 0
+```
+
+Enable using:
+```
+sudo systemctl enable radiod@hydrasdr-autorx
+sudo systemctl start radiod@hydrasdr-autorx
+```
+
 ### SDRPlay
 The SDRPlay RSP1-series radios can provide approximately 8MHz of usable bandwidth when configured for 10MS/s. It is recommended to use a preamplifier with the RSP1 series radios to provide the best noise figure. 
 
