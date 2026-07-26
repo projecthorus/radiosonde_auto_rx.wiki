@@ -60,8 +60,6 @@ sudo apt install git avahi-utils build-essential make gcc libairspy-dev libairsp
 
 Clone the ka9q-radio repository, and checkout the latest known-working commit:
 
-NOTE: For the testing branch, replace the commit hash in the git checkout commands with `802174e9adb241bd311d7006925cbed92cd2abc1`
-
 ```console
 git clone https://github.com/ka9q/ka9q-radio.git
 cd ka9q-radio
@@ -96,7 +94,7 @@ For this to take effect, you will probably need to log out and log back in (or j
 
 This needs to be run to ensure the FFT calculations used in ka9q-radio are run as optimally as possible. If you don't run this, expect odd behaviour, timeouts, and other instabilities.
 
-This can take many hours to run, so set the fft0gen command going and come back in a few hours. Best to run this overnight.
+This can take many hours to run, so set the fft-gen command going and come back in a few hours. Best to run this overnight.
 
 ```
 # For Airspy R2 / HydraSDR (or Airspy Mini running at 20 MHz sample rate), run:
@@ -221,7 +219,7 @@ sudo systemctl start radiod@airspymini-autorx
 ```
 
 ### HydraSDR
-An Airspy R2 can provide approximately 8 MHz of usable receive bandwidth, and with KA9Q is operated in 'real' mode at 20 MHz. 
+Just like the Airspy R2, a HydraSDR can provide approximately 8 MHz of usable receive bandwidth, and with KA9Q is operated in 'real' mode at 20 MHz. 
 
 We need to set the frequency in the ka9q-radio configuration to at least 600 kHz above the highest frequency of interest. E.g. to observe 400-406 MHz, set the frequency to 407 MHz.
 
