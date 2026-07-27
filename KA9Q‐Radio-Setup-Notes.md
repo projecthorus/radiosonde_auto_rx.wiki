@@ -68,7 +68,7 @@ make
 sudo make install
 ```
 
-**If you already have ka9q-radio installed and need to update to the most recent working commit**, you can do so by running:
+**If you already have ka9q-radio installed and need to update to the most recent working commit**, the instructions below will help. Note that you may need to install some new packages using apt-get, so I'd recommend following the instructions at the start of this section again.
 ```console
 cd ka9q-radio
 git checkout main
