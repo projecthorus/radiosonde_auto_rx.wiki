@@ -1,10 +1,10 @@
-Last updated: 2026-07-27
+Last updated: 2026-07-28
 
 [ka9q-radio](https://github.com/ka9q/ka9q-radio) is a very high performance multi-channel SDR server and demodulator, written by Phil Karn, KA9Q. Use of ka9q-radio allows auto_rx to monitor the entire available bandwidth of a SDR, and decode all radiosonde signals detected within that bandwidth. It uses much less CPU than [SpyServer](https://github.com/projecthorus/radiosonde_auto_rx/wiki/Spyserver-Setup-Instructions), allowing a RPi4 to monitor the entire available bandwidth (8 MHz) of an Airspy R2!
 
 **Note: The ka9q-radio repository is changing rapidly, and updates may break compatibility with auto_rx. We highly recommend using the auto_rx testing branch if using ka9q-radio. The latest known-working ka9q-radio commits are:**
 
-* For use with auto_rx **testing** branch: 4b472b2420ce60bb34ecc76e803fcb38dc45e81a
+* For use with auto_rx **testing** branch: 1a53566666a9df59734b19806c5abd0e50476a40
 
 **Please ensure you follow the setup instructions below carefully to obtain the correct commit.**
 
@@ -63,7 +63,7 @@ Clone the ka9q-radio repository, and checkout the latest known-working commit:
 ```console
 git clone https://github.com/ka9q/ka9q-radio.git
 cd ka9q-radio
-git checkout 4b472b2420ce60bb34ecc76e803fcb38dc45e81a
+git checkout 1a53566666a9df59734b19806c5abd0e50476a40
 make
 sudo make install
 ```
@@ -73,7 +73,7 @@ sudo make install
 cd ka9q-radio
 git checkout main
 git pull
-git checkout 4b472b2420ce60bb34ecc76e803fcb38dc45e81a
+git checkout 1a53566666a9df59734b19806c5abd0e50476a40
 make clean
 make
 sudo make install
