@@ -51,6 +51,7 @@ sudo wget http://www.ka9q.net/debian/ka9q-radio.asc
 cd ~/
 sudo apt update
 ```
+NOTE: IF you are running a version of Debian/Raspbian older than Trixie, then you will need to edit  `/etc/apt/sources.list.d/ka9q-sources.list`, uncomment the line appropriate for your distribution, and then re-run `sudo apt update`.
 
 Install package dependencies using:
 ```
