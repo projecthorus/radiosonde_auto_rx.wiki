@@ -99,9 +99,9 @@ This can take many hours to run, so set the fft-gen command going and come back 
 
 ```
 # For Airspy R2 / HydraSDR (or Airspy Mini running at 20 MHz sample rate), run:
-time fft-gen -v rof500000 cob6000 cob2500 cob2400 cob1250 cob1200 cob600
+time fft-gen -v rof500000 rof25000 cob6000 cob2500 cob2400 cob1250 cob1200 cob600
 # For Airspy Mini running at 12 MHz sample rate, run:
-time fft-gen -v rof300000 cob6000 cob2500 cob2400 cob1250 cob1200 cob600 
+time fft-gen -v rof300000 rof25000 cob6000 cob2500 cob2400 cob1250 cob1200 cob600 
 # For SDRPlay (@ 10MS/s), run:
 time fft-gen -v cof250000 cob6000 cob2500 cob2400 cob1250 cob1200 cob600 
 
