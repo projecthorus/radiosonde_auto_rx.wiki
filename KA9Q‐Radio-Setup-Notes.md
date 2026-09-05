@@ -4,7 +4,7 @@ Last updated: 2026-08-06
 
 **Note: The ka9q-radio repository is changing rapidly, and updates may break compatibility with auto_rx. We highly recommend using the auto_rx testing branch if using ka9q-radio. The latest known-working ka9q-radio commits are:**
 
-* For use with auto_rx **testing** branch: 16b60f2a685d5b559ef262ef4774ab2d552f1691
+* For use with auto_rx **testing** branch: a99a0edf23e134f39fdfe72d24128b147d249f71
 
 **Please ensure you follow the setup instructions below carefully to obtain the correct commit.**
 
@@ -64,7 +64,7 @@ Clone the ka9q-radio repository, and checkout the latest known-working commit:
 ```console
 git clone https://github.com/ka9q/ka9q-radio.git
 cd ka9q-radio
-git checkout 16b60f2a685d5b559ef262ef4774ab2d552f1691
+git checkout a99a0edf23e134f39fdfe72d24128b147d249f71
 make
 sudo make install
 ```
@@ -74,7 +74,7 @@ sudo make install
 cd ka9q-radio
 git checkout main
 git pull
-git checkout 16b60f2a685d5b559ef262ef4774ab2d552f1691
+git checkout a99a0edf23e134f39fdfe72d24128b147d249f71
 make clean
 make
 sudo make install
