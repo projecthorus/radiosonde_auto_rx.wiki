@@ -110,7 +110,7 @@ Refer the sections below for configuration settings for a range of known-working
 
 Create a file at the path specified (e.g. /etc/radio/radiod@airspy-autorx.conf ) and add in the content below.
 
-### Airspy R2
+### Airspy R2 / Mini
 An Airspy R2 can provide approximately 8 MHz of usable receive bandwidth, and with KA9Q is operated in 'real' mode at 20 MHz. 
 
 We need to set the frequency in the ka9q-radio configuration to at least 600 kHz above the highest frequency of interest. E.g. to observe 400-406 MHz, set the frequency to 407 MHz.
