@@ -28,9 +28,7 @@ Known-working platforms include:
 ## Receiver Hardware
 We currently only support connecting to a single ka9q-radio server, so you need to be able to cover your entire frequency range of interest with a single SDR.
 
-* Airspy R2 / Airspy Mini - Both the Airspy R2 and Mini can cover the entire radiosonde band, when run at their maximum sample rate (20 MHz real sampling - yes, the Mini can do this too!). However, some notes:
-  * KA9Q-Radio uses the real-valued samples from the Airspy receivers, which are normally converted to IQ by the Airspy drivers. So, 20 MHz sample rate means ~8 MHz usable bandwidth, 12 MHz sample rate means ~5 MHz usable bandwidth.
-  * While the Airspy Mini *can* run at 20 MHz sample rate, it has more spurs than the R2 due to its cheaper build. Depending on your situation, this may or may not impact you. [See here for some comparisons](https://github.com/projecthorus/radiosonde_auto_rx/wiki/Airspy-Mini-vs-R2-Notes)
+* Airspy R2 / Airspy Mini - Both the Airspy R2 and Mini can cover the entire radiosonde band when run at their maximum sample rate (20 MHz real sampling - yes, the Mini can do this too!).
 * HydraSDR - Same settings and performance as for the Airspy R2.
 * SDRPlay RSP1A (limited support)
 
@@ -102,8 +100,6 @@ This can take many hours to run, so set the fft-gen command going and come back 
 ```
 # For Airspy R2 / HydraSDR (or Airspy Mini running at 20 MHz sample rate), run:
 time fft-gen -v rof500000 rof25000 cob6000 cob2500 cob2400 cob1250 cob1200 cob600
-# For Airspy Mini running at 12 MHz sample rate, run:
-time fft-gen -v rof300000 rof25000 cob6000 cob2500 cob2400 cob1250 cob1200 cob600 
 # For SDRPlay (@ 10MS/s), run:
 time fft-gen -v cof250000 cob6000 cob2500 cob2400 cob1250 cob1200 cob600 
 
@@ -135,7 +131,7 @@ data = sonde-pcm.local
 device = airspy
 description = "auto_rx"
 # The airspy frequency must be set at least 600 kHz above the highest frequency we wish to observe.
-# Since the Airspy R2 can easily cover 8 MHz, we can just set this to 407 MHz to cover the 400-406 MHz
+# Since the Airspy R2/Mini can easily cover 8 MHz, we can just set this to 407 MHz to cover the 400-406 MHz
 # radiosonde band.
 frequency = 407m0
 #
@@ -150,6 +146,10 @@ frequency = 407m0
 # You can also specify a calibration factor for your SDR, specified as a fractional value.
 #calibrate = -1e-6
 
+# Force the sample rate to 20 MHz. This works for both the Airspy R2 and the Mini.
+# The Airspy-Mini will have a few more spurs when running at this rate, but it should have negligible [performance impact](https://github.com/projecthorus/radiosonde_auto_rx/wiki/Airspy-Mini-vs-R2-Notes).
+samprate = 20000000
+
 ```
 
 Enable using:
@@ -158,56 +158,6 @@ sudo systemctl enable radiod@airspy-autorx
 sudo systemctl start radiod@airspy-autorx
 ```
 
-### Airspy Mini
-An Airspy Mini can provide approximately 5 MHz of usable receive bandwidth, and with KA9Q is operated in 'real' mode at 12 MHz by default. 
-
-As with the Airspy R2, we need to set the frequency in the ka9q-radio configuration to ~600 kHz above the highest frequency of interest. E.g. to observe 400-405 MHz, set the frequency to 405.6 MHz. 
-
-You can also run the Airspy Mini at 20 MHz real sample rate, giving it the same coverage as an Airspy R2 (8 MHz), with [some performance caveats](https://github.com/projecthorus/radiosonde_auto_rx/wiki/Airspy-Mini-vs-R2-Notes), by uncommenting the `samprate = 20000000` line in the config below.
-
-Refer to the [ka9q-radio documentation](https://github.com/ka9q/ka9q-radio/blob/main/docs/airspy.md#airspy-r2-only-options) for details on Airspy-specific configuration options.
-
-
-**ka9q-radio - /etc/radio/radiod@airspymini-autorx.conf**
-```
-[global]
-hardware = airspy
-mode = fm
-status = sonde.local
-iface = lo
-ttl = 0  
-data = sonde-pcm.local
-
-[airspy]
-device = airspy
-description = "auto_rx"
-# The airspy frequency must be set at least 600 kHz above the highest frequency we wish to observe.
-# As the Airspy Mini can only observe ~5 MHz of spectrum at once, we can set this to either
-# 405.6 MHz (405m6, to cover 400-405 MHz) or 406.6 MHz (406m6, to cover 401-406 MHz) depending on where sondes are prevalent in your local area.
-frequency = 405m6
-#
-# If required, you can enable a bias-tee output to power a preamplifier.
-#bias = true
-#
-# By default, KA9Q-Radio will use its own AGC to optimize the SDRs gain settings. If you want to set a 
-# fixed gain setting, you can do so by uncommenting the line below, and setting a gain value between 0 and 21,
-# which corresponds to the Airspy's 'linearity' gain settings.
-#gainstep = 17
-#
-# You can also specify a calibration factor for your SDR, specified as a fractional value.
-#calibrate = -1e-6
-#
-# Uncomment this to run your Airspy Mini at 20 MHz sample rate (same at the Airspy R2)
-# Note that the Mini has more spurs when operating at this rate.
-#samprate = 20000000
-
-```
-
-Enable using:
-```
-sudo systemctl enable radiod@airspymini-autorx
-sudo systemctl start radiod@airspymini-autorx
-```
 
 ### HydraSDR
 Just like the Airspy R2, a HydraSDR can provide approximately 8 MHz of usable receive bandwidth, and with KA9Q is operated in 'real' mode at 20 MHz. 
