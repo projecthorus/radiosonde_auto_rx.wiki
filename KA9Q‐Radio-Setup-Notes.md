@@ -80,7 +80,9 @@ make
 sudo make install
 ```
 
-If you hit errors when building, you may be missing new package dependencies. Look further up in this guide for the `apt install` command and re-run this to ensure you have everything needed.
+If you hit errors when building, you may be missing new package dependencies, or some depdendenceis may need to be updated. 
+
+Run `sudo apt update`, the look further up in this guide for the `sudo apt install` command and re-run the entire command to ensure you have everything needed.
 
 
 Add your user to the `radio` group. This allows you to edit the contents of /etc/radio (where the ka9q-radio configuration files will live) without root.
