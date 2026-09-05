@@ -1,4 +1,4 @@
-Last updated: 2026-08-06
+Last updated: 2026-09-05
 
 [ka9q-radio](https://github.com/ka9q/ka9q-radio) is a very high performance multi-channel SDR server and demodulator, written by Phil Karn, KA9Q. Use of ka9q-radio allows auto_rx to monitor the entire available bandwidth of a SDR, and decode all radiosonde signals detected within that bandwidth. It uses much less CPU than [SpyServer](https://github.com/projecthorus/radiosonde_auto_rx/wiki/Spyserver-Setup-Instructions), allowing a RPi4 to monitor the entire available bandwidth (8 MHz) of an Airspy R2!
 
@@ -150,12 +150,6 @@ frequency = 407m0
 # You can also specify a calibration factor for your SDR, specified as a fractional value.
 #calibrate = -1e-6
 
-[telemetry]
-freq = "401m50"
-
-[manual-400]
-freq = 0
-ttl = 0
 ```
 
 Enable using:
@@ -207,12 +201,6 @@ frequency = 405m6
 # Note that the Mini has more spurs when operating at this rate.
 #samprate = 20000000
 
-[telemetry]
-freq = "401m50"
-
-[manual-400]
-freq = 0
-ttl = 0
 ```
 
 Enable using:
@@ -257,12 +245,6 @@ frequency = 407m0
 # You can also specify a calibration factor for your SDR, specified as a fractional value.
 #calibrate = -1e-6
 
-[telemetry]
-freq = "401m50"
-
-[manual-400]
-freq = 0
-ttl = 0
 ```
 
 Enable using:
