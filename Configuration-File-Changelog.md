@@ -13,17 +13,11 @@ This page attempts to keep a log of additions / changes to the [station.cfg](htt
 # Each entry must be wrapped in double-quotes (e.g. "C34C50")
 exclude_types = ["IMET1AB","C34C50"]
 ```
+
 * Change the default `decoder_spacing_limit` value in [station.cfg.example.network](https://github.com/projecthorus/radiosonde_auto_rx/blob/master/auto_rx/station.cfg.example.network#L553) to 7500 Hz, to try and avoid M20 decoders being started on both M20 signal spectral peaks, which just so happen to be 5 kHz apart. We recommend that all stations using a network decoder (e.g. ka9q-radio) change this parameter to avoid duplicate decoders starting up.
 
-* Added a new `carto_api_key` setting in the 'Web' section, allowing the user to specify a Carto maps API key.
-```
-# CARTO Maps API Key
-# To use the DarkMatter and Voyager map files, you need an API key from CARTO
-# You can request one here: https://carto.com/basemaps/apikey/
-# Where it asks for what domains you are using this on, just enter 'localhost'.
-# If you are accessing your auto_rx web interface from an external domain, add that too.
-carto_api_key = none
-```
+* Removed configuration file options relating to the legacy 'OziMux' output, which has long since been replaced by the 'Payload Summary' format.
+
 
 ## Version 1.8.2
 * Added a `close_on_encrypted` option in the 'Demodulator / Decoder Tweaks' section, defaulted to `True`. If set to `False`, decoders will continue to receive encrypted radiosondes, though no data will be uploaded to sondehub or anywhere else.
