@@ -1,10 +1,11 @@
-Last updated: 2026-09-05
+Last updated: 2026-09-19
 
-[ka9q-radio](https://github.com/ka9q/ka9q-radio) is a very high performance multi-channel SDR server and demodulator, written by Phil Karn, KA9Q. Use of ka9q-radio allows auto_rx to monitor the entire available bandwidth of a SDR, and decode all radiosonde signals detected within that bandwidth. It uses much less CPU than [SpyServer](https://github.com/projecthorus/radiosonde_auto_rx/wiki/Spyserver-Setup-Instructions), allowing a RPi4 to monitor the entire available bandwidth (8 MHz) of an Airspy R2!
+[ka9q-radio](https://github.com/ka9q/ka9q-radio) is a very high performance multi-channel SDR server and demodulator, written by Phil Karn, KA9Q. Use of ka9q-radio allows auto_rx to monitor the entire available bandwidth of a SDR, and decode all radiosonde signals detected within that bandwidth. It uses much less CPU than [SpyServer](https://github.com/projecthorus/radiosonde_auto_rx/wiki/Spyserver-Setup-Instructions), allowing a RPi4 to monitor the entire available bandwidth (8 MHz) of an Airspy R2 or HydraSDR!
 
 **Note: The ka9q-radio repository is changing rapidly, and updates may break compatibility with auto_rx. We highly recommend using the auto_rx testing branch if using ka9q-radio. The latest known-working ka9q-radio commits are:**
 
-* For use with auto_rx **testing** branch: 8f36393f06c303e5e3d61e7550129da55e4816d2
+* For use with auto_rx stable release (currently 1.9.0): 8f36393f06c303e5e3d61e7550129da55e4816d2
+* For use with auto_rx testing branch (currently 1.9.0): 8f36393f06c303e5e3d61e7550129da55e4816d2
 
 **Please ensure you follow the setup instructions below carefully to obtain the correct commit.**
 
@@ -21,15 +22,15 @@ At this stage, we're assuming you've probably already got an auto_rx station, an
 ## Host Computer
 Known-working platforms include:
  * Raspberry Pi 4 (use Raspbian 64-bit)
- * Raspberry Pi 5 (use Raspbian 64-bit)
- * [Zimaboard 432](https://www.zimaboard.com/zimaboard/product) (Intel Celeron N3450)
+ * Raspberry Pi 5 (use Raspbian 64-bit, also very overkill)
  * Most likely any old Intel machine (multi-core Celeron, i3, i5) you have lying around will handle this.
+ * [Zimaboard 432](https://www.zimaboard.com/zimaboard/product) (Intel Celeron N3450)
 
 ## Receiver Hardware
 We currently only support connecting to a single ka9q-radio server, so you need to be able to cover your entire frequency range of interest with a single SDR.
 
 * Airspy R2 / Airspy Mini - Both the Airspy R2 and Mini can cover the entire radiosonde band when run at their maximum sample rate (20 MHz real sampling - yes, the Mini can do this too!).
-* HydraSDR - Same settings and performance as for the Airspy R2.
+* HydraSDR - Same settings and performance as for the Airspy R2
 * SDRPlay RSP1A (limited support)
 
 We do not support using RTLSDRs with ka9q-radio.
@@ -66,7 +67,7 @@ make
 sudo make install
 ```
 
-**If you already have ka9q-radio installed and need to update to the most recent working commit**, the instructions below will help. Note that you may need to install some new packages using apt-get, so I'd recommend following the instructions at the start of this section again.
+**If you already have ka9q-radio installed and need to update to the most recent working commit**, the instructions below will help. Note that you will likely need to install some new packages using apt-get, so I'd recommend following the instructions at the start of this section again.
 ```console
 cd ka9q-radio
 git checkout main
@@ -77,9 +78,9 @@ make
 sudo make install
 ```
 
-If you hit errors when building, you may be missing new package dependencies, or some depdendenceis may need to be updated. 
+If you hit errors when building, you may be missing new package dependencies, or some depdendencies may need to be updated. 
 
-Run `sudo apt update`, the look further up in this guide for the `sudo apt install` command and re-run the entire command to ensure you have everything needed.
+Run `sudo apt update`, then look further up in this guide for the `sudo apt install` command and re-run the entire command to ensure you have everything needed.
 
 
 Add your user to the `radio` group. This allows you to edit the contents of /etc/radio (where the ka9q-radio configuration files will live) without root.
@@ -87,17 +88,17 @@ Add your user to the `radio` group. This allows you to edit the contents of /etc
 sudo usermod -aG radio $(whoami)
 ```
 
-For this to take effect, you will probably need to log out and log back in (or just restart).
+Reboot for the user changes to take effect.
 
 **FFTW Wisdom file generation**
 (Reference: [ka9q-radio/docs/FFTW3.md](https://github.com/ka9q/ka9q-radio/blob/main/docs/FFTW3.md))
 
 This needs to be run to ensure the FFT calculations used in ka9q-radio are run as optimally as possible. If you don't run this, expect odd behaviour, timeouts, and other instabilities.
 
-This can take many hours to run, so set the fft-gen command going and come back in a few hours. Best to run this overnight.
+This can take a few hours to run, so set the fft-gen command going and come back in a few hours. Best to run this overnight.
 
 ```
-# For Airspy R2 / HydraSDR (or Airspy Mini running at 20 MHz sample rate), run:
+# For Airspy R2 / HydraSDR (or Airspy Mini running at 20 MHz real sample rate), run:
 time fft-gen -v rof500000 rof25000 cob6000 cob2500 cob2400 cob1250 cob1200 cob600
 # For SDRPlay (@ 10MS/s), run:
 time fft-gen -v cof250000 cob6000 cob2500 cob2400 cob1250 cob1200 cob600 
@@ -110,7 +111,7 @@ Refer the sections below for configuration settings for a range of known-working
 Create a file at the path specified (e.g. /etc/radio/radiod@airspy-autorx.conf ) and add in the content below.
 
 ### Airspy R2 / Mini
-An Airspy R2 can provide approximately 8 MHz of usable receive bandwidth, and with KA9Q is operated in 'real' mode at 20 MHz. 
+An Airspy R2 and Airspy Mini can both provide approximately 8 MHz of usable receive bandwidth, and with KA9Q is operated in 'real' mode at 20 MHz. 
 
 We need to set the frequency in the ka9q-radio configuration to at least 600 kHz above the highest frequency of interest. E.g. to observe 400-406 MHz, set the frequency to 407 MHz.
 
@@ -207,7 +208,7 @@ The SDRPlay RSP1-series radios can provide approximately 8MHz of usable bandwidt
 
 ka9q-radio requires the [SDRPlay API](https://www.sdrplay.com/api/) (tested on v3.15.2) to be used with the SDRPlay radios. This must be installed before building ka9q-radio.
 
-NOTE: Due to the closed-source nature of the SDRPlay API, support from the ka9q-radio and auto_rx developers is minimal. The settings listed below are known to work with ka9q-radio commit `37bc78643100d7dcb6d33a03274584e067ef9e7b`, but have not yet been tested on anything newer. 
+NOTE: Due to the closed-source nature of the SDRPlay API, support from the ka9q-radio and auto_rx developers is minimal. You may want to join the [SondeHub discord](https://sondehub.org/go/discord) for support if you have issues.
 
 **ka9q-radio - /etc/radio/radiod@sdrplay-autorx.conf**
 
@@ -261,9 +262,8 @@ It should be possible to check ka9q-radio is running using:
 control sonde.local
 ```
 It'll probably ask you for a SSRC (channel ID).
-(Is this the best way? It would be good to just see some IF stats?)
 
-ka9q-radio may also suggest that you run certain optimizations for the FFT library depending on sample rates that are unique to your configuration. Check the logs using journalctl and follow any `fftw` instructions mentioned.
+ka9q-radio may also suggest that you run certain optimizations for the FFT library depending on sample rates that are unique to your configuration. Check the logs using journalctl and follow any `fft-gen` instructions mentioned.
 ```
 journalctl -f -n 100 -u radiod@{your instance}
 ```
@@ -284,9 +284,8 @@ sdr_port = 5555
 
 [search_params]
 # NOTE: These frequencies must not exceed the available range of the KA9Q server's SDR, otherwise odd behaviour may occur.
-# For an Airspy R2, we can cover the entire radiosonde band, so using a min of 400.05 and a max of 406.0 is fine.
-# For an Airspy Mini running at 12 MHz, you will need to adjust these values to fit within the available range you have configured in ka9q-radio
-#  e.g. 400.05 to 405.0 MHz
+# For an Airspy R2/Mini, we can cover the entire radiosonde band, so using a min of 400.05 and a max of 406.0 is fine.
+
 min_freq = 400.05
 max_freq = 406.0
 ```
@@ -306,5 +305,3 @@ docker run \
   -v /var/run/avahi-daemon/socket:/var/run/avahi-daemon/socket \
   ghcr.io/projecthorus/radiosonde_auto_rx:testing
 ```
-
-**Warning - we have had reports that this startup approach doesn't work on Debian 12, with connections to ka9q-server timing out. It has been confirmed to work under Ubuntu 22.04 and Raspbian bookworm. User on Debian 12 may need to run a 'native' install of auto_rx.**
