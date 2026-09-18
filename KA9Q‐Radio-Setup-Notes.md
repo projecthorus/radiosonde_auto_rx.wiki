@@ -38,7 +38,7 @@ We do not support using RTLSDRs with ka9q-radio.
 # 2. Software Installation
 For this section, we assume you've already got a Raspbian or Debian-based system ready to go. 
 
-## 2.1. Installation of ka9q-radio
+## 2.1. Initial installation of ka9q-radio
 These instructions are based on: https://github.com/ka9q/ka9q-radio/blob/main/docs/INSTALL.md
 
 Add KA9Q's Debian package repository using:
@@ -67,7 +67,17 @@ make
 sudo make install
 ```
 
-**If you already have ka9q-radio installed and need to update to the most recent working commit**, the instructions below will help. Note that you will likely need to install some new packages using apt-get, so I'd recommend following the instructions at the start of this section again.
+Add your user to the `radio` group. This allows you to edit the contents of /etc/radio (where the ka9q-radio configuration files will live) without root.
+```
+sudo usermod -aG radio $(whoami)
+```
+
+Reboot for the user changes to take effect.
+
+### 2.1.1. Updating ka9q-radio from an older commit
+
+If you already have ka9q-radio installed and need to update to the most recent working commit, the instructions below will help. Note that you will likely need to install some new packages using apt-get, so I'd recommend following the instructions at the start of this section again.
+
 ```console
 cd ka9q-radio
 git checkout main
@@ -78,19 +88,14 @@ make
 sudo make install
 ```
 
+You will then need to restart ka9q-radio, e.g. `sudo systemctl restart radiod@airspy-autorx.service`
+
 If you hit errors when building, you may be missing new package dependencies, or some depdendencies may need to be updated. 
 
 Run `sudo apt update`, then look further up in this guide for the `sudo apt install` command and re-run the entire command to ensure you have everything needed.
 
 
-Add your user to the `radio` group. This allows you to edit the contents of /etc/radio (where the ka9q-radio configuration files will live) without root.
-```
-sudo usermod -aG radio $(whoami)
-```
-
-Reboot for the user changes to take effect.
-
-**FFTW Wisdom file generation**
+## 2.2. FFTW Wisdom file generation
 (Reference: [ka9q-radio/docs/FFTW3.md](https://github.com/ka9q/ka9q-radio/blob/main/docs/FFTW3.md))
 
 This needs to be run to ensure the FFT calculations used in ka9q-radio are run as optimally as possible. If you don't run this, expect odd behaviour, timeouts, and other instabilities.
@@ -105,7 +110,7 @@ time fft-gen -v cof250000 cob6000 cob2500 cob2400 cob1250 cob1200 cob600
 
 ```
 
-## 2.2. KA9Q-Radio Configuration
+## 2.3. KA9Q-Radio Configuration
 Refer the sections below for configuration settings for a range of known-working setups.
 
 Create a file at the path specified (e.g. /etc/radio/radiod@airspy-autorx.conf ) and add in the content below.
@@ -256,7 +261,7 @@ sudo systemctl enable radiod@sdrplay-autorx
 sudo systemctl start radiod@sdrplay-autorx
 ```
 
-### Testing ka9q-radio
+## 2.4. Testing ka9q-radio
 It should be possible to check ka9q-radio is running using:
 ```
 control sonde.local
@@ -268,7 +273,7 @@ ka9q-radio may also suggest that you run certain optimizations for the FFT libra
 journalctl -f -n 100 -u radiod@{your instance}
 ```
 
-## 2.3. radiosonde_auto_rx Setup and Configuration
+## 2.5. radiosonde_auto_rx Setup and Configuration
 radiosonde_auto_rx can be setup as per the usual setup guides, either using ['native'](https://github.com/projecthorus/radiosonde_auto_rx/wiki#4-setup--configuration---native) or ['docker'](https://github.com/projecthorus/radiosonde_auto_rx/wiki/Docker) approaches. Note that when running via docker some additional arguments must be used when starting up the container (see further below)
 
 radiosonde_auto_rx's station.cfg file must be configured to communicate with the KA9Q-radio server - see below for a list of parameters to modify. Find these within your station.cfg file and update accordingly.
