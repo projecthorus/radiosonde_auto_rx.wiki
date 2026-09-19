@@ -67,6 +67,8 @@ make
 sudo make install
 ```
 
+NOTE: When using an SDRplay receiver, `ka9q-radio` must be compiled with `ENABLE_SDRPLAY=1`. This should be appended to both the `make` and the `sudo make install` commands.
+
 Add your user to the `radio` group. This allows you to edit the contents of /etc/radio (where the ka9q-radio configuration files will live) without root.
 ```
 sudo usermod -aG radio $(whoami)
