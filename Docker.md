@@ -81,17 +81,6 @@ docker logs --tail 50 --follow radiosonde_auto_rx
 
 Once running, you can access the Web UI through `http://<docker-host>:5000`. If accessing a auto_rx instance running on a local machine, that address would be `http://localhost:5000`.
 
-### Debian / Raspbian Buster/Stretch Users - IMPORTANT
-
-If you are running Debian or Raspbian Buster (or even older), there is a known library incompatibility issue which will cause our docker images to not run, and may result in errors along the lines of:
-```
-Fatal Python error: init_interp_main: can't initialize time
-Python runtime state: core initialized
-PermissionError: [Errno 1] Operation not permitted
-```
-You can confirm you are experiencing this by running: `docker logs radiosonde_auto_rx`
-
-At this stage we can no longer support radiosonde_auto_rx on these older versions of Raspbian. Please update!
 
 ## 2. Other useful commands
 These commands may be useful when performing maintenance on your system.
@@ -120,6 +109,8 @@ docker run \
 ```
 
 You can also switch to the testing branch of auto_rx by replacing `latest` with `testing` in the above commands.
+
+KA9Q-Radio users should [refer here](https://github.com/projecthorus/radiosonde_auto_rx/wiki/KA9Q%E2%80%90Radio-Setup-Notes#radiosonde_auto_rx-docker-startup) as some additional commands are needed when starting the docker image.
 
 Make sure to check the [Configuration File Changelog](https://github.com/projecthorus/radiosonde_auto_rx/wiki/Configuration-File-Changelog) for changes you may need to make to your station.cfg file.
 
