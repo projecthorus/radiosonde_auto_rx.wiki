@@ -42,27 +42,3 @@ Once all the updates have been performed, restart the auto_rx service using:
 ```
 $ sudo systemctl restart auto_rx
 ```
-
-## Upgrading a station from Python 2 to Python 3
-If your station has been operating using Python 2 for years, and has now broken with recent updates (e.g. `ImportError: cannot import name JSONDecodeError`), then it's time to update your station to run using Python 3.
-
-You can either start from scratch with a fresh Raspbian install (and if you are running an old version of Raspbian e.g. stretch, this is a very good idea...), or you should be able to get the required Python 3 dependencies by running:
-```
-$ sudo apt-get install python3 python3-numpy python3-setuptools python3-crcmod python3-requests python3-dateutil python3-pip python3-flask
-$ cd ~/radiosonde_auto_rx/auto_rx/
-$ git pull
-$ sudo pip3 install -r requirements.txt
-```
-
-You will then need to update the auto_rx systemd service file to reflect the switch from python to python3, which you can do using:
-```
-$ sudo cp auto_rx.service /etc/systemd/system/
-```
-You may now need to edit the systemd file to include your username, if it is not `pi`, by running `sudo nano /etc/systemd/system/auto_rx.service`.
-
-Now, reload the service file by running:
-```
-$ sudo systemctl daemon-reload
-```
-
-Now you should be good to restart auto_rx!
