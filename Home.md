@@ -1,7 +1,7 @@
 ![auto_rx logo](https://github.com/projecthorus/radiosonde_auto_rx/raw/master/autorx.png)
 
 # radiosonde_auto_rx - Automatic Radiosonde Receiver Utilities
-**Last Updated: 2026-01-15**
+**Last Updated: 2026-09-19**
 
 This project is built around [rs1279's RS](https://github.com/rs1729/RS) demodulators, and provides a set of utilities ('auto_rx') to allow automatic reception and uploading of [Radiosonde](https://en.wikipedia.org/wiki/Radiosonde) positions to multiple services, including:
 
@@ -29,6 +29,9 @@ Meisei | RS11G | :heavy_check_mark: | :x: | :x: | :x: | Not Sent
 Meteo-Radiy | MRZ-H1 (400 MHz) | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark: | :x: | Not Sent
 Meteosis | MTS01 | :heavy_check_mark: | :heavy_check_mark: | :x: | :x: | Not Sent
 Weathex | WxR-301D | :heavy_check_mark: | :x: | :x: | :x: | Not Sent
+Changfeng | CF-06 | :heavy_check_mark: | :x: | :x: | :x: | Not Sent
+Changwang | GTH-6 | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark: | Not Sent
+Meteolabor | SRS-C50 | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark: | :x:
 
 Support for other radiosondes may be added as required - please send us sondes to test with! If you have any information about telemetry formats, we'd love to hear from you (see our contact details below).
 
@@ -69,7 +72,7 @@ This software performs the following steps:
 3. If a radiosonde signal is found, start demodulating it, and upload data to various internet services.
 4. If no peaks are found, or if no packets are heard from the radiosonde in a given amount of time (3 minutes by default), go back to step 1.
 
-auto_rx can operate using one or more RTLSDRs (where each RTLSDR provides decoding support for one radiosonde), or can also make use of an Airspy (R2 or Mini) to watch the [entire radiosonde band simultaneously](https://github.com/projecthorus/radiosonde_auto_rx/wiki/KA9Q%E2%80%90Radio-Setup-Notes)!
+auto_rx can operate using one or more RTLSDRs (where each RTLSDR provides decoding support for one radiosonde), or can also make use of an Airspy (R2 or Mini), HydraSDR or SDRPlay to watch the [entire radiosonde band simultaneously](https://github.com/projecthorus/radiosonde_auto_rx/wiki/KA9Q%E2%80%90Radio-Setup-Notes)!
 
 auto_rx is intended to be run continuously, to monitor for any radiosondes that might be launched in your area. By running auto_rx continuously, not just at known radiosonde launch times, you may see other radiosonde launches (military or otherwise) that would otherwise go un-noticed.
 
