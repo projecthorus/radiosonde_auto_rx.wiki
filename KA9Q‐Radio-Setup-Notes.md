@@ -31,7 +31,7 @@ We currently only support connecting to a single ka9q-radio server, so you need 
 
 * Airspy R2 / Airspy Mini - Both the Airspy R2 and Mini can cover the entire radiosonde band when run at their maximum sample rate (20 MHz real sampling - yes, the Mini can do this too!).
 * HydraSDR - Same settings and performance as for the Airspy R2
-* SDRPlay RSP1A (limited support)
+* SDRPlay RSP1A, RSP1B, possibly other models.
 
 We do not support using RTLSDRs with ka9q-radio.
 
