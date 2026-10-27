@@ -31,11 +31,11 @@ WARNING: If running multiple RTLSDRs, do not use serial numbers 0, 1, or '000000
 
 WARNING: Running multiple RTLSDRs directly off a Raspberry Pi's USB ports can lead to serious instability of the Pi's USB bus due to brownouts. Use an external powered USB hub if you're going to run multiple RTLSDRs.
 
-## White / Black / Grey-lists of Frequencies
+## Only / Never / Always-lists of Frequencies
 Frequencies can be added to one of three lists, with the following behaviour:
-* Whitelist (`[search_params] -> whitelist`) - Search for radiosondes on **only** these supplied frequencies. Used where you are sure what frequency the radiosonde will be on every launch, and don't want to have to scan.
-* Blacklist (`[search_params] -> blacklist`) - Remove any of the frequencies from the detected peak list. Useful for removing known spurs (i.e. 403.2 MHz on the R820T tuner) from the scan list.
-* Greylist (`[search_params] -> greylist`) - Add the supplied frequencies to the top of the detected peak list. Use this where you are *fairly* sure you know what frequency the radiosonde will be on, but still want to search on other frequencies anyway.
+* Only (`[search_params] -> only_scan`) - Search for radiosondes on **only** these supplied frequencies. Used where you are sure what frequency the radiosonde will be on every launch, and don't want to have to scan.
+* Never (`[search_params] -> never_scan`) - Remove any of the frequencies from the detected peak list. Useful for removing known spurs (i.e. 403.2 MHz on the R820T tuner) from the scan list.
+* Always (`[search_params] -> always_scan`) - Add the supplied frequencies to the top of the detected peak list. Use this where you are *fairly* sure you know what frequency the radiosonde will be on, but still want to search on other frequencies anyway.
 
 ## Station Location
 The `[station]` block defines the lat/lon/alt of your station. This is used to centre the map on the web interface, help filter out corrupt positions from RS92s and DFMs (which are known to jump all over the map), and also defines your station location for the Habitat and APRS-IS uploaders (more on those below).
