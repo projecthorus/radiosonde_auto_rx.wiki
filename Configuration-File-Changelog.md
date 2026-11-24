@@ -1,6 +1,6 @@
 This page attempts to keep a log of additions / changes to the [station.cfg](https://github.com/projecthorus/radiosonde_auto_rx/blob/master/auto_rx/station.cfg.example) file, so that users can add/modify the relevant settings instead of having to re-do their configuration from scratch.
 
-## Version 1.9.1 (in tsting)
+## Version 1.9.1 (in testing)
 * Added a MQTT Client, with a new settings block included before the Rotator settings:
 ```
 ###############
