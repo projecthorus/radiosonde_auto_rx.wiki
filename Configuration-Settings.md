@@ -77,8 +77,27 @@ The auto_rx version number is automatically appended to the end of the comment f
 
 If you wish to upload your station location, you can do so by setting `station_beacon_enabled` to True (you will also need to set your station lat/lon as mentioned above).
 
+## Apprise Notifications (new in v1.9.1)
+The [Apprise](https://appriseit.com/) library allows sending of notifications to a [very wide range](https://appriseit.com/services/) of services. Examples include Email, Telegram, Discord, and Signal, but there are many many more services available. radiosonde_auto_rx can be configured to send to multiple services simultaneously. 
+
+Refer to the [apprise section](https://github.com/projecthorus/radiosonde_auto_rx/blob/testing/auto_rx/station.cfg.example#L384) of the station.cfg file for the configuration parameters you need to set. In general, you will need to include at least one entry in the `apprise_urls` parameter, and set `apprise_enabled` to `True`.
+
+Once you have configured these settings, you can test that notifications are working correctly by running:
+```
+$ cd ~/radiosonde_auto_rx/auto_rx/
+$ python3 -m autorx.apprise
+```
+This will send a sequence of example notifications to the configured services.
+
+Users running auto_rx using Docker will need to gain a shell within the docker image:
+```
+$ docker exec -it radiosonde_auto_rx /bin/bash
+Then run:
+$ python3 -m autorx.apprise
+```
+
 ## E-Mail Notifications
-An e-mail notification can be sent when a new sonde is detected. A SMTP server must be configured and from/to addresses must be set. Refer to the [documentation](https://github.com/projecthorus/radiosonde_auto_rx/blob/master/auto_rx/station.cfg.example#L247) within the configuration file. Note that your email provider may only accept SSL or TLS connections on a specific port. 
+An e-mail notification can be sent when a new sonde is detected. A SMTP server must be configured and from/to addresses must be set. Refer to the [documentation](https://github.com/projecthorus/radiosonde_auto_rx/blob/testing/auto_rx/station.cfg.example#L325) within the configuration file. Note that your email provider may only accept SSL or TLS connections on a specific port. 
 
 Once you have configured these settings, you can test that notification is working correctly by running:
 ```
